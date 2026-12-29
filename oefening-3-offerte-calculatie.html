@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oefening 3: Zakelijke offerte calculeren (KD 23354) — MBO College Amstelland</title>
+  
+  
+  
+  <style>
+:root {
+  /* Huisstijl MBO College Amstelland / ROC van Amsterdam */
+  --brand-text: #36404D;
+  --brand-muted: #5C6773;
+  --brand-bg: #F4F5F7;
+  --brand-surface: #FFFFFF;
+  --brand-border: #D8DEE6;
+  --brand-primary: #E4002B;
+  --brand-primary-hover: #C10D1A;
+  --brand-logo-red: #ED1A3B;
+
+  /* Werkplaats & instrumentpanelen (gescheiden van merkkleuren) */
+  --panel-dark: #162A3A;
+  --panel-dark-soft: #1F394D;
+  --panel-dark-border: #2E4D66;
+  --panel-mint: #2DD4BF;
+  --panel-mint-dim: #14B8A6;
+  --panel-amber: #F59E0B;
+
+  /* Rol- en vaktechnische statuskleuren */
+  --role-p3: #1D4ED8;
+  --role-p3-bg: #EFF6FF;
+  --role-p3-border: #BFDBFE;
+  --role-p4: #0F766E;
+  --role-p4-bg: #F0FDFA;
+  --role-p4-border: #99F6E4;
+
+  --status-ok: #15803D;
+  --status-ok-bg: #F0FDF4;
+  --status-ok-border: #86EFAC;
+  --status-warn: #B45309;
+  --status-warn-bg: #FFFBEB;
+  --status-warn-border: #FCD34D;
+  --status-block: #9A3412;
+  --status-block-bg: #FFF7ED;
+  --status-block-border: #EA580C;
+  --status-info: #1E40AF;
+  --status-info-bg: #EFF6FF;
+  --status-info-border: #93C5FD;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 8px rgba(22, 42, 58, 0.07);
+  --shadow-lg: 0 8px 24px rgba(22, 42, 58, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  color: var(--brand-text);
+  background-color: var(--brand-bg);
+  line-height: 1.5;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--brand-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--role-p3);
+  outline-offset: 2px;
+}
+
+/* Header & Logo (niet-sticky voor maximale werkruimte op laptop & iframe) */
+.app-header {
+  background: var(--brand-surface);
+  border-bottom: 1px solid var(--brand-border);
+  box-shadow: 0 1px 4px rgba(22, 42, 58, 0.06);
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.logo-wrap {
+  background: #FFFFFF;
+  padding: 4px 8px 4px 0;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-title-group {
+  border-left: 1px solid var(--brand-border);
+  padding-left: 16px;
+  min-width: 0;
+}
+
+.header-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-muted);
+  margin: 0;
+}
+
+.header-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 2px 0 0 0;
+  color: var(--brand-text);
+  line-height: 1.25;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand-bg);
+  border: 1px solid var(--brand-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Main layout */
+.app-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 20px 26px;
+}
+
+/* Embed-modus */
+body.is-embed .app-footer,
+body.is-embed .hide-in-embed {
+  display: none !important;
+}
+
+body.is-embed .app-main {
+  padding: 10px 14px 18px;
+}
+
+body.is-embed .header-inner {
+  padding: 8px 14px;
+}
+
+body.is-embed .college-logo {
+  height: 40px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand-border);
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.btn:hover:not(:disabled) {
+  background: #ECEFF3;
+  border-color: #94A3B8;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background: var(--brand-surface);
+  border-color: #94A3B8;
+  color: var(--brand-text);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-chip {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--brand-border);
+  background: var(--brand-surface);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-chip:hover {
+  border-color: #64748B;
+}
+
+.btn-chip[aria-pressed="true"],
+.btn-chip.active {
+  background: var(--panel-dark);
+  border-color: var(--panel-dark);
+  color: #FFFFFF;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-p3 {
+  background: var(--role-p3-bg);
+  color: var(--role-p3);
+  border-color: var(--role-p3-border);
+}
+
+.badge-p4 {
+  background: var(--role-p4-bg);
+  color: var(--role-p4);
+  border-color: var(--role-p4-border);
+}
+
+.badge-neutral {
+  background: var(--brand-bg);
+  color: var(--brand-text);
+  border-color: var(--brand-border);
+}
+
+.badge-ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border-color: var(--status-ok-border);
+}
+
+.badge-warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+  border-color: var(--status-warn-border);
+}
+
+.badge-block {
+  background: var(--status-block-bg);
+  color: var(--status-block);
+  border-color: var(--status-block-border);
+}
+
+/* Cards & Panels */
+.card {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+.card-title {
+  margin: 0 0 10px 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Mission bar */
+.mission-bar {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-left: 5px solid var(--role-p3);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.mission-bar.role-p4 {
+  border-left-color: var(--role-p4);
+}
+
+.mission-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.mission-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.mission-text {
+  margin: 0 0 10px 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.safety-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--status-warn-bg);
+  border: 1px solid var(--status-warn-border);
+  color: #78350F;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.handover-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--role-p3-bg);
+  border: 1px solid var(--role-p3-border);
+  color: #1E3A8A;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  margin-top: 10px;
+  font-size: 0.89rem;
+}
+
+/* Status banner boven werkplek (geïnspireerd op Oefenwerkplaats) */
+.status-banner {
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border: 1px solid var(--brand-border);
+  background: #F8FAFC;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.93rem;
+}
+
+.status-banner.ok {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: #14532D;
+}
+
+.status-banner.warn {
+  background: var(--status-warn-bg);
+  border-color: var(--status-warn-border);
+  color: #78350F;
+}
+
+.status-banner.block {
+  background: var(--status-block-bg);
+  border: 2px solid var(--status-block-border);
+  color: #7C2D12;
+}
+
+.status-banner.info {
+  background: var(--status-info-bg);
+  border-color: var(--status-info-border);
+  color: #1E3A8A;
+}
+
+/* On-demand help drawers */
+.help-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.help-drawer {
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.91rem;
+}
+
+.help-drawer h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+}
+
+.help-drawer ul, .help-drawer ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.help-drawer li + li {
+  margin-top: 4px;
+}
+
+/* Werkplek grids (hoofdwerkvlak + compacte zijbalk / tweekoloms) */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.workspace-grid.equal {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.workspace-grid.stage-focus {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+}
+
+.workspace-grid.zoomed {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 960px) {
+  .workspace-grid,
+  .workspace-grid.equal,
+  .workspace-grid.stage-focus {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Donker professioneel instrumentpaneel (uit ontwerpbranch-stijl, lichtgewicht CSS) */
+.instrument-panel {
+  background: var(--panel-dark);
+  color: #F8FAFC;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  border: 1px solid var(--panel-dark-border);
+}
+
+.instrument-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.instrument-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+
+.instrument-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.instrument-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .instrument-grid,
+  .instrument-grid.two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inst-metric {
+  background: var(--panel-dark-soft);
+  border: 1px solid var(--panel-dark-border);
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+
+.inst-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #CBD5E1;
+  overflow-wrap: break-word;
+}
+
+.inst-val {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+.inst-val.mint { color: #5EEAD4; }
+.inst-val.warn { color: #FCD34D; }
+.inst-val.danger { color: #FB923C; }
+
+/* Meetbalk met zichtbare witte grensstreep (budget / marge / mandaat) */
+.gauge-track {
+  position: relative;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  margin-top: 8px;
+  overflow: visible;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.gauge-marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  background: #FFFFFF;
+  border-radius: 2px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.inst-sub {
+  font-size: 0.75rem;
+  color: #CBD5E1;
+  margin-top: 5px;
+}
+
+/* Interactieve SVG stage */
+.svg-stage {
+  background: #EEF2F6;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg-clickable {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.svg-clickable:hover {
+  filter: brightness(1.08);
+}
+
+.svg-clickable:focus-visible {
+  outline: 3px solid #FCD34D;
+}
+
+/* Visuele kliktegels (vervangen kale dropdowns voor directe manipulatie) */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tile-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tile-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .tile-grid,
+  .tile-grid.cols-3,
+  .tile-grid.cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.choice-tile {
+  text-align: left;
+  min-height: 54px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--brand-border);
+  background: #FFFFFF;
+  color: var(--brand-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.choice-tile:hover {
+  border-color: #64748B;
+  background: #F8FAFC;
+}
+
+.choice-tile.selected {
+  border-color: var(--role-p3);
+  background: var(--role-p3-bg);
+  box-shadow: inset 0 0 0 1px var(--role-p3);
+}
+
+.choice-tile.selected.p4 {
+  border-color: var(--role-p4);
+  background: var(--role-p4-bg);
+  box-shadow: inset 0 0 0 1px var(--role-p4);
+}
+
+.choice-tile-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.choice-tile-sub {
+  font-size: 0.78rem;
+  color: var(--brand-muted);
+  line-height: 1.3;
+}
+
+/* AVG-zwartlak klembord (Oefening 1 & Praktijkproef) */
+.clipboard-sheet {
+  background: #FFFDF7;
+  border: 2px solid #CBD5E1;
+  border-top: 8px solid #64748B;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.redact-row {
+  width: 100%;
+  text-align: left;
+  min-height: 46px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--brand-border);
+  background: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  transition: all 0.15s ease;
+}
+
+.redact-row:hover {
+  border-color: #64748B;
+}
+
+.redact-row.redacted {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+}
+
+.redact-bar {
+  display: inline-block;
+  background: #1E293B;
+  color: #F8FAFC;
+  font-family: monospace;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* Tables */
+.data-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  background: #FFFFFF;
+}
+
+table.data-table th,
+table.data-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--brand-border);
+}
+
+table.data-table th {
+  background: #F1F5F9;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+table.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+table.data-table tr.highlight-row {
+  background: #EFF6FF;
+}
+
+/* Feedback boxes */
+.feedback-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.93rem;
+}
+
+.feedback-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.feedback-ok {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: #14532D;
+}
+
+.feedback-warn {
+  background: var(--status-warn-bg);
+  border-color: var(--status-warn-border);
+  color: #78350F;
+}
+
+.feedback-block {
+  background: var(--status-block-bg);
+  border: 2px solid var(--status-block-border);
+  color: #7C2D12;
+}
+
+.feedback-info {
+  background: var(--status-info-bg);
+  border-color: var(--status-info-border);
+  color: #1E3A8A;
+}
+
+/* Option lists (neutraal, niet verklappend) */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--brand-border);
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #64748B;
+}
+
+.option-btn.selected {
+  border-color: var(--role-p3);
+  background: var(--role-p3-bg);
+}
+
+.option-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.option-btn.selected .option-marker {
+  border-color: var(--role-p3);
+  background: var(--role-p3);
+  color: #FFFFFF;
+}
+
+/* Form rows */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.field input[type="number"],
+.field input[type="text"],
+.field select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid #94A3B8;
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  width: 100%;
+}
+
+.field input.field-error,
+.field select.field-error {
+  border: 2px solid var(--status-block-border);
+  background: #FFF7ED;
+}
+
+.field input.field-ok,
+.field select.field-ok {
+  border: 2px solid var(--status-ok);
+  background: #F0FDF4;
+}
+
+.field-hint {
+  font-size: 0.79rem;
+  color: var(--brand-muted);
+}
+
+/* Checkboxes */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.check-item:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--role-p3);
+}
+
+/* Drag & click builder slots */
+.builder-palette, .builder-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.block-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  cursor: grab;
+}
+
+.block-card.placed {
+  background: #F8FAFC;
+  border-color: var(--role-p3-border);
+  opacity: 0.7;
+}
+
+.block-card.dragging {
+  opacity: 0.45;
+}
+
+.slot-dropzone {
+  min-height: 52px;
+  border: 2px dashed #94A3B8;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  background: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slot-dropzone.over {
+  border-color: var(--role-p3);
+  background: var(--role-p3-bg);
+}
+
+.slot-dropzone.filled {
+  border-style: solid;
+  border-color: var(--role-p3);
+  background: #FFFFFF;
+}
+
+/* Compact checklist sidebar */
+.step-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.step-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+}
+
+.step-checklist li.done {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: #14532D;
+}
+
+.step-checklist li.active {
+  background: var(--role-p3-bg);
+  border-color: var(--role-p3);
+  color: var(--role-p3);
+}
+
+.step-checklist li.active.p4 {
+  background: var(--role-p4-bg);
+  border-color: var(--role-p4);
+  color: var(--role-p4);
+}
+
+/* KPI Meters */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpi-card {
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand-muted);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.kpi-value {
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.meter-bar {
+  height: 10px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+/* Range slider */
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  min-height: 36px;
+  accent-color: var(--role-p4);
+}
+
+/* Geïllustreerde Oefenwerkplaats Hero op index.html (lichtgewicht SVG, geïnspireerd op ontwerpbranch) */
+.workshop-hero {
+  background: linear-gradient(125deg, #102436 0%, #1C3A52 58%, #224760 100%);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .workshop-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FCA5A5;
+  margin-bottom: 6px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  background: var(--brand-primary);
+  border-radius: 2px;
+}
+
+.workshop-hero h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.workshop-hero p {
+  margin: 0 0 14px 0;
+  color: #DCE6F0;
+  font-size: 0.95rem;
+}
+
+.hero-quick-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .hero-quick-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hero-tile {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 8px;
+  padding: 8px 6px;
+  color: #FFFFFF;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+}
+
+.hero-tile:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #5EEAD4;
+  transform: translateY(-2px);
+}
+
+.hero-tile-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.hero-tile-num.proef {
+  background: #F59E0B;
+  color: #162A3A;
+}
+
+.hero-tile-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Menu cards (index.html) */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-top: 4px solid var(--role-p3);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.game-card.role-p4 {
+  border-top-color: var(--role-p4);
+}
+
+.game-card.proef-card {
+  border: 2px solid var(--panel-dark);
+  border-top: 5px solid var(--brand-primary);
+  grid-column: 1 / -1;
+}
+
+.game-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+}
+
+.game-card h3 {
+  margin: 6px 0 4px 0;
+  font-size: 1.08rem;
+}
+
+.game-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--brand-muted);
+}
+
+.game-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Certificate */
+.certificate-box {
+  background: #FFFFFF;
+  border: 3px solid var(--brand-text);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  margin-top: 18px;
+  box-shadow: var(--shadow-lg);
+}
+
+.cert-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--brand-primary);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.cert-logo {
+  height: 54px;
+  width: auto;
+}
+
+.cert-scores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+@media (max-width: 680px) {
+  .cert-scores-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cert-score-card {
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: #F8FAFC;
+}
+
+/* Footer */
+.app-footer {
+  max-width: 1240px;
+  margin: 24px auto 0;
+  padding: 14px 20px 28px;
+  color: var(--brand-muted);
+  font-size: 0.84rem;
+  border-top: 1px solid var(--brand-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Step tabs in Praktijkproef */
+.phase-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.phase-step {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand-border);
+  background: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.phase-step.current {
+  border-color: var(--role-p3);
+  background: var(--role-p3-bg);
+  color: var(--role-p3);
+}
+
+.phase-step.current.p4 {
+  border-color: var(--role-p4);
+  background: var(--role-p4-bg);
+  color: var(--role-p4);
+}
+
+.phase-step.done {
+  border-color: var(--status-ok-border);
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.flex-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.muted { color: var(--brand-muted); font-size: 0.88rem; }
+
+/* Print styling for Oefencertificaat */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .app-header,
+  .app-footer,
+  .no-print,
+  .mission-bar,
+  .help-toolbar,
+  .help-drawer,
+  .phase-steps {
+    display: none !important;
+  }
+  .app-main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .certificate-box {
+    box-shadow: none !important;
+    border: 2px solid #36404D !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .cert-logo {
+    display: block !important;
+    height: 54px !important;
+  }
+  .cert-name-input {
+    border: none !important;
+    border-bottom: 1px solid #36404D !important;
+    padding: 2px 0 !important;
+    font-weight: 700 !important;
+  }
+}
+
+  </style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="logo-wrap">
+          <img class="college-logo" src="data:image/png;base64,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" alt="MBO College Amstelland" width="176" height="79">
+        </div>
+        <div class="header-title-group">
+          <p class="header-kicker">KD 23354 Commercie · P4-K2-W4 · KD p. 52–53</p>
+          <h1 class="header-title" id="app-header-title">Oefening 3: Zakelijke offerte calculeren</h1>
+        </div>
+      </div>
+      <div class="header-controls" id="header-controls">
+        <span class="stat-pill" id="stat-progress" aria-live="polite">Klaar om te starten</span>
+        <span class="stat-pill" id="stat-errors" aria-live="polite">Fouten: 0</span>
+        <button type="button" class="btn btn-sm" id="btn-sound" data-sound-toggle aria-pressed="false">🔇 Geluid: uit</button>
+        <button type="button" class="btn btn-sm" id="btn-retry" style="display:none;">↻ Opnieuw (nieuwe variant)</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-menu" style="display:none;">← Keuzemenu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-root">
+    <noscript><p>Schakel JavaScript in om deze oefening te spelen.</p></noscript>
+  </main>
+
+  <footer class="app-footer">
+    <span>MBO College Amstelland · ROC van Amsterdam · KD 23354 Commercie (Gewijzigd 2023) · Profielen 25876 (P3) &amp; 25877 (P4), niveau 4</span>
+    <span>Fictieve casus: AmstelWerk Interieur B.V. · Geen echte persoons- of bedrijfsgegevens</span>
+  </footer>
+
+  <script>
+    window.AW_LOGO_DATA_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPCAIAAADEEdjFAAALvElEQVR4Xu2bCVRV1RrHW289MwVRhkAJMzDBNAfIMjTNUKAcXqYmCg4USgmaA+IAJIiKA0pMioKAZakppqIWKqKJAj4Uh1ACNVBSBLzAHbgD3OFtOLDbZ28u3uBSrt73rd866zvf/oZz7vl7zr16fE7z/2QCy5FA6zxHf2b/aGPPH6AAQQA8QBAADxAEwAMEAfAAQQA8QBAADxAEwAMEAfAAQQA8QBAADxAEwAMEAfAAQQA8QBAADxAEwAMEAfAAQQA8QBAADxAEwAMEAfAAQQA8/jZBeI0elrvFl452sLHnD1DoRxDyAydwR7VIguOd/tWFo6L8CZGu2TpvWu3e4OLkFT/t3EjGWzeR22I8RTR3Bb2sg7HnD1DoKgi2kourfn9MxVUPy7mlNYEhhs8bXvafnrFoMtJEnaJeJpNlns8+euxURpDn4yNR0vP7y/+b/scMLcaOJqmydaYLtBtbDlC0SxB153LYuOpRkyB6dDMbP8whN8ij4rtwIwOTryPDo6OTqisEworKBzu+lOxdW5d9rOBWoVqt5k0ijG2uDY32JqSxhQBFuwTBBgXNd4jdsTvQXeGFTobVu/yK1sw27mZ25qeMqipxXFTMnqRvLV98SXIopvZoLBJH6W8l9LBGYzu3Dl3fkrFVAEXbBaENJIjsxIiJA17t8nw3pIlV7h+leo/38XAvv3PbbY6PubEFUglaetHE8m5RiaCyGmlCIpa2eRwHVa7N2ML2UH/5hvK3UjbOoSwqrsu8wsafcfQpiEe9HI2NzJEIdkQnnM+4+Hq/Acjv2tloufdnB/cd9PcLGGA3GEWOeE+sjPBBTtjmmEsXc8dYW9HDdBuHoYu1G1tLohaJ1UIx5wun+KJdxalMLo4TpNsSBY0XG/m1wdE1o90bqpoTmtKqhSiClmpDYpAj33uUnSVLSlHeKSGbPyPoQRA4x+yFhlvCd3Odlzk5hC307mFoatilB7ofWJlb5aUddnx7jIWRGUoQJfj/tu4T5CzyX4u2Jp0N54yw939vqPuIYa3PUgtq8Cx2ui7G9uT1b7y0Vf3GYZ8ShHhBMOfTCmh1V34ojXNUDx5hwbGCUJzIIAtlcfu4Xawn+Z4f/gL1tEsQNc6eZM62gFUrXYfLU+Ny1s2LcncdPmioKGGFIv27I74f+Xq4X1g3/4clH8d7TSrd6jvJfpB171dtjHoEjHN4EBNwLuJLwXb/5JnvBro0aIIdJPiTF16bsW1J8MVG1N8sJAWBITPJQqQVqg+FuuGOEoVXKUGgrSz5MN5VFtwjD4Zz6i5d5ZyaEW5sf33RLkFQOb9eyfL7zOfWpvnC+OX3tn0R6DW7avdGeeoOeVqSr8tI2bFY9LPi4gYvO9tBjiOc0L3hbvbpsp+PK9KS83etvRe5JMjZYeOEt9gp7KA2G9uZhPvo0XcgfA3YRwa6S5ERHBd5LKP6kMgSDuJg/bXbqC0rCAxaIjuwCWx/PdJ2QaCnLJ2k0WRl5f5y5ujV1K/Dl/mUXM8tuHSh4NvI9JjQpOSDkkOxkpTt6as8hMLauJj4KWPHrpw786z/9IwNPjdCP/1mrov4QaGmpUGCv1YQ5C4lCOyrm58s2gqxL5rjj3YlKzbjoKpCgB4HrCCoDpLlm8huHSoCkrYLgs5otNu3izLOZSXuSu5rZZMaH9m/j43L2A/eGeWqVKoqr2WLjybkn9y3d63fm69Yb506eqBFr/Wff5qeHFl+KgHdMLgOOg5qm7HNSdirwj4yVKVlKCKasYQMou+YZKEi9Sy5iruREVYQiPq8W9rylcWlDQm5N9G2NiyOHKdf9CkIqVRx9mzWlZxcgxe6v9rbxmX02ITZ46x69kEXO3pLZK1Edv9+WfDsKZP6v+JhbztzqO04a6uBFpamxj0H2g3etjVuR+JBjW6D2mxs82cfLJG/Bn0K4urV/LS080gQ8bFxoRPenjqw75bJI50cHPpZ93cZ44xuG9UlBVf2x6QEzi9NDE4K8C2NWDrZ8U0Ha5uA1aER4bG7Eg7IFfXsIMWRM/Skthrb/JkF6UBVVoG26N7ArnYcehOESXeLy/7TwyaPuhTosWCC05qJI+XH44RJIXlBnsPsHU+kpKQumOjr+s7D69nVpSXS1ISiPVHCH5M/dnyjV3ezmQ6vuQ2xnfZ6XyMDU3YQO6vNxnYGKPQmiNfsBsuOxshP7BTsDbsa+kn0jPekOSfkP+7+OXbD8DccF40cXBL++S8B7uNeH+j/Hyd/l+HJi9z7mpobGZjscR9z2W/ajdUzD897v/O/DY6/Mf6ps9psbGeAQn+CsLat3bdOlBJZe2Dzk92BeWvnHPR0WeU0dNQIpy6dDEf3tz22eMbEYfbo+4RlVyP0HWKIqamNqfmsWfM/cHTMWjbt8Pzx22e7djc0q6x8ws5ix2kaD4kOPc3YtgCF3gSBTKGoE4tk9fVKhby+LGnloaXTs8O8uhkY2w8c0qnxrYiunY3Q1uh5g6G9eg3q/fL7zhNC10dk5tz6+WLe+tUhG0M3CmuEmpZmYUTTFtVl5VW/OaWVw2jF2IYAhT4FgayqSowEceN6gb2VlUl387eGv2tnbIp+dDi/54rUgJ4IHh5efW0GjO5nw0lkpptnQNCmk6dzzmbmPywT4D7suFYg5j/F2FqAQs+CEIulMqmivFKYlVu4aecBQVLI7wnBAe+//VrjP2sh+vSxC1u+5OZmn8eRCz+cNPXzzxZ7ei9N/fHCqYw8qhU7sRWoWm3GFgIUehYEMqlMfjHrekFJ+dfzJ5xcOl2Ydy5l8QyvRUFm3S0szF5yeXfc2ZWz7n21MGGh26j+duie4bNgafqFmyLixTts7NBWoItbMrYKoNC/IJClZV45Ebs+ym2M8O418YHw3Bt3MvMK/ddGnruQl7h7v2Eng8cRC8TJgXYWPdGP1eKSR9XCFtTAGTuXpdr+Q7pMi7G1AEWHCAJZ+a3c9JBPTy+fdi1xza2iB/mF99G3hMK7pfkFxd26mpibvtS75ysvmliaG/ekK1sydrqOh0EZW86ie2YbqMu8wjVXi2vbNkVZWNy2Qh3RVRDtsfhDP/ms+erY6YvIF0uk26N32g8eZmn+8iez55U/qqCzO9LY86eQf3OEy1TXiNhVXWh9EAji2TL2/ClaTOZ8HBRO9EZOfdY1blX14BFeai5t2kXUjPEgd1sUBHeNNWo1HoesdsMODf//N3BxEAT9QbfH2POn4NJUpWVkMq8FYWhJtnM/HW02tKp6XElGqmydWUGQCS1GRLP8JKu3UkH2yPXF3ywI6dZEOsSYgPmM2mzs+ZMo797HOQ3ZxB9ZdOHxYeCg5ItQWfJhqjOVg0x5+y6C81lBYJR3SrgI1UFV1vRUZft3BLoKQji16XUYzkGVkpXh5C6RqxFYjUIgR1lcqswv4lYFjS8OIUf9pJqLoFrkcB0Uh0/hJlwcORK/jdxRNrVt9uXfn+R28VZH4zpog84mJpIJ2EeCEDRfWrxE5SBDCRhWEM2lTcZ2oAShFomx3xHoKghB48FV2blqVCoyImh89VRV8ju3+4cp6mTx3yt/KcRp1JYzzlekpMn3HWcT2HzOpOG7pdsabi3aErSZgDl/TM07M1BCfe5N+aE0DrSrOHIGjyCPivM5QXARvMQ56JaAffQ1Ailb09hcmyBadDgfCUJV0fR3uKqSh+RqR6CrIDTEIeJizsernIPfLRO5L6u/8WttcBRe5bbcCz/VDpPJONtT8cNpsnO143ScIN2SQC7h0U81chAFm4AjOE7maAhBcKaWyQXNN05kYt8QclXTWKhNEA2mqCMjeAoSBJlWn3Mdr3YEf04Q3HuUyJEs2SDgXwzSqR4ySaBdEGgr9g7C/h8OetAwPckEsedKzu8IQQAcf0IQ/wBjzx+gAEEAPEAQAA8QBMADBAHwAEEAPEAQAA8QBMADBAHwAEEAPEAQAA8QBMADBAHwAEEAPEAQAA8QBMADBAHwAEEAPEAQAA8QBMADBAHwAEEAPEAQAA8QBMADBAHw+B8msBC6rUocfQAAAABJRU5ErkJggg==";
+/* Gedeelde kernfunctionaliteit voor KD 23354 Commercie (P3 25876 & P4 25877) */
+window.AW = (function () {
+  const HANDOVER_KEY = 'aw_kd23354_p3_handover_v1';
+  const PROGRESS_KEY = 'aw_kd23354_progress_v1';
+
+  const DEFAULT_HANDOVER = {
+    source: 'standaard',
+    bundleId: 'ergo-bundel',
+    bundleName: 'AmstelPro Werkplekbundel (zit-stabureau + bureaustoel + kabelgoot)',
+    deliveryDays: 10,
+    deliveryLabel: '10 werkdagen (Standaard B2B-levering)',
+    extraCostPerUnit: 0,
+    transparentCosts: true,
+    productLine: 'Zit-stabureau AmstelPro Duo'
+  };
+
+  // Fictieve productkaarten (geen niet-geverifieerde echte normen!)
+  const PRODUCT_CARDS = {
+    amstelpro: {
+      title: 'Fictieve Productkaart — AmstelPro Werkplekbundel (AmstelWerk Interieur B.V.)',
+      note: 'Alle technische waarden, tarieven en garanties op deze kaart zijn 100% fictief voor oefendoeleinden.',
+      specs: [
+        ['Hoogteverstelling (fictief)', 'Elektrisch 65 – 128 cm, geheugenfunctie (3 standen)'],
+        ['Draagvermogen blad (fictief)', 'Max. 120 kg statisch, krasvast melamine 25 mm'],
+        ['Bureaustoel (fictief)', 'Verstelbare zitdiepte, armleggers 3D, ademende rugleuning'],
+        ['Montage & kabelbeheer', 'Inclusief kabelgoot; montage op locatie door eigen monteurs'],
+        ['Fabrieksgarantie (fictief)', '5 jaar op frame, motor en gasveer (onderhoudsoptie +3 jr)'],
+        ['Inkoopkostprijs bundel (fictief)', '€ 520,00 excl. btw (adviesverkoop € 760,00 excl. btw)']
+      ]
+    },
+    belcel: {
+      title: 'Fictieve Productkaart — StilWerk S2 Belcel & Werkplek (AmstelWerk Interieur B.V.)',
+      note: 'Alle technische waarden, tarieven en garanties op deze kaart zijn 100% fictief voor oefendoeleinden.',
+      specs: [
+        ['Geluidsdemping (fictief)', 'Interne testwaarde: −28 dB spraakdemping (fictief label Stil-A)'],
+        ['Ventilatie & stroom (fictief)', 'Stille luchtverversing, 230V + USB-C aansluiting'],
+        ['Plaatsing op verdieping', 'Modulair pakket; past in standaard personenlift (montage 2 uur)'],
+        ['Fabrieksgarantie (fictief)', '5 jaar op constructie, verlichting en ventilator'],
+        ['Inkoopkostprijs (fictief)', '€ 1.850,00 excl. btw per belcel / € 520,00 per werkplekbundel']
+      ]
+    },
+    circulair: {
+      title: 'Fictieve Productkaart — ReAmstel Circulaire Werkplek (AmstelWerk Interieur B.V.)',
+      note: 'Alle technische waarden, tarieven en garanties op deze kaart zijn 100% fictief voor oefendoeleinden.',
+      specs: [
+        ['Hergebruik (fictief)', 'Refurbished stalen onderstel + gerecycled werkblad (fictief 82% hergebruik)'],
+        ['Verstelbereik (fictief)', 'Elektrisch 66 – 126 cm, gereviseerde motor met 5 jaar fictieve garantie'],
+        ['Voorraad & doorlooptijd', 'Partij-opbouw op aanvraag: 15 werkdagen levertijd standaard'],
+        ['Inkoopkostprijs (fictief)', '€ 480,00 excl. btw (adviesverkoop € 710,00 excl. btw)']
+      ]
+    },
+    zorglijn: {
+      title: 'Fictieve Productkaart — AmstelFlex Zorglijn Hybride Werkplek (Praktijkproef)',
+      note: 'Volledig fictieve productkaart voor de zelfstandige praktijkproef.',
+      specs: [
+        ['Werkplekbundel (fictief)', 'Zit-stabureau 160×80 cm + stille bureaustoel + akoestisch tussenscherm'],
+        ['Hygiëne & onderhoud (fictief)', 'Naadloos afneembaar blad, stofarme bekleding'],
+        ['Draagvermogen & bereik (fictief)', '65 – 128 cm verstelbaar, max. 115 kg draagvermogen'],
+        ['Montage & garantie (fictief)', 'Montage op etage mogelijk; 5 jaar fictieve garantie'],
+        ['Inkoopkostprijs bundel (fictief)', '€ 540,00 excl. btw (adviesverkoop € 790,00 excl. btw)']
+      ]
+    }
+  };
+
+  const GLOSSARY = [
+    ['Customer journey', 'De hele klantreis van eerste oriëntatie op de webshop tot offerte, levering en nazorg.'],
+    ['Conversie', 'Het percentage bezoekers dat de gewenste actie voltooit (zoals een B2B-offerte aanvragen).'],
+    ['PIM (Product Information Management)', 'Centraal systeem waarin producteigenschappen, voorraad en specificaties worden beheerd.'],
+    ['USP (Unique Selling Point)', 'Onderscheidend voordeel van het aanbod voor de zakelijke klant.'],
+    ['TCO (Total Cost of Ownership)', 'Totale kosten over de hele gebruiksduur (aanschaf + onderhoud + levensduur/garantie).'],
+    ['Brutomarge (%)', '((Netto verkoopomzet − totale inkoop- en directe leverkosten) / netto verkoopomzet) × 100%.'],
+    ['Staffel', 'Prijsvoordeel gekoppeld aan afnamehoeveelheid (bijv. vanaf 20 of 40 werkplekken).'],
+    ['Onderhandelingsruimte (mandaat)', 'De maximale korting of voorwaarde die je zelfstandig mag afspreken zonder akkoord van je manager.'],
+    ['Orderbevestiging', 'Schriftelijke vastlegging van aantallen, prijs, levertijd, betalingstermijn en tegenprestatie.'],
+    ['AVG (privacy)', 'Wetgeving die persoonsgegevens beschermt; deel nooit onnodig namen, directe e-mails of IP-adressen.']
+  ];
+
+  let soundEnabled = false;
+  let audioCtx = null;
+
+  function isEmbedMode() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('embed') === 'true' || params.get('embed') === '1') return true;
+      if (window.self !== window.top) return true;
+    } catch (e) {
+      return true;
+    }
+    return false;
+  }
+
+  function applyEmbedMode() {
+    if (isEmbedMode()) {
+      document.body.classList.add('is-embed');
+    }
+  }
+
+  function setSoundEnabled(val) {
+    soundEnabled = !!val;
+    document.querySelectorAll('[data-sound-toggle]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(soundEnabled));
+      btn.textContent = soundEnabled ? '🔊 Geluid: aan' : '🔇 Geluid: uit';
+    });
+  }
+
+  function toggleSound() {
+    setSoundEnabled(!soundEnabled);
+    if (soundEnabled) playTone('info');
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'ok') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.14);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } else if (type === 'block') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.setValueAtTime(165, now + 0.1);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } else if (type === 'warn') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(330, now);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, now);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+    } catch (e) {
+      // Geen audio beschikbaar
+    }
+  }
+
+  // Deterministische shuffle zodat antwoordposities nooit vaststaan en per variant wisselen
+  function shuffle(arr, seed) {
+    const out = arr.slice();
+    let s = (seed || 1) * 9301 + 49297;
+    for (let i = out.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = Math.floor((s / 233280) * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  function euro(n) {
+    const val = Number(n) || 0;
+    return '€ ' + val.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function pct(n) {
+    const val = Number(n) || 0;
+    return val.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  }
+
+  function parseNum(v) {
+    if (typeof v === 'number') return v;
+    if (!v) return NaN;
+    const cleaned = String(v).replace(/[€%\s]/g, '').replace(/\./g, (m, offset, str) => {
+      // Als zowel punt als komma aanwezig zijn, behandel punt als duizendtalscheider
+      return str.includes(',') ? '' : '.';
+    }).replace(',', '.');
+    return parseFloat(cleaned);
+  }
+
+  function saveHandover(data) {
+    try {
+      const payload = Object.assign({}, DEFAULT_HANDOVER, data, {
+        source: 'oefening-2',
+        savedAt: new Date().toISOString()
+      });
+      localStorage.setItem(HANDOVER_KEY, JSON.stringify(payload));
+      return payload;
+    } catch (e) {
+      return Object.assign({}, DEFAULT_HANDOVER, data);
+    }
+  }
+
+  function loadHandover(fallbackDays) {
+    try {
+      const raw = localStorage.getItem(HANDOVER_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.deliveryDays) return parsed;
+      }
+    } catch (e) {}
+    const d = fallbackDays || 10;
+    return makeHandoverPreset(d);
+  }
+
+  function makeHandoverPreset(days) {
+    if (days === 5) {
+      return {
+        source: 'standaard',
+        bundleId: 'ergo-bundel',
+        bundleName: 'AmstelPro Werkplekbundel (zit-stabureau + stoel + kabelgoot)',
+        deliveryDays: 5,
+        deliveryLabel: '5 werkdagen (Spoedlevering + avondmontage)',
+        extraCostPerUnit: 35,
+        transparentCosts: true,
+        productLine: 'Zit-stabureau AmstelPro Duo'
+      };
+    }
+    if (days === 15) {
+      return {
+        source: 'standaard',
+        bundleId: 'circulair-bundel',
+        bundleName: 'ReAmstel Circulaire Werkplekbundel (refurbished + montage)',
+        deliveryDays: 15,
+        deliveryLabel: '15 werkdagen (Circulair/partij-opbouw)',
+        extraCostPerUnit: -20,
+        transparentCosts: true,
+        productLine: 'Circulaire Bureauset ReAmstel'
+      };
+    }
+    return Object.assign({}, DEFAULT_HANDOVER);
+  }
+
+  function saveProgress(gameId, statusObj) {
+    try {
+      const all = loadProgress();
+      all[gameId] = Object.assign({}, all[gameId] || {}, statusObj, { updatedAt: new Date().toISOString() });
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  function loadProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function renderProductCardHtml(cardKey) {
+    const card = PRODUCT_CARDS[cardKey] || PRODUCT_CARDS.amstelpro;
+    return `
+      <h4>${card.title}</h4>
+      <p class="muted" style="margin:0 0 8px 0;">${card.note}</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tbody>
+            ${card.specs.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderGlossaryHtml(keys) {
+    const items = keys ? GLOSSARY.filter(([k]) => keys.some(t => k.toLowerCase().includes(t.toLowerCase()))) : GLOSSARY;
+    return `
+      <h4>Vaktaal bij deze beroepstaak</h4>
+      <ul>
+        ${items.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}
+      </ul>
+    `;
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatDateNL() {
+    const d = new Date();
+    return d.toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
+  }
+
+  return {
+    PRODUCT_CARDS,
+    GLOSSARY,
+    isEmbedMode,
+    applyEmbedMode,
+    setSoundEnabled,
+    toggleSound,
+    playTone,
+    shuffle,
+    euro,
+    pct,
+    parseNum,
+    saveHandover,
+    loadHandover,
+    makeHandoverPreset,
+    saveProgress,
+    loadProgress,
+    renderProductCardHtml,
+    renderGlossaryHtml,
+    escapeHtml,
+    formatDateNL
+  };
+})();
+
+
+/* Oefening 3 — P4-K2-W4 (KD p. 52–53): Interactieve Kantoorplattegrond (zones), P3-overdracht & B2B-Offertecalculator (v3.0) */
+window.AW_GAMES = window.AW_GAMES || {};
+
+window.AW_GAMES.game3 = function initGame3(root, ctx) {
+  const VARIANTS = [
+    {
+      id: 'kade44-24',
+      client: 'Kade44 Advies B.V.',
+      contact: 'Nadia Vermeer (Inkoper)',
+      units: 24,
+      zones: [
+        { id: 'bg', name: 'Begane grond · Adviesvloer', desks: 16, access: 'Directe laadroute via expeditiedeur', rows: 4, cols: 4 },
+        { id: 'v2', name: '2e verdieping · Projectteam', desks: 8, access: 'Personenlift (montage op etage)', rows: 2, cols: 4 }
+      ],
+      basePurchase: 520,
+      listPrice: 760,
+      baseLogistics: 480,
+      clientBudgetExVat: 18500,
+      minMargin: 24.0,
+      fallbackDelivery: 10,
+      productCard: 'amstelpro',
+      title: 'Kade44 Advies — 24 werkplekken'
+    },
+    {
+      id: 'haven-18',
+      client: 'Havenlicht Makelaardij B.V.',
+      contact: 'Bram de Vries (Facility)',
+      units: 18,
+      zones: [
+        { id: 'bg', name: 'Begane grond · Balie & Verkoop', desks: 10, access: 'Vrije toegang naast hoofdingang', rows: 2, cols: 5 },
+        { id: 'v1', name: '1e verdieping · Taxateurs', desks: 8, access: 'Goederenlift aanwezig', rows: 2, cols: 4 }
+      ],
+      basePurchase: 520,
+      listPrice: 760,
+      baseLogistics: 420,
+      clientBudgetExVat: 14500,
+      minMargin: 24.0,
+      fallbackDelivery: 5,
+      productCard: 'amstelpro',
+      title: 'Havenlicht Makelaardij — 18 werkplekken (spoed)'
+    },
+    {
+      id: 'groenveld-30',
+      client: 'Groenveld Accountancy B.V.',
+      contact: 'Sanne El-Mansouri (Inkoop)',
+      units: 30,
+      zones: [
+        { id: 'v1', name: '1e verdieping · Auditvloer', desks: 18, access: 'Ruime lift, montage in 1 dag', rows: 3, cols: 6 },
+        { id: 'v2', name: '2e verdieping · Belastingadvies', desks: 12, access: 'Ruime lift, afvoer oude bureaubladen', rows: 2, cols: 6 }
+      ],
+      basePurchase: 500,
+      listPrice: 710,
+      baseLogistics: 540,
+      clientBudgetExVat: 21500,
+      minMargin: 24.0,
+      fallbackDelivery: 15,
+      productCard: 'circulair',
+      title: 'Groenveld Accountancy — 30 werkplekken (circulair)'
+    }
+  ];
+
+  const PRICE_TIERS = [
+    { id: 'tier0', short: '0% staffel', label: '0% staffelkorting (adviesprijs)', discount: 0 },
+    { id: 'tier4', short: '4% staffel', label: '4% staffelkorting (standaard 20+)', discount: 0.04 },
+    { id: 'tier6', short: '6% staffel', label: '6% staffelkorting (scherp B2B-bod)', discount: 0.06 },
+    { id: 'tier12', short: '12% korting', label: '12% korting (forse prijsverlaging)', discount: 0.12 }
+  ];
+
+  let variantIdx = ctx.variantIndex || 0;
+  let state = null;
+
+  function resolveHandover(v, useSaved) {
+    if (useSaved) {
+      const saved = AW.loadHandover(v.fallbackDelivery);
+      if (saved && saved.source === 'oefening-2') return saved;
+    }
+    return AW.makeHandoverPreset(v.fallbackDelivery);
+  }
+
+  function resetState(nextIdx, useSavedP3) {
+    if (typeof nextIdx === 'number') variantIdx = nextIdx % VARIANTS.length;
+    const v = VARIANTS[variantIdx];
+    const handover = resolveHandover(v, useSavedP3 !== false && variantIdx === 0);
+    state = {
+      variant: v,
+      handover: handover,
+      selectedZoneId: v.zones[0].id,
+      inspectedZones: { [v.zones[0].id]: true },
+      // Onopgeloste startstand: 0% staffel (boven budget) en risicovolle/strijdige conceptvoorwaarden!
+      tierId: 'tier0',
+      inSubtotal: '',
+      inLogistics: '',
+      inVat: '',
+      inMargin: '',
+      validity: 'onbeperkt',
+      deliveryCond: 'af_magazijn',
+      paymentCond: '90',
+      zoomed: false,
+      errors: 0,
+      fieldErrors: {},
+      fieldOk: {},
+      feedback: null,
+      showHint: false,
+      openHelp: null,
+      completed: false
+    };
+    ctx.onStatusUpdate({ progress: 'Calculeren', errors: 0, variantLabel: v.title });
+    render();
+  }
+
+  function getExpected() {
+    const v = state.variant;
+    const h = state.handover;
+    const tier = PRICE_TIERS.find(t => t.id === state.tierId) || PRICE_TIERS[0];
+    const unitPrice = Math.round(v.listPrice * (1 - tier.discount) * 100) / 100;
+    const subtotalUnits = Math.round(unitPrice * v.units * 100) / 100;
+
+    const rushFeePerUnit = h.deliveryDays === 5 ? 35 : 0;
+    const rushCostPerUnit = h.deliveryDays === 5 ? 25 : 0;
+    const circularPurchaseDelta = h.deliveryDays === 15 ? -20 : 0;
+
+    const logisticsTotal = Math.round((v.baseLogistics + rushFeePerUnit * v.units) * 100) / 100;
+    const netExVat = Math.round((subtotalUnits + logisticsTotal) * 100) / 100;
+    const vat = Math.round(netExVat * 0.21 * 100) / 100;
+    const grossIncVat = Math.round((netExVat + vat) * 100) / 100;
+
+    const unitPurchase = v.basePurchase + circularPurchaseDelta;
+    const totalCost = Math.round((unitPurchase * v.units + v.baseLogistics * 0.7 + rushCostPerUnit * v.units) * 100) / 100;
+    const marginPct = Math.round(((netExVat - totalCost) / netExVat) * 1000) / 10;
+
+    return {
+      tier, unitPrice, subtotalUnits, rushFeePerUnit, logisticsTotal,
+      netExVat, vat, grossIncVat, unitPurchase, totalCost, marginPct
+    };
+  }
+
+  function getStudentGaugeState() {
+    const v = state.variant;
+    const uSub = AW.parseNum(state.inSubtotal);
+    const uLog = AW.parseNum(state.inLogistics);
+    const uMar = AW.parseNum(state.inMargin);
+
+    const hasNet = !isNaN(uSub) && !isNaN(uLog) && (uSub + uLog) > 0;
+    const studentNet = hasNet ? Math.round((uSub + uLog) * 100) / 100 : null;
+    const budgetOk = hasNet ? studentNet <= v.clientBudgetExVat : null;
+    const budgetBarPct = hasNet
+      ? Math.min(100, Math.max(8, Math.round((studentNet / (v.clientBudgetExVat * 1.18)) * 100)))
+      : 0;
+
+    const hasMar = !isNaN(uMar) && uMar >= 0 && uMar <= 100;
+    const marginOk = hasMar ? uMar >= v.minMargin : null;
+    const marginBarPct = hasMar
+      ? Math.min(100, Math.max(6, Math.round((uMar / 40) * 100)))
+      : 0;
+
+    return { hasNet, studentNet, budgetOk, budgetBarPct, hasMar, uMar, marginOk, marginBarPct };
+  }
+
+  function syncStudentGauges() {
+    const g = getStudentGaugeState();
+    const v = state.variant;
+    const bVal = root.querySelector('#g3-gauge-bval');
+    const bFill = root.querySelector('#g3-gauge-bfill');
+    const mVal = root.querySelector('#g3-gauge-mval');
+    const mFill = root.querySelector('#g3-gauge-mfill');
+    if (bVal && bFill) {
+      if (!g.hasNet) {
+        bVal.textContent = 'Nog niet ingevuld';
+        bVal.className = 'inst-val';
+        bFill.style.width = '0%';
+        bFill.style.background = '#64748B';
+      } else {
+        bVal.textContent = AW.euro(g.studentNet) + (g.budgetOk ? ' (≤ budget)' : ' (> budget)');
+        bVal.className = 'inst-val ' + (g.budgetOk ? 'mint' : 'warn');
+        bFill.style.width = g.budgetBarPct + '%';
+        bFill.style.background = g.budgetOk ? '#2DD4BF' : '#F59E0B';
+      }
+    }
+    if (mVal && mFill) {
+      if (!g.hasMar) {
+        mVal.textContent = 'Nog niet ingevuld';
+        mVal.className = 'inst-val';
+        mFill.style.width = '0%';
+        mFill.style.background = '#64748B';
+      } else {
+        mVal.textContent = AW.pct(g.uMar) + (g.marginOk ? ` (≥ ${AW.pct(v.minMargin)})` : ` (< ${AW.pct(v.minMargin)})`);
+        mVal.className = 'inst-val ' + (g.marginOk ? 'mint' : 'danger');
+        mFill.style.width = g.marginBarPct + '%';
+        mFill.style.background = g.marginOk ? '#2DD4BF' : '#FB923C';
+      }
+    }
+  }
+
+  function renderFloorplanSvg(v, h) {
+    const z0 = v.zones[0];
+    const z1 = v.zones[1];
+    const topColor = h.deliveryDays === 15 ? '#C8A986' : '#CBD5E1';
+
+    function drawZoneDesks(zone, startX, startY, maxW, maxH) {
+      const items = [];
+      const cols = zone.cols;
+      const rows = Math.ceil(zone.desks / cols);
+      const cellW = Math.floor(maxW / cols);
+      const cellH = Math.floor(maxH / Math.max(2, rows));
+      const dw = Math.min(34, cellW - 8);
+      for (let i = 0; i < zone.desks; i++) {
+        const c = i % cols;
+        const r = Math.floor(i / cols);
+        const x = startX + c * cellW + Math.floor((cellW - dw) / 2);
+        const y = startY + r * cellH + 4;
+        items.push(`
+          <rect x="${x}" y="${y}" width="${dw}" height="12" rx="2" fill="${topColor}" stroke="#475569"></rect>
+          <rect x="${x + Math.floor(dw / 2) - 5}" y="${y + 2}" width="10" height="4" rx="1" fill="#38BDF8" opacity="0.75"></rect>
+          <circle cx="${x + Math.floor(dw / 2)}" cy="${y + 17}" r="3.6" fill="#0F766E" stroke="#162A3A" stroke-width="0.8"></circle>
+        `);
+      }
+      return items.join('');
+    }
+
+    const z0Sel = state.selectedZoneId === z0.id;
+    const z1Sel = state.selectedZoneId === z1.id;
+    const activeZone = v.zones.find(z => z.id === state.selectedZoneId) || z0;
+    const bothChecked = v.zones.every(z => state.inspectedZones[z.id]);
+
+    const truckColor = h.deliveryDays === 5 ? '#EA580C' : (h.deliveryDays === 15 ? '#15803D' : '#1D4ED8');
+    const deliveryNote = h.deliveryDays === 5 ? 'SPOED + AVONDMONTAGE (+€35/st)' : (h.deliveryDays === 15 ? 'CIRCULAIR PARTIJ (−€20 INKOOP/ST)' : 'STANDAARD B2B-TARIEF');
+
+    return `
+      <svg viewBox="0 0 640 256" role="img" aria-label="Interactieve kantoorplattegrond ${AW.escapeHtml(v.client)} met klikbare afdelingszones en P3-leverbelofte ${h.deliveryDays} werkdagen">
+        <!-- Kantoorvloer achtergrond -->
+        <rect x="8" y="8" width="360" height="240" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"></rect>
+        <text x="18" y="25" font-size="9.5" font-weight="800" fill="#162A3A">KANTOORPLATTEGROND · KLIK OP EEN ZONE OM TE TELLEN</text>
+
+        <!-- Klikbare Zone 1 (boven) -->
+        <g class="svg-clickable" data-zone="${z0.id}" tabindex="0" role="button" aria-pressed="${z0Sel}" aria-label="${AW.escapeHtml(z0.name)}: ${z0.desks} werkplekken">
+          <rect x="18" y="34" width="340" height="92" rx="6" fill="${z0Sel ? '#ECFDF5' : '#EEF2F6'}" stroke="${z0Sel ? '#0F766E' : '#94A3B8'}" stroke-width="${z0Sel ? '2.2' : '1.2'}"></rect>
+          <text x="26" y="48" font-size="8.8" font-weight="800" fill="#0F766E">${AW.escapeHtml(z0.name)} · ${z0.desks} plekken</text>
+          ${drawZoneDesks(z0, 24, 54, 326, 68)}
+        </g>
+
+        <!-- Klikbare Zone 2 (onder) -->
+        <g class="svg-clickable" data-zone="${z1.id}" tabindex="0" role="button" aria-pressed="${z1Sel}" aria-label="${AW.escapeHtml(z1.name)}: ${z1.desks} werkplekken">
+          <rect x="18" y="134" width="340" height="72" rx="6" fill="${z1Sel ? '#ECFDF5' : '#EEF2F6'}" stroke="${z1Sel ? '#0F766E' : '#94A3B8'}" stroke-width="${z1Sel ? '2.2' : '1.2'}"></rect>
+          <text x="26" y="148" font-size="8.8" font-weight="800" fill="#0F766E">${AW.escapeHtml(z1.name)} · ${z1.desks} plekken</text>
+          ${drawZoneDesks(z1, 24, 152, 326, 50)}
+        </g>
+
+        <!-- Zone-infobalk onderaan plattegrond -->
+        <rect x="18" y="213" width="340" height="27" rx="5" fill="#162A3A"></rect>
+        <text x="28" y="230" font-size="8.7" font-weight="700" fill="#5EEAD4">${AW.escapeHtml(activeZone.name)}: ${activeZone.desks} st · ${AW.escapeHtml(activeZone.access)}</text>
+
+        <!-- Laadperron & P3-overdrachtskaart rechts -->
+        <rect x="380" y="8" width="252" height="108" rx="8" fill="#162A3A" stroke="#2E4D66"></rect>
+        <text x="394" y="28" font-size="10" font-weight="800" fill="#5EEAD4">P3-OVERDRACHT · LEVERBELOFTE</text>
+        <g transform="translate(394, 42)">
+          <rect x="0" y="2" width="54" height="26" rx="4" fill="${truckColor}"></rect>
+          <rect x="54" y="9" width="18" height="19" rx="3" fill="${truckColor}"></rect>
+          <rect x="58" y="12" width="10" height="8" rx="1" fill="#E0F2FE"></rect>
+          <circle cx="14" cy="30" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"></circle>
+          <circle cx="58" cy="30" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"></circle>
+          <text x="27" y="19" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${h.deliveryDays} wd</text>
+        </g>
+        <text x="478" y="56" font-size="11" font-weight="800" fill="#FFFFFF">${h.deliveryDays} werkdagen</text>
+        <text x="478" y="72" font-size="9" fill="#CBD5E1">${AW.escapeHtml(h.source === 'oefening-2' ? 'Uit jouw Oefening 2' : 'P3-standaard bij variant')}</text>
+        <rect x="394" y="86" width="224" height="20" rx="4" fill="rgba(255,255,255,0.1)"></rect>
+        <text x="506" y="100" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FCD34D">${deliveryNote}</text>
+
+        <!-- Offerteblad-checklist rechtsonder -->
+        <rect x="380" y="126" width="252" height="122" rx="8" fill="#FFFDF7" stroke="#CBD5E1" stroke-width="1.5"></rect>
+        <rect x="380" y="126" width="252" height="24" rx="8" fill="#0F766E"></rect>
+        <text x="394" y="142" font-size="10" font-weight="800" fill="#FFFFFF">OFFERTEBLAD · STATUS CHECK</text>
+        <text x="394" y="165" font-size="9.2" font-weight="700" fill="${bothChecked ? '#15803D' : '#36404D'}">${bothChecked ? '✓' : '○'} Zones geteld: ${z0.desks} + ${z1.desks} = ${v.units} plekken</text>
+        <text x="394" y="182" font-size="9.2" font-weight="700" fill="${state.fieldOk.sub ? '#15803D' : '#36404D'}">${state.fieldOk.sub ? '✓' : '○'} Subtotaal werkplekken excl. btw</text>
+        <text x="394" y="199" font-size="9.2" font-weight="700" fill="${state.fieldOk.log ? '#15803D' : '#36404D'}">${state.fieldOk.log ? '✓' : '○'} Transport, montage &amp; P3-belofte</text>
+        <text x="394" y="216" font-size="9.2" font-weight="700" fill="${state.fieldOk.vat ? '#15803D' : '#36404D'}">${state.fieldOk.vat ? '✓' : '○'} 21% BTW over netto totaal</text>
+        <text x="394" y="233" font-size="9.2" font-weight="700" fill="${state.fieldOk.mar ? '#15803D' : '#36404D'}">${state.fieldOk.mar ? '✓' : '○'} Brutomarge (norm ≥ ${AW.pct(v.minMargin)})</text>
+        ${state.completed ? `<rect x="528" y="196" width="94" height="26" rx="4" fill="#F0FDF4" stroke="#15803D" stroke-width="2" transform="rotate(-7 575 209)"></rect><text x="575" y="213" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D" transform="rotate(-7 575 209)">✓ VERZONDEN</text>` : ''}
+      </svg>
+    `;
+  }
+
+  function validateOffer() {
+    const v = state.variant;
+    const h = state.handover;
+    const exp = getExpected();
+    state.fieldErrors = {};
+    state.fieldOk = {};
+
+    if (exp.marginPct < v.minMargin) {
+      state.errors += 1;
+      AW.playTone('block');
+      state.feedback = {
+        type: 'block',
+        icon: '⛔',
+        title: 'Verzending geblokkeerd: brutomarge onder bedrijfsnorm!',
+        body: `Met ${exp.tier.label} zakt de brutomarge (${AW.pct(exp.marginPct)}) onder het minimum van ${AW.pct(v.minMargin)}. AmstelWerk Interieur houdt dan onvoldoende marge over voor montage en garantie. Kies eerst een gezondere staffel en reken opnieuw.`,
+        hint: 'Bereken zelf de marge bij 4% of 6% staffel: ((omzet excl. btw − totale kostprijs) / omzet excl. btw) × 100%.'
+      };
+      updateHeader();
+      render();
+      return;
+    }
+
+    if (state.validity === 'onbeperkt' || state.paymentCond === '90' || state.deliveryCond === 'af_magazijn') {
+      state.errors += 1;
+      AW.playTone('block');
+      let msg = '';
+      if (state.validity === 'onbeperkt') msg = 'Onbeperkte geldigheid geeft een groot inkoopprijsrisico; begrens de offerte op 14 of 30 dagen.';
+      else if (state.paymentCond === '90') msg = '90 dagen achteraf zonder kredietdekking valt buiten het beleid; kies 14 of 30 dagen netto.';
+      else msg = `Op de P3-pagina is levering inclusief montage binnen ${h.deliveryDays} werkdagen beloofd. "Af magazijn" is strijdig met het online aanbod.`;
+      state.feedback = {
+        type: 'block',
+        icon: '⛔',
+        title: 'Verzending geblokkeerd: risicovolle of strijdige offertevoorwaarde',
+        body: msg,
+        hint: 'Herstel alle drie de conceptvoorwaarden: 14 of 30 dagen geldigheid, Franco incl. montage (conform P3) en 14 of 30 dagen netto betaling.'
+      };
+      updateHeader();
+      render();
+      return;
+    }
+
+    if (exp.netExVat > v.clientBudgetExVat) {
+      state.errors += 1;
+      AW.playTone('warn');
+      state.feedback = {
+        type: 'warn',
+        icon: '⚠',
+        title: 'Gekozen staffel overschrijdt het maximale klantbudget (' + AW.euro(v.clientBudgetExVat) + ')',
+        body: `Gevolg: de inkoper van ${v.client} wijst een offerte van ${AW.euro(exp.netExVat)} excl. btw direct af. Kies een scherpere staffel die wél boven ${AW.pct(v.minMargin)} marge blijft.`,
+        hint: 'Bereken welke staffel (4% of 6%) inclusief transport en eventuele P3-spoedtoeslag binnen het klantbudget blijft.'
+      };
+      updateHeader();
+      render();
+      return;
+    }
+
+    const uSub = AW.parseNum(state.inSubtotal);
+    const uLog = AW.parseNum(state.inLogistics);
+    const uVat = AW.parseNum(state.inVat);
+    const uMar = AW.parseNum(state.inMargin);
+
+    if (isNaN(uSub) || isNaN(uLog) || isNaN(uVat) || isNaN(uMar)) {
+      AW.playTone('warn');
+      state.feedback = {
+        type: 'warn',
+        icon: '⚠',
+        title: 'Vul eerst alle vier de rekenvelden zelf in',
+        body: 'Bereken subtotaal werkplekken, transport/montage incl. P3-leverbelofte, 21% btw en brutomarge (%). Raadpleeg zo nodig "🧭 Rekenstappen".'
+      };
+      render();
+      return;
+    }
+
+    const wrong = [];
+    if (Math.abs(uSub - exp.subtotalUnits) > 1.5) { state.fieldErrors.sub = true; wrong.push('Subtotaal werkplekken'); } else state.fieldOk.sub = true;
+    if (Math.abs(uLog - exp.logisticsTotal) > 1.5) { state.fieldErrors.log = true; wrong.push('Transport, montage & leverbelofte'); } else state.fieldOk.log = true;
+    if (Math.abs(uVat - exp.vat) > 2.0) { state.fieldErrors.vat = true; wrong.push('21% BTW'); } else state.fieldOk.vat = true;
+    if (Math.abs(uMar - exp.marginPct) > 0.6) { state.fieldErrors.mar = true; wrong.push('Brutomarge (%)'); } else state.fieldOk.mar = true;
+
+    if (wrong.length > 0) {
+      state.errors += 1;
+      AW.playTone('warn');
+      const extraMsg = state.fieldErrors.log && h.deliveryDays === 5
+        ? ` Let op: bij de P3-leverbelofte van 5 werkdagen komt er € 35,00 spoedtoeslag per werkplek bovenop het vaste transportbedrag!`
+        : '';
+      state.feedback = {
+        type: 'warn',
+        icon: '⚠',
+        title: 'Rekenfout in: ' + wrong.join(', '),
+        body: 'Gevolg: een rekenfout in de offerte kost marge of schaadt je zakelijke geloofwaardigheid.' + extraMsg,
+        hint: `Controleer met: Subtotaal = ${v.units} × ${AW.euro(exp.unitPrice)} | Logistiek = ${AW.euro(v.baseLogistics)} + (${v.units} × ${AW.euro(exp.rushFeePerUnit)}) | BTW = 21% × (Subtotaal + Logistiek) | Brutomarge = ((Omzet excl. btw − ${AW.euro(exp.totalCost)}) / Omzet excl. btw) × 100%.`
+      };
+      updateHeader();
+      render();
+      return;
+    }
+
+    state.completed = true;
+    AW.playTone('ok');
+    state.feedback = {
+      type: 'ok',
+      icon: '✓',
+      title: 'Zakelijke offerte foutloos berekend en verzonden!',
+      body: `Netto offerte voor ${v.client}: ${AW.euro(exp.netExVat)} excl. btw (${AW.euro(exp.grossIncVat)} incl. btw), brutomarge ${AW.pct(exp.marginPct)} bij P3-leverbelofte ${h.deliveryDays} werkdagen.`
+    };
+    AW.saveProgress('game3', { completed: true, errors: state.errors, variant: v.id, netExVat: exp.netExVat, marginPct: exp.marginPct });
+    updateHeader();
+    render();
+  }
+
+  function updateHeader() {
+    ctx.onStatusUpdate({
+      progress: state.completed ? 'Verzonden ✓' : 'Calculeren',
+      errors: state.errors,
+      variantLabel: state.variant.title
+    });
+  }
+
+  function render() {
+    const v = state.variant;
+    const h = state.handover;
+    const exp = getExpected();
+    const g = getStudentGaugeState();
+    const budgetMarkerPct = Math.round((1 / 1.18) * 100);
+    const marginMarkerPct = Math.round((v.minMargin / 40) * 100);
+
+    const bannerType = state.feedback ? state.feedback.type : 'info';
+    const bannerIcon = state.feedback ? state.feedback.icon : 'ℹ';
+    const bannerTitle = state.feedback ? state.feedback.title : 'Conceptofferte staat nog open — reken zelf door en herstel de voorwaarden';
+    const bannerBody = state.feedback
+      ? state.feedback.body
+      : 'De conceptofferte start op 0% staffel en risicovolle voorwaarden. Inspecteer de zones op de plattegrond, kies een passende staffel, reken zelf alle 4 velden uit (jouw invoer beweegt de meetbalken) en pas de voorwaarden aan.';
+
+    root.innerHTML = `
+      <section class="mission-bar role-p4" aria-label="Praktijkopdracht">
+        <div class="mission-top">
+          <div class="mission-badges">
+            <span class="badge badge-p4">Rol P4 · Junior accountmanager (25877, niv. 4)</span>
+            <span class="badge badge-neutral">P4-K2-W4 · KD p. 52–53</span>
+            <span class="badge badge-neutral">Richttijd: 5–10 min</span>
+            <span class="badge badge-neutral">Klant: ${AW.escapeHtml(v.client)}</span>
+          </div>
+        </div>
+        <p class="mission-text">Werk de conceptofferte uit voor <strong>${AW.escapeHtml(v.client)}</strong> (max. budget ${AW.euro(v.clientBudgetExVat)} excl. btw). Inspecteer de werkplekzones op de plattegrond, verwerk de P3-leverbelofte in je eigen calculatie en corrigeer de voorwaarden.</p>
+        <div class="safety-strip" role="note">
+          <span aria-hidden="true">⚠</span>
+          <span>Commerciële veiligheidsregel: minimale brutomarge is ${AW.pct(v.minMargin)}. Offertes onder marge of met ongedekte/strijdige voorwaarden worden geblokkeerd.</span>
+        </div>
+        <div class="handover-strip">
+          <span><strong>Overdracht uit P3 (online pagina):</strong> ${AW.escapeHtml(h.deliveryLabel)} · ${h.source === 'oefening-2' ? 'Overgenomen uit jouw Oefening 2' : 'Standaard P3-overdracht bij deze variant'}</span>
+          <span class="flex-row" style="gap:6px;">
+            <label for="g3-p3-switch" style="font-size:0.82rem;font-weight:700;">Test andere P3-belofte:</label>
+            <select id="g3-p3-switch" style="min-height:34px;padding:4px 8px;border-radius:6px;border:1px solid #93C5FD;background:#FFF;">
+              <option value="5" ${h.deliveryDays === 5 ? 'selected' : ''}>5 wd (Spoed +€ 35/st)</option>
+              <option value="10" ${h.deliveryDays === 10 ? 'selected' : ''}>10 wd (Standaard)</option>
+              <option value="15" ${h.deliveryDays === 15 ? 'selected' : ''}>15 wd (Circulair −€ 20 inkoop/st)</option>
+            </select>
+          </span>
+        </div>
+        <div class="help-toolbar">
+          <button type="button" class="btn btn-sm" data-help="kaart" aria-expanded="${state.openHelp === 'kaart'}">📋 Fictieve productkaart</button>
+          <button type="button" class="btn btn-sm" data-help="stappen" aria-expanded="${state.openHelp === 'stappen'}">🧭 Rekenstappen &amp; formules</button>
+          <button type="button" class="btn btn-sm" data-help="vaktaal" aria-expanded="${state.openHelp === 'vaktaal'}">📘 Vaktaal</button>
+        </div>
+        ${state.openHelp === 'kaart' ? `<div class="help-drawer">${AW.renderProductCardHtml(v.productCard)}</div>` : ''}
+        ${state.openHelp === 'stappen' ? `
+          <div class="help-drawer">
+            <h4>Rekenstappen &amp; formules (P4-K2-W4)</h4>
+            <ol>
+              <li><strong>Aantal werkplekken:</strong> tel de twee zones op de kantoorplattegrond bij elkaar op.</li>
+              <li><strong>Subtotaal werkplekken:</strong> aantal werkplekken × netto stuksprijs bij gekozen staffel.</li>
+              <li><strong>Transport, montage &amp; P3-leverbelofte:</strong> vast bedrag + (aantal × P3-spoedtoeslag per stuk).</li>
+              <li><strong>21% BTW:</strong> 0,21 × (subtotaal werkplekken + logistiek).</li>
+              <li><strong>Brutomarge (%):</strong> ((omzet excl. btw − totale kostprijs) / omzet excl. btw) × 100%.</li>
+            </ol>
+          </div>` : ''}
+        ${state.openHelp === 'vaktaal' ? `<div class="help-drawer">${AW.renderGlossaryHtml(['Brutomarge', 'Staffel', 'TCO', 'Orderbevestiging'])}</div>` : ''}
+      </section>
+
+      <div class="status-banner ${bannerType}" role="status" aria-live="polite">
+        <div>
+          <strong>${bannerIcon} ${AW.escapeHtml(bannerTitle)}</strong>
+          <div style="margin-top:3px;">${AW.escapeHtml(bannerBody)}</div>
+          ${state.feedback && state.feedback.hint ? `
+            <div class="mt-8">
+              ${state.showHint
+                ? `<strong>💡 Hint:</strong> ${AW.escapeHtml(state.feedback.hint)}`
+                : `<button type="button" class="btn btn-sm" id="g3-show-hint">💡 Hint tonen</button>`}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+
+      <div class="workspace-grid stage-focus ${state.zoomed ? 'zoomed' : ''}">
+        <div class="card">
+          <div class="card-title">
+            <span>Interactieve Kantoorplattegrond &amp; Eigen Calculatiemeter</span>
+            <button type="button" class="btn btn-sm" id="g3-zoom" aria-pressed="${state.zoomed}">${state.zoomed ? '⤡ Verkleinen' : '⤢ Vergroten'}</button>
+          </div>
+
+          <div class="svg-stage">
+            ${renderFloorplanSvg(v, h)}
+          </div>
+
+          <div class="instrument-panel mt-12" aria-label="Eigen calculatie versus budget en marge">
+            <div class="instrument-header">
+              <span class="instrument-title">Jouw berekende waarden vs. drempels (witte strepen = budget &amp; ${AW.pct(v.minMargin)} norm)</span>
+              <span style="font-size:0.78rem;color:#CBD5E1;">Beweegt op jouw eigen invoer</span>
+            </div>
+            <div class="instrument-grid two">
+              <div class="inst-metric">
+                <div class="inst-label">Jouw omzet excl. btw (budget max. ${AW.euro(v.clientBudgetExVat)})</div>
+                <div class="inst-val ${g.hasNet ? (g.budgetOk ? 'mint' : 'warn') : ''}" id="g3-gauge-bval">${g.hasNet ? AW.euro(g.studentNet) + (g.budgetOk ? ' (≤ budget)' : ' (> budget)') : 'Nog niet ingevuld'}</div>
+                <div class="gauge-track">
+                  <div class="gauge-fill" id="g3-gauge-bfill" style="width:${g.budgetBarPct}%;background:${!g.hasNet ? '#64748B' : (g.budgetOk ? '#2DD4BF' : '#F59E0B')};"></div>
+                  <div class="gauge-marker" style="left:${budgetMarkerPct}%;" title="Klantbudget"></div>
+                </div>
+                <div class="inst-sub">Stuksprijs bij ${exp.tier.short}: ${AW.euro(exp.unitPrice)} excl. btw</div>
+              </div>
+              <div class="inst-metric">
+                <div class="inst-label">Jouw berekende brutomarge (min. ${AW.pct(v.minMargin)})</div>
+                <div class="inst-val ${g.hasMar ? (g.marginOk ? 'mint' : 'danger') : ''}" id="g3-gauge-mval">${g.hasMar ? AW.pct(g.uMar) + (g.marginOk ? ` (≥ ${AW.pct(v.minMargin)})` : ` (< ${AW.pct(v.minMargin)})`) : 'Nog niet ingevuld'}</div>
+                <div class="gauge-track">
+                  <div class="gauge-fill" id="g3-gauge-mfill" style="width:${g.marginBarPct}%;background:${!g.hasMar ? '#64748B' : (g.marginOk ? '#2DD4BF' : '#FB923C')};"></div>
+                  <div class="gauge-marker" style="left:${marginMarkerPct}%;" title="Minimummarge 24%"></div>
+                </div>
+                <div class="inst-sub">Totale kostprijs order: ${AW.euro(exp.totalCost)}</div>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="card-title mt-16">1. Werkgegevens &amp; staffelkeuze</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <tbody>
+                <tr><th>Zones op plattegrond</th><td><strong>${v.zones[0].desks} + ${v.zones[1].desks} werkplekken</strong></td><th>Adviesprijs bundel</th><td>${AW.euro(v.listPrice)} excl. btw</td></tr>
+                <tr><th>Inkoopprijs bundel</th><td>${AW.euro(exp.unitPurchase)} ${h.deliveryDays === 15 ? '(−€ 20 circulair)' : ''}</td><th>Vast transport &amp; montage</th><td>${AW.euro(v.baseLogistics)} excl. btw</td></tr>
+                <tr><th>P3-spoedtoeslag</th><td>${h.deliveryDays === 5 ? '+€ 35,00 / stuk (kost € 25/st)' : '€ 0,00 / stuk'}</td><th>Totale kostprijs order</th><td><strong>${AW.euro(exp.totalCost)}</strong> (incl. 70% vaste logistiekkost)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tile-grid cols-4 mt-12" role="radiogroup" aria-label="Staffelkorting">
+            ${PRICE_TIERS.map(t => {
+              const up = Math.round(v.listPrice * (1 - t.discount) * 100) / 100;
+              return `
+                <button type="button" class="choice-tile p4 ${state.tierId === t.id ? 'selected' : ''}" data-tier="${t.id}" role="radio" aria-checked="${state.tierId === t.id}">
+                  <span class="choice-tile-title">${AW.escapeHtml(t.short)}</span>
+                  <span class="choice-tile-sub">${AW.euro(up)} / stuk</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h2 class="card-title">2. Eigen offertecalculatie invullen</h2>
+            <div class="form-grid" style="grid-template-columns:1fr;">
+              <div class="field">
+                <label for="g3-sub">Subtotaal werkplekken excl. btw (€)</label>
+                <input id="g3-sub" type="text" inputmode="decimal" placeholder="0,00" value="${AW.escapeHtml(state.inSubtotal)}" class="${state.fieldErrors.sub ? 'field-error' : (state.fieldOk.sub ? 'field-ok' : '')}">
+              </div>
+              <div class="field">
+                <label for="g3-log">Transport, montage &amp; leverbelofte (€)</label>
+                <input id="g3-log" type="text" inputmode="decimal" placeholder="0,00" value="${AW.escapeHtml(state.inLogistics)}" class="${state.fieldErrors.log ? 'field-error' : (state.fieldOk.log ? 'field-ok' : '')}">
+              </div>
+              <div class="field">
+                <label for="g3-vat">21% BTW over totaal excl. btw (€)</label>
+                <input id="g3-vat" type="text" inputmode="decimal" placeholder="0,00" value="${AW.escapeHtml(state.inVat)}" class="${state.fieldErrors.vat ? 'field-error' : (state.fieldOk.vat ? 'field-ok' : '')}">
+              </div>
+              <div class="field">
+                <label for="g3-mar">Brutomarge (%)</label>
+                <input id="g3-mar" type="text" inputmode="decimal" placeholder="0,0" value="${AW.escapeHtml(state.inMargin)}" class="${state.fieldErrors.mar ? 'field-error' : (state.fieldOk.mar ? 'field-ok' : '')}">
+              </div>
+            </div>
+
+            <h2 class="card-title mt-16">3. Offertevoorwaarden herstellen</h2>
+            <div class="field">
+              <label>Geldigheid offerte</label>
+              <div class="tile-grid cols-3">
+                ${[['14','14 dagen'],['30','30 dagen'],['onbeperkt','Onbeperkt']].map(([val, lbl]) => `
+                  <button type="button" class="choice-tile p4 ${state.validity === val ? 'selected' : ''}" data-val="${val}" style="min-height:42px;padding:7px 9px;">
+                    <span class="choice-tile-title" style="font-size:0.82rem;">${lbl}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="field mt-12">
+              <label>Leveringsconditie</label>
+              <div class="tile-grid">
+                <button type="button" class="choice-tile p4 ${state.deliveryCond === 'franco_montage' ? 'selected' : ''}" data-delc="franco_montage">
+                  <span class="choice-tile-title" style="font-size:0.82rem;">Franco incl. montage</span>
+                  <span class="choice-tile-sub">${h.deliveryDays} wd (conform P3)</span>
+                </button>
+                <button type="button" class="choice-tile p4 ${state.deliveryCond === 'af_magazijn' ? 'selected' : ''}" data-delc="af_magazijn">
+                  <span class="choice-tile-title" style="font-size:0.82rem;">Af magazijn</span>
+                  <span class="choice-tile-sub">Zonder montage</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field mt-12">
+              <label>Betalingstermijn</label>
+              <div class="tile-grid cols-3">
+                ${[['14','14 d netto'],['30','30 d netto'],['90','90 d achteraf']].map(([val, lbl]) => `
+                  <button type="button" class="choice-tile p4 ${state.paymentCond === val ? 'selected' : ''}" data-payc="${val}" style="min-height:42px;padding:7px 9px;">
+                    <span class="choice-tile-title" style="font-size:0.82rem;">${lbl}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex-row mt-16">
+              <button type="button" class="btn btn-primary" id="g3-submit" style="width:100%;">Offerte controleren &amp; verzenden</button>
+              ${state.completed ? `<button type="button" class="btn" id="g3-next-variant" style="width:100%;">↻ Opnieuw (nieuwe klant &amp; aantallen)</button>` : ''}
+              ${state.completed && ctx.onNavigate ? `<button type="button" class="btn btn-secondary" id="g3-go-next" style="width:100%;">Verder naar Oefening 4 →</button>` : ''}
+            </div>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    // Bindings
+    root.querySelectorAll('[data-help]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-help');
+        state.openHelp = state.openHelp === key ? null : key;
+        render();
+      });
+    });
+
+    root.querySelector('#g3-zoom').addEventListener('click', () => { state.zoomed = !state.zoomed; render(); });
+
+    root.querySelectorAll('[data-zone]').forEach(el => {
+      const selectZone = () => {
+        const zid = el.getAttribute('data-zone');
+        state.selectedZoneId = zid;
+        state.inspectedZones[zid] = true;
+        AW.playTone('info');
+        render();
+      };
+      el.addEventListener('click', selectZone);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectZone(); }
+      });
+    });
+
+    root.querySelector('#g3-p3-switch').addEventListener('change', e => {
+      state.handover = AW.makeHandoverPreset(Number(e.target.value));
+      state.feedback = null;
+      state.fieldErrors = {};
+      state.fieldOk = {};
+      render();
+    });
+
+    root.querySelectorAll('[data-tier]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tierId = btn.getAttribute('data-tier');
+        state.feedback = null;
+        state.fieldErrors = {};
+        state.fieldOk = {};
+        AW.playTone('info');
+        render();
+      });
+    });
+
+    root.querySelector('#g3-sub').addEventListener('input', e => { state.inSubtotal = e.target.value; syncStudentGauges(); });
+    root.querySelector('#g3-log').addEventListener('input', e => { state.inLogistics = e.target.value; syncStudentGauges(); });
+    root.querySelector('#g3-vat').addEventListener('input', e => { state.inVat = e.target.value; });
+    root.querySelector('#g3-mar').addEventListener('input', e => { state.inMargin = e.target.value; syncStudentGauges(); });
+
+    root.querySelectorAll('[data-val]').forEach(btn => {
+      btn.addEventListener('click', () => { state.validity = btn.getAttribute('data-val'); render(); });
+    });
+    root.querySelectorAll('[data-delc]').forEach(btn => {
+      btn.addEventListener('click', () => { state.deliveryCond = btn.getAttribute('data-delc'); render(); });
+    });
+    root.querySelectorAll('[data-payc]').forEach(btn => {
+      btn.addEventListener('click', () => { state.paymentCond = btn.getAttribute('data-payc'); render(); });
+    });
+
+    root.querySelector('#g3-submit').addEventListener('click', validateOffer);
+
+    const hintBtn = root.querySelector('#g3-show-hint');
+    if (hintBtn) hintBtn.addEventListener('click', () => { state.showHint = true; render(); });
+
+    const nextVar = root.querySelector('#g3-next-variant');
+    if (nextVar) nextVar.addEventListener('click', () => resetState(variantIdx + 1, false));
+
+    const goNext = root.querySelector('#g3-go-next');
+    if (goNext && ctx.onNavigate) goNext.addEventListener('click', () => ctx.onNavigate('game4'));
+  }
+
+  resetState(variantIdx, true);
+  return { resetNextVariant: () => resetState(variantIdx + 1, false) };
+};
+
+
+(function () {
+  AW.applyEmbedMode();
+  const root = document.getElementById('app-root');
+  const statProg = document.getElementById('stat-progress');
+  const statErr = document.getElementById('stat-errors');
+  const retryBtn = document.getElementById('btn-retry');
+  const soundBtn = document.getElementById('btn-sound');
+
+  soundBtn.addEventListener('click', AW.toggleSound);
+  retryBtn.style.display = 'inline-flex';
+
+  const instance = window.AW_GAMES.game3(root, {
+    variantIndex: 0,
+    onNavigate: null,
+    onStatusUpdate: function (st) {
+      if (st.progress) statProg.textContent = st.progress;
+      statErr.textContent = 'Fouten: ' + (st.errors || 0);
+    }
+  });
+
+  retryBtn.addEventListener('click', function () {
+    instance.resetNextVariant();
+  });
+})();
+
+  </script>
+</body>
+</html>
