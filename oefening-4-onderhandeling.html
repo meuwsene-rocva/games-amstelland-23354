@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oefening 4: Offerte-onderhandeling (KD 23354) — MBO College Amstelland</title>
-  
-  
-  
   <style>
 :root {
   /* Huisstijl MBO College Amstelland / ROC van Amsterdam */
@@ -1398,6 +1395,157 @@ table.data-table tr.highlight-row {
 .flex-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .muted { color: var(--brand-muted); font-size: 0.88rem; }
 
+/* Ronde 3: Anonieme klantberichten, Live Offerteblad & Overdrachtsmap */
+.chat-link-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .chat-link-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chat-link-card {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--brand-border);
+  background: #FFFFFF;
+  color: var(--brand-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chat-link-card:hover {
+  border-color: #64748B;
+  background: #F8FAFC;
+}
+
+.chat-link-card.selected {
+  border-color: var(--role-p3);
+  background: var(--role-p3-bg);
+  box-shadow: inset 0 0 0 1px var(--role-p3);
+}
+
+.quote-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #CBD5E1;
+  border-top: 5px solid var(--role-p4);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.quote-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.quote-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  border-bottom: 1px dashed #E2E8F0;
+}
+
+.quote-line:last-child {
+  border-bottom: none;
+}
+
+.quote-line.total {
+  border-top: 2px solid #36404D;
+  border-bottom: none;
+  margin-top: 4px;
+  padding-top: 7px;
+  font-size: 0.93rem;
+  font-weight: 800;
+}
+
+.quote-line.risk {
+  color: #9A3412;
+  background: #FFF7ED;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.handover-dossier {
+  background: #FFFDF7;
+  border: 1.5px solid #94A3B8;
+  border-left: 5px solid var(--role-p3);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.handover-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .handover-dossier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dossier-slot {
+  background: #FFFFFF;
+  border: 1px solid #D8DEE6;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.dossier-slot.submitted {
+  border-color: var(--status-ok-border);
+  background: #F0FDF4;
+}
+
+.dossier-slot.pending {
+  border-style: dashed;
+  background: #F8FAFC;
+  color: var(--brand-muted);
+}
+
+/* Compact one-screen polish voor Oefening 2 */
+.compact-mission {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.compact-mission .mission-text {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.compact-mission .safety-strip {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.compact-banner {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
 /* Print styling for Oefencertificaat */
 @media print {
   * {
@@ -1773,6 +1921,44 @@ window.AW = (function () {
     return d.toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
   }
 
+  function captureFocus(root) {
+    const el = document.activeElement;
+    if (!el || !root || !root.contains(el)) return null;
+    if (el.id) return { selector: '#' + el.id };
+    const attrs = [
+      'data-bundle', 'data-delivery', 'data-svg-bundle', 'data-svg-delivery',
+      'data-add-block', 'data-remove-slot', 'data-move',
+      'data-seg', 'data-bar', 'data-chat-pick', 'data-evidence', 'data-action', 'data-export',
+      'data-pay', 'data-del', 'data-trade', 'data-r1', 'data-r2', 'data-order-row', 'data-fix-row',
+      'data-p5-seg', 'data-p5-bar', 'data-p5-sig', 'data-p5-exp', 'data-p5-del', 'data-p5-tier',
+      'data-p5-val', 'data-p5-delc', 'data-p5-payc', 'data-p5-r1', 'data-p5-npay', 'data-p5-ndel',
+      'data-p5-ntrade', 'data-p5-orow', 'data-p5-fix', 'data-help', 'data-tab'
+    ];
+    for (let i = 0; i < attrs.length; i++) {
+      const val = el.getAttribute(attrs[i]);
+      if (val !== null) {
+        return { selector: `[${attrs[i]}="${CSS.escape ? CSS.escape(val) : val}"]`, attr: attrs[i], val };
+      }
+    }
+    return null;
+  }
+
+  function restoreFocus(root, snap, explicitSelector) {
+    if (!root) return;
+    const targetSel = explicitSelector || (snap && snap.selector);
+    if (!targetSel) return;
+    const el = root.querySelector(targetSel);
+    if (el && !el.disabled) {
+      el.focus({ preventScroll: true });
+      return;
+    }
+    // Als het element nu disabled is (bijv. '+ Plaats' na plaatsing), schuif naar eerste actieve fallback in de kaart
+    if (snap && snap.attr === 'data-add-block') {
+      const nextBtn = root.querySelector('[data-add-block]:not(:disabled)') || root.querySelector('[data-remove-slot]') || root.querySelector('#g2-transparent');
+      if (nextBtn) nextBtn.focus({ preventScroll: true });
+    }
+  }
+
   return {
     PRODUCT_CARDS,
     GLOSSARY,
@@ -1793,12 +1979,14 @@ window.AW = (function () {
     renderProductCardHtml,
     renderGlossaryHtml,
     escapeHtml,
-    formatDateNL
+    formatDateNL,
+    captureFocus,
+    restoreFocus
   };
 })();
 
 
-/* Oefening 4 — P4-K2-W3 & W4 (KD p. 52–53): B2B-Vergaderruimte, Live Deal-Werktafel, Onderhandelingslog & Foutopsporing Orderbevestiging (v3.0) */
+/* Oefening 4 — P4-K2-W3 & W4 (KD p. 52–53): Live Offerteblad, Reactieve Inkoper bij prijs-/levertijdwijziging, Voorstel herzien zonder vaste antwoordpositie & Contractfoutopsporing (Ronde 3) */
 window.AW_GAMES = window.AW_GAMES || {};
 
 window.AW_GAMES.game4 = function initGame4(root, ctx) {
@@ -1816,7 +2004,6 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
       productCard: 'amstelpro',
       title: 'Kade44 Advies — Prijs & betalingstermijn',
       buyerOpening: (days) => `"Jullie offerte ziet er netjes uit, maar ik wil 12% extra korting én 60 dagen betalingstermijn. Bovendien staat op jullie webshop levering binnen ${days} werkdagen — daar houd ik je aan!"`,
-      // Realistische, subtiele mbo-4 afleiders (geen karikaturen)
       round1Options: [
         { id: 'lsd', ok: true, label: '"Ik hoor dat zowel de prijs als de betalingstermijn belangrijk zijn. Waar zit voor jullie op dit moment de grootste druk: het aanschafbudget of de betaaldatum?"' },
         { id: 'givein', ok: false, label: '"Ik begrijp de budgetdruk bij een opdracht van 24 werkplekken. Als we deze week tekenen, kom ik u direct met 10% korting tegemoet."' },
@@ -1909,6 +2096,25 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     'proefplaatsing': 'Proefplaatsing 2 werkplekken vooraf & 5 jaar fictieve garantie'
   };
 
+  const PAY_TILES = [
+    ['14', '14 dagen', 'Snelle cashflow'],
+    ['30', '30 dagen', 'Standaard B2B'],
+    ['45_aanbetaling', '45 d + 30% borg', 'Gespreide betaling'],
+    ['60_zonder', '60 d achteraf', 'Zonder aanbetaling']
+  ];
+  const DEL_TILES = (days) => [
+    ['p3_conform', `Conform P3 (${days} wd)`, 'Webshopbelofte'],
+    ['deellevering', 'Deellevering', '50% in 5 wd, rest 10 wd'],
+    ['spoed_5d', 'Spoed 5 wd', 'Alles snel (+kost)'],
+    ['flex_15d', 'Flexibel 15 wd', 'Lagere logistiekkost']
+  ];
+  const TRADE_TILES = [
+    ['geen', 'Geen extra afspraak', 'Alleen basislevering'],
+    ['onderhoud', '🔧 3-jr onderhoudscontract', '+€ 960 omzet · lagere TCO'],
+    ['bijverkoop', '🖥 Bijverkoop monitorarmen', '+€ 1.440 omzet · extra marge'],
+    ['proefplaatsing', '🪑 Proefplaatsing 2 plekken', 'Zekerheid voor medewerkers']
+  ];
+
   let variantIdx = ctx.variantIndex || 0;
   let state = null;
 
@@ -1923,8 +2129,13 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
       phase: 1, // 1=Ronde1, 2=Ronde2, 3=Tegenvoorstel, 4=Orderbevestiging, 5=Afgerond
       r1Options: AW.shuffle(v.round1Options, seed),
       r2Options: AW.shuffle(v.round2Options, seed + 7),
+      // Gehusselde tegelposities per variant -> GEEN vaste ideale antwoordpositie!
+      payTiles: AW.shuffle(PAY_TILES, seed + 13),
+      delTiles: AW.shuffle(DEL_TILES(handover.deliveryDays), seed + 19),
+      tradeTiles: AW.shuffle(TRADE_TILES, seed + 29),
       buyerMood: 'sceptisch',
-      // Onopgeloste startstand op werktafel: direct voorleggen wordt gegarandeerd afgewezen!
+      liveBuyerCue: '',
+      lastChangedParam: null,
       discountPct: 0,
       paymentTerm: '14',
       deliveryDeal: 'p3_conform',
@@ -1948,6 +2159,7 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     const v = state.variant;
     const h = state.handover;
     const disc = Number(state.discountPct);
+    const discountAmount = Math.round(v.baseOfferExVat * (disc / 100) * 100) / 100;
     let extraRev = 0;
     let extraCost = 0;
     let buyerScore = disc * 6;
@@ -1958,16 +2170,20 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     else if (state.paymentTerm === '45_aanbetaling') { buyerScore += (v.buyerPriority === 'budget_payment' ? 28 : 18); }
     else if (state.paymentTerm === '60_zonder') { creditRiskBlocked = true; }
 
-    if (state.deliveryDeal === 'p3_conform') { buyerScore += (h.deliveryDays <= 10 ? 15 : 8); }
-    else if (state.deliveryDeal === 'deellevering') { buyerScore += (v.buyerPriority === 'delivery_service' ? 30 : 20); extraCost += 220; }
-    else if (state.deliveryDeal === 'spoed_5d') { buyerScore += (v.buyerPriority === 'delivery_service' ? 28 : 16); extraCost += 560; }
-    else if (state.deliveryDeal === 'flex_15d') { buyerScore += (v.buyerPriority === 'circular_trial' ? 16 : 6); extraCost -= 240; }
+    let deliveryCostNote = 'Regulier P3-tarief';
+    if (state.deliveryDeal === 'p3_conform') { buyerScore += (h.deliveryDays <= 10 ? 15 : 8); deliveryCostNote = `Conform P3 (${h.deliveryDays} wd)`; }
+    else if (state.deliveryDeal === 'deellevering') { buyerScore += (v.buyerPriority === 'delivery_service' ? 30 : 20); extraCost += 220; deliveryCostNote = 'Deellevering (+€ 220 kostprijs)'; }
+    else if (state.deliveryDeal === 'spoed_5d') { buyerScore += (v.buyerPriority === 'delivery_service' ? 28 : 16); extraCost += 560; deliveryCostNote = 'Spoed 5 wd (+€ 560 kostprijs)'; }
+    else if (state.deliveryDeal === 'flex_15d') { buyerScore += (v.buyerPriority === 'circular_trial' ? 16 : 6); extraCost -= 240; deliveryCostNote = 'Flexibel 15 wd (−€ 240 kostprijs)'; }
 
-    if (state.tradeoff === 'onderhoud') { extraRev += 960; extraCost += 280; buyerScore += 22; }
-    else if (state.tradeoff === 'bijverkoop') { extraRev += 1440; extraCost += 680; buyerScore += 18; }
-    else if (state.tradeoff === 'proefplaatsing') { extraCost += 180; buyerScore += (v.buyerPriority === 'circular_trial' ? 32 : 18); }
+    let tradeoffRevLabel = 'Geen meerwaarde (+€ 0)';
+    if (state.tradeoff === 'onderhoud') { extraRev += 960; extraCost += 280; buyerScore += 22; tradeoffRevLabel = '3-jr onderhoudscontract (+€ 960)'; }
+    else if (state.tradeoff === 'bijverkoop') { extraRev += 1440; extraCost += 680; buyerScore += 18; tradeoffRevLabel = 'Bijverkoop monitorarmen (+€ 1.440)'; }
+    else if (state.tradeoff === 'proefplaatsing') { extraCost += 180; buyerScore += (v.buyerPriority === 'circular_trial' ? 32 : 18); tradeoffRevLabel = 'Proefplaatsing 2 plekken (€ 0 prijs, +€ 180 kost)'; }
 
-    const netOffer = Math.round((v.baseOfferExVat * (1 - disc / 100) + extraRev) * 100) / 100;
+    const netOffer = Math.round((v.baseOfferExVat - discountAmount + extraRev) * 100) / 100;
+    const vat = Math.round(netOffer * 0.21 * 100) / 100;
+    const grossOffer = Math.round((netOffer + vat) * 100) / 100;
     const totalCost = Math.round((v.baseCost + extraCost) * 100) / 100;
     const marginPct = Math.round(((netOffer - totalCost) / netOffer) * 1000) / 10;
 
@@ -1975,7 +2191,8 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     const marginBlocked = marginPct < v.minMargin;
 
     return {
-      disc, netOffer, totalCost, marginPct,
+      disc, discountAmount, extraRev, extraCost, netOffer, vat, grossOffer, totalCost, marginPct,
+      deliveryCostNote, tradeoffRevLabel,
       paymentTerm: state.paymentTerm,
       deliveryDeal: state.deliveryDeal,
       tradeoff: state.tradeoff,
@@ -1985,16 +2202,89 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     };
   }
 
+  function updateLiveBuyerReaction(changedParam) {
+    const v = state.variant;
+    const res = evaluateProposal();
+    state.lastChangedParam = changedParam;
+
+    if (res.mandateBlocked) {
+      state.buyerMood = 'sceptisch';
+      state.liveBuyerCue = `${v.buyer} glimlacht verwachtingsvol, maar let op: ${res.disc}% korting valt buiten jouw mandaat van ${v.maxMandateDiscount}%!`;
+      return;
+    }
+    if (res.creditRiskBlocked) {
+      state.buyerMood = 'sceptisch';
+      state.liveBuyerCue = `${v.buyer}: "60 dagen zonder borg klinkt fijn voor ons, maar gaat jullie financiële afdeling daar wel mee akkoord?"`;
+      return;
+    }
+
+    if (changedParam === 'price') {
+      if (res.disc === 0) {
+        state.buyerMood = 'sceptisch';
+        state.liveBuyerCue = `${v.buyer}: "0% korting op ${AW.euro(v.baseOfferExVat)} — daar schuift mijn directie de offerte direct mee terug."`;
+      } else if (res.disc <= 3) {
+        state.buyerMood = 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "${res.disc}% korting (netto ${AW.euro(res.netOffer)}) is een eerste stap, maar wat doe je verder op voorwaarden of service?"`;
+      } else {
+        state.buyerMood = res.buyerAccepts ? 'enthousiast' : 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "Met ${res.disc}% korting zakt het offertebedrag merkbaar naar ${AW.euro(res.netOffer)} — laten we de rest van het pakket bekijken."`;
+      }
+    } else if (changedParam === 'delivery') {
+      if (state.deliveryDeal === 'flex_15d') {
+        state.buyerMood = v.buyerPriority === 'delivery_service' ? 'afgehaakt' : 'luisterend';
+        state.liveBuyerCue = v.buyerPriority === 'delivery_service'
+          ? `${v.buyer} fronst: "15 werkdagen is echt te laat — de helft van mijn team start al over 5 werkdagen!"`
+          : `${v.buyer}: "15 werkdagen geeft jullie ruimte, maar dan wil ik dat wel terugzien in prijs, betaling of zekerheid."`;
+      } else if (state.deliveryDeal === 'deellevering') {
+        state.buyerMood = v.buyerPriority === 'delivery_service' ? 'enthousiast' : 'luisterend';
+        state.liveBuyerCue = v.buyerPriority === 'delivery_service'
+          ? `${v.buyer} leunt naar voren: "Deellevering (50% in 5 wd) lost precies onze verhuispiek op!"`
+          : `${v.buyer}: "Gefaseerd leveren helpt bij de overgang, al weegt ons budget ook zwaar."`;
+      } else if (state.deliveryDeal === 'spoed_5d') {
+        state.buyerMood = 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "Alles binnen 5 werkdagen is snel — let er zelf op wat die spoedlogistiek doet met jullie marge."`;
+      } else {
+        state.buyerMood = 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "Levering conform jullie webshopbelofte (${state.handover.deliveryDays} wd) is helder als basis."`;
+      }
+    } else if (changedParam === 'payment') {
+      if (state.paymentTerm === '45_aanbetaling') {
+        state.buyerMood = v.buyerPriority === 'budget_payment' ? 'enthousiast' : 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "45 dagen met 30% aanbetaling sluit netjes aan op ons nieuwe kwartaalbudget."`;
+      } else if (state.paymentTerm === '14') {
+        state.buyerMood = v.buyerPriority === 'budget_payment' ? 'sceptisch' : 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "14 dagen netto is voor ons erg krap qua liquiditeit."`;
+      } else {
+        state.buyerMood = 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "30 dagen netto is werkbaar als het totaalpakket klopt."`;
+      }
+    } else if (changedParam === 'tradeoff') {
+      if (state.tradeoff === 'proefplaatsing') {
+        state.buyerMood = v.buyerPriority === 'circular_trial' ? 'enthousiast' : 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "Vooraf 2 werkplekken testen neemt direct twijfel bij onze medewerkers weg!"`;
+      } else if (state.tradeoff === 'onderhoud') {
+        state.buyerMood = 'enthousiast';
+        state.liveBuyerCue = `${v.buyer}: "Een 3-jarig onderhoudscontract maakt onze jaarkosten voorspelbaar."`;
+      } else if (state.tradeoff === 'bijverkoop') {
+        state.buyerMood = 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "Monitorarmen erbij is praktisch — het totaalbedrag stijgt naar ${AW.euro(res.netOffer)}, past dat met een scherpe korting?"`;
+      } else {
+        state.buyerMood = 'sceptisch';
+        state.liveBuyerCue = `${v.buyer}: "Zonder extra service of proefplaatsing mis ik de meerwaarde boven de basisofferte."`;
+      }
+    }
+  }
+
   function buildBuyerRejectionText(v, res) {
     const parts = [];
     if (res.disc < 3) parts.push('op de prijs zie ik nog vrijwel geen beweging');
     if (v.buyerPriority === 'budget_payment' && res.paymentTerm === '14') parts.push('14 dagen betalen past niet bij ons kwartaalbudget dat pas over 3 weken start');
     if (v.buyerPriority === 'delivery_service' && res.deliveryDeal === 'flex_15d') parts.push('15 werkdagen is echt te laat voor mijn eerste team');
-    if (v.buyerPriority === 'delivery_service' && res.deliveryDeal === 'p3_conform' && state.handover.deliveryDays > 5) parts.push('de eerste helft van mijn team moet eerder kunnen starten (denk aan deellevering of spoed)');
+    if (v.buyerPriority === 'delivery_service' && res.deliveryDeal === 'p3_conform' && state.handover.deliveryDays > 5) parts.push('de eerste helft van mijn team moet eerder kunnen starten');
     if (v.buyerPriority === 'circular_trial' && res.tradeoff !== 'proefplaatsing') parts.push('mijn medewerkers willen eerst vertrouwen via proefplaatsing of extra zekerheid');
-    if (res.tradeoff === 'geen') parts.push('ik mis een concrete tegenprestatie of service-afspraak die onze jaarkosten verlaagt');
+    if (res.tradeoff === 'geen') parts.push('ik mis een concrete tegenprestatie of service-afspraak');
     if (!parts.length) parts.push('het totaalpakket weegt voor mij nog net te licht tegenover de investering');
-    return `"Zo komen we er nog niet uit: ${parts.slice(0, 2).join(', en ')}. Kom met een beter gebalanceerd voorstel!"`;
+    return `"Zo komen we er nog niet uit: ${parts.slice(0, 2).join(', en ')}. Herzien mag — kom met een sterker voorstel!"`;
   }
 
   function buildOrderRows(deal, v, h) {
@@ -2040,7 +2330,7 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     ];
   }
 
-  function renderMeetingRoomSvg(v, h) {
+  function renderMeetingRoomSvg(v, h, evalRes) {
     const mood = state.buyerMood;
     const moodColor = mood === 'enthousiast' ? '#15803D' : (mood === 'afgehaakt' ? '#EA580C' : (mood === 'luisterend' ? '#1D4ED8' : '#B45309'));
     const buyerMouth = mood === 'enthousiast'
@@ -2050,66 +2340,65 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
       ? '<line x1="440" y1="98" x2="449" y2="101" stroke="#334155" stroke-width="2"/><line x1="464" y1="98" x2="455" y2="101" stroke="#334155" stroke-width="2"/>'
       : '<line x1="440" y1="99" x2="449" y2="99" stroke="#334155" stroke-width="1.8"/><line x1="455" y1="99" x2="464" y2="99" stroke="#334155" stroke-width="1.8"/>';
 
+    const showOfferOnTable = state.phase >= 3;
+    const tableSub = state.completed
+      ? '✓ ORDER BEVESTIGD'
+      : (showOfferOnTable ? `${AW.euro(evalRes.netOffer)} · ${evalRes.disc}% · ${evalRes.deliveryDeal.replace('_', ' ')}` : `P3-leverbelofte: ${h.deliveryDays} werkdagen`);
+
     return `
-      <svg viewBox="0 0 640 232" role="img" aria-label="Zakelijke vergaderruimte bij AmstelWerk Interieur met ${AW.escapeHtml(v.buyer)}">
+      <svg viewBox="0 0 640 226" role="img" aria-label="Zakelijke vergaderruimte bij AmstelWerk Interieur met ${AW.escapeHtml(v.buyer)}">
         <defs>
-          <linearGradient id="g4Wall" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#E2E8F0"/>
-            <stop offset="100%" stop-color="#F8FAFC"/>
-          </linearGradient>
-          <linearGradient id="g4Table" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#C89E6E"/>
-            <stop offset="100%" stop-color="#9A7145"/>
-          </linearGradient>
+          <linearGradient id="g4Wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+          <linearGradient id="g4Table" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C89E6E"/><stop offset="100%" stop-color="#9A7145"/></linearGradient>
         </defs>
 
-        <rect x="8" y="8" width="624" height="216" rx="8" fill="url(#g4Wall)" stroke="#CBD5E1"></rect>
-        <rect x="22" y="20" width="176" height="108" rx="4" fill="#EFF6FF" stroke="#94A3B8"></rect>
-        <line x1="110" y1="20" x2="110" y2="128" stroke="#94A3B8" stroke-width="1.5"></line>
-        <rect x="226" y="24" width="188" height="84" rx="5" fill="#FFFFFF" stroke="#94A3B8"></rect>
-        <text x="320" y="40" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5C6773">SHOWROOM STALENBORD · AMSTELWERK</text>
-        <rect x="240" y="48" width="32" height="44" rx="3" fill="#CBD5E1" stroke="#64748B"></rect>
-        <rect x="282" y="48" width="32" height="44" rx="3" fill="#C19A6B" stroke="#8C6239"></rect>
-        <rect x="324" y="48" width="32" height="44" rx="3" fill="#0F766E" stroke="#162A3A"></rect>
-        <rect x="366" y="48" width="32" height="44" rx="3" fill="#36404D" stroke="#0F172A"></rect>
+        <rect x="8" y="8" width="624" height="210" rx="8" fill="url(#g4Wall)" stroke="#CBD5E1"></rect>
+        <rect x="22" y="18" width="170" height="104" rx="4" fill="#EFF6FF" stroke="#94A3B8"></rect>
+        <line x1="107" y1="18" x2="107" y2="122" stroke="#94A3B8" stroke-width="1.5"></line>
+        <rect x="218" y="22" width="186" height="80" rx="5" fill="#FFFFFF" stroke="#94A3B8"></rect>
+        <text x="311" y="38" text-anchor="middle" font-size="8.2" font-weight="800" fill="#5C6773">SHOWROOM STALENBORD · AMSTELWERK</text>
+        <rect x="232" y="46" width="32" height="42" rx="3" fill="#CBD5E1" stroke="#64748B"></rect>
+        <rect x="274" y="46" width="32" height="42" rx="3" fill="#C19A6B" stroke="#8C6239"></rect>
+        <rect x="316" y="46" width="32" height="42" rx="3" fill="#0F766E" stroke="#162A3A"></rect>
+        <rect x="358" y="46" width="32" height="42" rx="3" fill="#36404D" stroke="#0F172A"></rect>
 
-        <rect x="442" y="22" width="174" height="26" rx="13" fill="#FFFFFF" stroke="${moodColor}" stroke-width="1.8"></rect>
-        <text x="529" y="39" text-anchor="middle" font-size="10" font-weight="800" fill="${moodColor}">Houding inkoper: ${mood}</text>
+        <rect x="434" y="18" width="182" height="26" rx="13" fill="#FFFFFF" stroke="${moodColor}" stroke-width="1.8"></rect>
+        <text x="525" y="35" text-anchor="middle" font-size="9.8" font-weight="800" fill="${moodColor}">Houding inkoper: ${mood}</text>
 
         <g>
-          <rect x="134" y="102" width="76" height="62" rx="12" fill="#334155"></rect>
-          <path d="M 130 176 Q 134 134 172 134 Q 210 134 214 176 Z" fill="#0F766E"></path>
-          <polygon points="164,134 180,134 172,158" fill="#FFFFFF"></polygon>
-          <circle cx="172" cy="105" r="24" fill="#FDE6D0" stroke="#D4A373" stroke-width="1.2"></circle>
-          <path d="M 148 102 Q 152 78 174 79 Q 196 80 196 102 Q 186 90 172 91 Q 158 91 148 102 Z" fill="#36404D"></path>
-          <circle cx="164" cy="105" r="2.2" fill="#1E293B"></circle>
-          <circle cx="180" cy="105" r="2.2" fill="#1E293B"></circle>
-          <path d="M 164 115 Q 172 121 180 115" stroke="#9A5B3C" stroke-width="2" fill="none"></path>
-          <rect x="128" y="156" width="88" height="18" rx="9" fill="#162A3A"></rect>
-          <text x="172" y="168.5" text-anchor="middle" font-size="9" font-weight="800" fill="#5EEAD4">Jij · P4 Accountmgr</text>
+          <rect x="134" y="100" width="76" height="60" rx="12" fill="#334155"></rect>
+          <path d="M 130 172 Q 134 132 172 132 Q 210 132 214 172 Z" fill="#0F766E"></path>
+          <polygon points="164,132 180,132 172,155" fill="#FFFFFF"></polygon>
+          <circle cx="172" cy="103" r="24" fill="#FDE6D0" stroke="#D4A373" stroke-width="1.2"></circle>
+          <path d="M 148 100 Q 152 76 174 77 Q 196 78 196 100 Q 186 88 172 89 Q 158 89 148 100 Z" fill="#36404D"></path>
+          <circle cx="164" cy="103" r="2.2" fill="#1E293B"></circle>
+          <circle cx="180" cy="103" r="2.2" fill="#1E293B"></circle>
+          <path d="M 164 113 Q 172 119 180 113" stroke="#9A5B3C" stroke-width="2" fill="none"></path>
+          <rect x="128" y="152" width="88" height="18" rx="9" fill="#162A3A"></rect>
+          <text x="172" y="164.5" text-anchor="middle" font-size="9" font-weight="800" fill="#5EEAD4">Jij · P4 Accountmgr</text>
         </g>
 
         <g>
-          <rect x="414" y="102" width="76" height="62" rx="12" fill="#334155"></rect>
-          <path d="M 410 176 Q 414 134 452 134 Q 490 134 494 176 Z" fill="#1E3A5F"></path>
-          <polygon points="444,134 460,134 452,155" fill="#E2E8F0"></polygon>
-          <circle cx="452" cy="105" r="24" fill="#F6D5B8" stroke="#C89B74" stroke-width="1.2"></circle>
-          <path d="M 428 103 Q 430 78 452 78 Q 475 78 476 105 Q 468 91 452 91 Q 436 91 428 103 Z" fill="#475569"></path>
+          <rect x="414" y="100" width="76" height="60" rx="12" fill="#334155"></rect>
+          <path d="M 410 172 Q 414 132 452 132 Q 490 132 494 172 Z" fill="#1E3A5F"></path>
+          <polygon points="444,132 460,132 452,153" fill="#E2E8F0"></polygon>
+          <circle cx="452" cy="103" r="24" fill="#F6D5B8" stroke="#C89B74" stroke-width="1.2"></circle>
+          <path d="M 428 101 Q 430 76 452 76 Q 475 76 476 103 Q 468 89 452 89 Q 436 89 428 101 Z" fill="#475569"></path>
           ${buyerBrow}
-          <circle cx="444" cy="105" r="2.2" fill="#1E293B"></circle>
-          <circle cx="460" cy="105" r="2.2" fill="#1E293B"></circle>
+          <circle cx="444" cy="103" r="2.2" fill="#1E293B"></circle>
+          <circle cx="460" cy="103" r="2.2" fill="#1E293B"></circle>
           <path d="${buyerMouth}" stroke="#7C2D12" stroke-width="2.2" fill="none"></path>
-          <rect x="404" y="156" width="96" height="18" rx="9" fill="#162A3A"></rect>
-          <text x="452" y="168.5" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${AW.escapeHtml(v.buyer)}</text>
+          <rect x="404" y="152" width="96" height="18" rx="9" fill="#162A3A"></rect>
+          <text x="452" y="164.5" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${AW.escapeHtml(v.buyer)}</text>
         </g>
 
-        <rect x="44" y="172" width="552" height="22" rx="5" fill="url(#g4Table)" stroke="#78350F"></rect>
-        <rect x="76" y="194" width="16" height="28" fill="#475569"></rect>
-        <rect x="548" y="194" width="16" height="28" fill="#475569"></rect>
+        <rect x="44" y="168" width="552" height="22" rx="5" fill="url(#g4Table)" stroke="#78350F"></rect>
+        <rect x="76" y="190" width="16" height="26" fill="#475569"></rect>
+        <rect x="548" y="190" width="16" height="26" fill="#475569"></rect>
 
-        <rect x="242" y="148" width="156" height="32" rx="4" fill="#FFFDF7" stroke="${state.completed ? '#15803D' : '#64748B'}" stroke-width="1.8"></rect>
-        <text x="320" y="161" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5C6773">OFFERTE · ${AW.escapeHtml(v.client.toUpperCase())}</text>
-        <text x="320" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="${state.completed ? '#15803D' : '#1D4ED8'}">${state.completed ? '✓ ORDER BEVESTIGD' : `P3-leverbelofte: ${h.deliveryDays} werkdagen`}</text>
+        <rect x="226" y="144" width="188" height="34" rx="4" fill="#FFFDF7" stroke="${state.completed ? '#15803D' : '#64748B'}" stroke-width="1.8"></rect>
+        <text x="320" y="157" text-anchor="middle" font-size="8.2" font-weight="800" fill="#5C6773">OFFERTEBLAD · ${AW.escapeHtml(v.client.toUpperCase())}</text>
+        <text x="320" y="171" text-anchor="middle" font-size="9" font-weight="800" fill="${state.completed ? '#15803D' : '#1D4ED8'}">${AW.escapeHtml(tableSub)}</text>
       </svg>
     `;
   }
@@ -2147,11 +2436,12 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     if (opt.ok) {
       state.phase = 3;
       state.buyerMood = 'luisterend';
+      state.liveBuyerCue = `${state.variant.buyer}: "Laat maar zien op het offerteblad wat je voorstelt op prijs, levertijd, betaling en service."`;
       state.feedback = {
         type: 'info',
         icon: 'ℹ',
-        title: 'Sterke waarde-onderbouwing — stel nu jouw eigen tegenvoorstel samen',
-        body: `${state.variant.buyer}: "Helder verhaal over de productkaart en webshopbelofte. Stel een concreet tegenvoorstel samen op de werktafel — proefschuiven telt niet als fout, maar een te mager bod wijs ik af!"`
+        title: 'Sterke waarde-onderbouwing — pas nu prijs, levertijd en voorwaarden live aan',
+        body: 'Elke wijziging werkt direct door in het Concept-Offerteblad rechts én in de directe reactie van de inkoper aan tafel. Meerdere combinaties binnen mandaat en marge slagen!'
       };
       state.showHint = false;
       AW.playTone('ok');
@@ -2188,11 +2478,11 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
         type: 'block',
         icon: '⛔',
         title: `Mandaatblokkade: ${res.disc}% korting is buiten jouw bevoegdheid`,
-        body: `Je onderhandelingsruimte is maximaal ${v.maxMandateDiscount}% korting. Verlaag de korting en gebruik een tegenprestatie of betalingsafspraak.`,
+        body: `Je onderhandelingsruimte is maximaal ${v.maxMandateDiscount}% korting. Herzien je voorstel: verlaag de korting en gebruik een tegenprestatie of betalingsafspraak.`,
         hint: `Zet korting op maximaal ${v.maxMandateDiscount}% en combineer met onderhoudscontract, bijverkoop, proefplaatsing of deellevering.`
       };
       updateHeader();
-      render();
+      render('#g4-propose');
       return;
     }
 
@@ -2205,10 +2495,10 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
         icon: '⛔',
         title: 'Kredietrisico-blokkade: 60 dagen zonder aanbetaling niet toegestaan',
         body: '60 dagen achteraf zonder borg valt buiten het betalingsbeleid. Kies 14d, 30d of 45 dagen met 30% aanbetaling.',
-        hint: 'Klik op "45 d + 30% borg" als je de inkoper op liquiditeit wilt helpen.'
+        hint: 'Kies "45 d + 30% borg" als je de inkoper op liquiditeit wilt helpen.'
       };
       updateHeader();
-      render();
+      render('#g4-propose');
       return;
     }
 
@@ -2220,11 +2510,11 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
         type: 'block',
         icon: '⛔',
         title: `Margeblokkade: brutomarge (${AW.pct(res.marginPct)}) onder minimumnorm (${AW.pct(v.minMargin)})`,
-        body: 'Deze dealcombinatie is onvoldoende rendabel. Verlaag de korting of voeg een margeversterkende tegenprestatie (onderhoudscontract of bijverkoop) toe.',
+        body: 'Deze dealcombinatie is onvoldoende rendabel. Verlaag de korting of voeg een margeversterkende tegenprestatie toe.',
         hint: 'Een 3-jarig onderhoudscontract of monitorarmen-bijverkoop verhoogt zowel klantwaarde als brutomarge.'
       };
       updateHeader();
-      render();
+      render('#g4-propose');
       return;
     }
 
@@ -2232,19 +2522,20 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
       state.errors += 1;
       state.buyerMood = roundNr >= 3 ? 'afgehaakt' : 'sceptisch';
       const reaction = buildBuyerRejectionText(v, res);
+      state.liveBuyerCue = `${v.buyer}: ${reaction}`;
       state.negotiationLog.push({ round: roundNr, summary, outcome: '⚠ Afgewezen door inkoper' });
       AW.playTone('warn');
       state.feedback = {
         type: 'warn',
         icon: '⚠',
         title: roundNr >= 3
-          ? `${v.buyer} twijfelt na ${roundNr} rondes — herstel je voorstel nu!`
+          ? `${v.buyer} twijfelt na ${roundNr} rondes — herzie je voorstel nu!`
           : `${v.buyer} wijst het tegenvoorstel af (ronde ${roundNr})`,
         body: reaction,
-        hint: 'Sluit aan op het koopmotief uit ronde 1: combineer bijvoorbeeld 4–6% korting met een passende betaal- of leverafspraak en een sterke tegenprestatie (onderhoud, bijverkoop of proefplaatsing).'
+        hint: 'Sluit aan op het koopmotief uit ronde 1: combineer een redelijke korting (binnen mandaat) met een passende betaal- of leverafspraak en een sterke tegenprestatie.'
       };
       updateHeader();
-      render();
+      render('#g4-propose');
       return;
     }
 
@@ -2254,12 +2545,13 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     state.selectedOrderRow = null;
     state.phase = 4;
     state.buyerMood = 'enthousiast';
+    state.liveBuyerCue = `${v.buyer}: "Akkoord op ${AW.euro(res.netOffer)} excl. btw — ik wacht op de foutloze orderbevestiging."`;
     AW.playTone('ok');
     state.feedback = {
       type: 'ok',
       icon: '✓',
       title: `Akkoord van ${v.buyer}! Controleer de concept-orderbevestiging kritisch`,
-      body: `"Prima voorstel — hier teken ik voor!" Netto dealwaarde ${AW.euro(res.netOffer)} excl. btw (marge ${AW.pct(res.marginPct)}, korting ${res.disc}%). De binnendienst zette alvast een concept klaar, maar controleer elke regel: er kan een fout in staan!`
+      body: `"Prima voorstel — hier teken ik voor!" Netto dealwaarde ${AW.euro(res.netOffer)} excl. btw (marge ${AW.pct(res.marginPct)}, korting ${res.disc}%). Spoor de afwijkende regel in de concept-orderbevestiging op of klik "Voorstel herzien" om een andere deal te testen.`
     };
     updateHeader();
     render();
@@ -2270,22 +2562,12 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     if (!row) return;
     state.selectedOrderRow = rowId;
     if (!row.hasError) {
-      state.feedback = {
-        type: 'info',
-        icon: 'ℹ',
-        title: `Regel "${row.title}" klopt met jouw akkoord`,
-        body: 'Deze regel komt overeen met het onderhandelde tegenvoorstel. Controleer de overige regels om de afwijkende regel te vinden.'
-      };
+      state.feedback = { type: 'info', icon: 'ℹ', title: `Regel "${row.title}" klopt met jouw akkoord`, body: 'Deze regel komt overeen met het offerteblad. Controleer de overige regels.' };
     } else if (!row.fixed) {
-      state.feedback = {
-        type: 'warn',
-        icon: '🔎',
-        title: `Afwijking gevonden in "${row.title}"!`,
-        body: `${row.riskMsg} Klik op "Herstel regel naar afspraak" om dit direct te corrigeren.`
-      };
+      state.feedback = { type: 'warn', icon: '🔎', title: `Afwijking gevonden in "${row.title}"!`, body: `${row.riskMsg} Klik op "Herstel regel naar afspraak".` };
     }
     AW.playTone('info');
-    render();
+    render(`[data-order-row="${rowId}"]`);
   }
 
   function repairOrderRow(rowId) {
@@ -2294,13 +2576,8 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     row.shownText = row.correctText;
     row.fixed = true;
     AW.playTone('ok');
-    state.feedback = {
-      type: 'ok',
-      icon: '✓',
-      title: `Regel "${row.title}" hersteld naar de gemaakte afspraak!`,
-      body: 'De concept-orderbevestiging klopt nu op alle vier de punten. Je kunt de order definitief vastleggen.'
-    };
-    render();
+    state.feedback = { type: 'ok', icon: '✓', title: `Regel "${row.title}" hersteld naar de gemaakte afspraak!`, body: 'De concept-orderbevestiging klopt nu volledig met het offerteblad.' };
+    render('#g4-confirm');
   }
 
   function finalizeOrder() {
@@ -2313,10 +2590,10 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
         icon: '⛔',
         title: 'Verzending geblokkeerd: fout in concept-orderbevestiging niet opgemerkt!',
         body: `In de regel "${unfixed.title}" staat nog een verkeerde afspraak. ${unfixed.riskMsg} Klik op de foutieve regel om deze zelf te herstellen.`,
-        hint: `Vergelijk de vier regels met jouw gesloten deal (${state.acceptedDeal.disc}% korting, ${PAY_LABELS[state.acceptedDeal.paymentTerm]}) en klik op "${unfixed.title}".`
+        hint: `Vergelijk de vier regels met jouw offerteblad en klik op "${unfixed.title}".`
       };
       updateHeader();
-      render();
+      render('#g4-confirm');
       return;
     }
 
@@ -2331,7 +2608,7 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     };
     AW.saveProgress('game4', { completed: true, errors: state.errors, variant: state.variant.id, marginPct: state.acceptedDeal.marginPct });
     updateHeader();
-    render();
+    render('#g4-next-variant');
   }
 
   function updateHeader() {
@@ -2339,7 +2616,8 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     ctx.onStatusUpdate({ progress: progMap[state.phase] || 'Bezig', errors: state.errors, variantLabel: state.variant.title });
   }
 
-  function render() {
+  function render(explicitFocus) {
+    const focusSnap = AW.captureFocus(root);
     const v = state.variant;
     const h = state.handover;
     const evalRes = evaluateProposal();
@@ -2351,10 +2629,10 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     const bannerTitle = state.feedback ? state.feedback.title : `Gesprek gestart met ${v.buyer} (${v.client})`;
     const bannerBody = state.feedback
       ? state.feedback.body
-      : `De inkoper reageert direct op de P3-leverbelofte van ${h.deliveryDays} werkdagen. Onderzoek eerst het koopmotief voordat je een tegenvoorstel samenstelt.`;
+      : `De inkoper reageert direct op de P3-leverbelofte van ${h.deliveryDays} werkdagen. Onderzoek eerst het koopmotief voordat je het offerteblad aanpast.`;
 
     root.innerHTML = `
-      <section class="mission-bar role-p4" aria-label="Praktijkopdracht">
+      <section class="mission-bar role-p4 compact-mission" aria-label="Praktijkopdracht">
         <div class="mission-top">
           <div class="mission-badges">
             <span class="badge badge-p4">Rol P4 · Junior accountmanager (25877, niv. 4)</span>
@@ -2362,35 +2640,35 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
             <span class="badge badge-neutral">Richttijd: 5–10 min</span>
             <span class="badge badge-neutral">Casus: ${AW.escapeHtml(v.title)}</span>
           </div>
+          <div class="help-toolbar" style="margin-top:0;">
+            <button type="button" class="btn btn-sm" data-help="kaart" aria-expanded="${state.openHelp === 'kaart'}">📋 Productkaart</button>
+            <button type="button" class="btn btn-sm" data-help="stappen" aria-expanded="${state.openHelp === 'stappen'}">🧭 Aanpak</button>
+            <button type="button" class="btn btn-sm" data-help="vaktaal" aria-expanded="${state.openHelp === 'vaktaal'}">📘 Vaktaal</button>
+          </div>
         </div>
-        <p class="mission-text">Voer het offertegesprek met <strong>${AW.escapeHtml(v.buyer)} (${AW.escapeHtml(v.buyerRole)}, ${AW.escapeHtml(v.client)})</strong>. Bouw een haalbaar tegenvoorstel binnen mandaat, luister naar de reactie van de inkoper en spoor fouten op in de concept-orderbevestiging.</p>
+        <p class="mission-text">Voer het offertegesprek met <strong>${AW.escapeHtml(v.buyer)} (${AW.escapeHtml(v.buyerRole)}, ${AW.escapeHtml(v.client)})</strong>. Zie hoe prijs- en levertijdwijzigingen direct doorwerken in het live offerteblad én de reactie van de inkoper, herzie zo nodig je voorstel en spoor de contractfout op.</p>
         <div class="safety-strip" role="note">
           <span aria-hidden="true">⚠</span>
-          <span>Mandaat- en veiligheidsgrens: max. ${v.maxMandateDiscount}% korting, min. ${AW.pct(v.minMargin)} brutomarge, nooit 60 dagen achteraf zonder aanbetaling. Meerdere tegenvoorstellen slagen!</span>
+          <span>Mandaat- en veiligheidsgrens: max. ${v.maxMandateDiscount}% korting, min. ${AW.pct(v.minMargin)} brutomarge, nooit 60 dagen achteraf zonder aanbetaling. Meerdere combinaties zijn haalbaar!</span>
         </div>
         <div class="handover-strip">
           <span><strong>Doorwerking P3-leverbelofte:</strong> Online pagina belooft <strong>${h.deliveryDays} werkdagen</strong> (${AW.escapeHtml(h.deliveryLabel)}). De inkoper spreekt je hier direct op aan.</span>
-        </div>
-        <div class="help-toolbar">
-          <button type="button" class="btn btn-sm" data-help="kaart" aria-expanded="${state.openHelp === 'kaart'}">📋 Fictieve productkaart</button>
-          <button type="button" class="btn btn-sm" data-help="stappen" aria-expanded="${state.openHelp === 'stappen'}">🧭 Onderhandelingsaanpak</button>
-          <button type="button" class="btn btn-sm" data-help="vaktaal" aria-expanded="${state.openHelp === 'vaktaal'}">📘 Vaktaal</button>
         </div>
         ${state.openHelp === 'kaart' ? `<div class="help-drawer">${AW.renderProductCardHtml(v.productCard)}</div>` : ''}
         ${state.openHelp === 'stappen' ? `
           <div class="help-drawer">
             <h4>Onderhandelingsaanpak (P4-K2-W3/W4)</h4>
             <ol>
-              <li>Achterhaal eerst het koopmotief achter het bezwaar (open vragen stellen, geen directe korting weggeven).</li>
+              <li>Achterhaal eerst het koopmotief achter het bezwaar (open vragen stellen).</li>
               <li>Onderbouw waarde met de fictieve productkaart (5 jr garantie / TCO) en sluit aan op de P3-leverbelofte.</li>
-              <li>Combineer korting (≤ ${v.maxMandateDiscount}%), betalingstermijn, levervorm en tegenprestatie op de werktafel.</li>
-              <li>Controleer de concept-orderbevestiging kritisch op fouten vóór verzending.</li>
+              <li>Stel prijs/korting, levertijd, betaling en tegenprestatie bij; let op het live offerteblad en de reactie van de inkoper.</li>
+              <li>Controleer de concept-orderbevestiging op 1 verborgen fout vóór definitief vastleggen.</li>
             </ol>
           </div>` : ''}
         ${state.openHelp === 'vaktaal' ? `<div class="help-drawer">${AW.renderGlossaryHtml(['Onderhandelingsruimte', 'TCO', 'Brutomarge', 'Orderbevestiging'])}</div>` : ''}
       </section>
 
-      <div class="status-banner ${bannerType}" role="status" aria-live="polite">
+      <div class="status-banner compact-banner ${bannerType}" role="status" aria-live="polite">
         <div>
           <strong>${bannerIcon} ${AW.escapeHtml(bannerTitle)}</strong>
           <div style="margin-top:3px;">${AW.escapeHtml(bannerBody)}</div>
@@ -2412,8 +2690,15 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
           </div>
 
           <div class="svg-stage">
-            ${renderMeetingRoomSvg(v, h)}
+            ${renderMeetingRoomSvg(v, h, evalRes)}
           </div>
+
+          ${inDealPhase && state.liveBuyerCue ? `
+            <div class="feedback-box feedback-info mt-8" id="g4-live-buyer-cue" style="margin-top:10px;padding:9px 12px;" role="status" aria-live="polite">
+              <div class="feedback-head"><span>💬</span><span>Directe reactie aan tafel:</span></div>
+              <div>${AW.escapeHtml(state.liveBuyerCue)}</div>
+            </div>
+          ` : ''}
 
           <div class="instrument-panel mt-12" aria-label="Eigen mandaat- en margepaneel">
             <div class="instrument-header">
@@ -2485,9 +2770,9 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
           ` : ''}
 
           ${state.phase === 3 ? `
-            <h2 class="card-title mt-16">Tegenvoorstel-werktafel (start op 0% · stel jouw deal samen)</h2>
+            <h2 class="card-title mt-16">Tegenvoorstel-werktafel (start op 0% · wijzig en herzie vrij)</h2>
             <div class="field">
-              <label for="g4-disc">1. Korting op offertebedrag: <strong>${state.discountPct}%</strong> (mandaatgrens: ${v.maxMandateDiscount}%)</label>
+              <label for="g4-disc">1. Prijs / korting op offertebedrag: <strong>${state.discountPct}%</strong> (mandaatgrens: ${v.maxMandateDiscount}%)</label>
               <div class="slider-row">
                 <button type="button" class="btn btn-sm" id="g4-disc-down" aria-label="1 procent minder">− 1%</button>
                 <input id="g4-disc" type="range" min="0" max="12" step="1" value="${state.discountPct}">
@@ -2496,15 +2781,10 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
             </div>
 
             <div class="field mt-12">
-              <label>2. Betalingstermijn</label>
+              <label>2. Leveringsafspraak (P3-belofte: ${h.deliveryDays} wd)</label>
               <div class="tile-grid cols-4">
-                ${[
-                  ['14','14 dagen','Snelle cashflow'],
-                  ['30','30 dagen','Standaard B2B'],
-                  ['45_aanbetaling','45 d + 30% borg','Gespreide betaling'],
-                  ['60_zonder','60 d achteraf','Zonder aanbetaling']
-                ].map(([val, t, s]) => `
-                  <button type="button" class="choice-tile p4 ${state.paymentTerm === val ? 'selected' : ''}" data-pay="${val}">
+                ${state.delTiles.map(([val, t, s]) => `
+                  <button type="button" class="choice-tile p4 ${state.deliveryDeal === val ? 'selected' : ''}" data-del="${val}">
                     <span class="choice-tile-title" style="font-size:0.83rem;">${t}</span>
                     <span class="choice-tile-sub">${s}</span>
                   </button>
@@ -2513,15 +2793,10 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
             </div>
 
             <div class="field mt-12">
-              <label>3. Leveringsafspraak (P3-belofte: ${h.deliveryDays} wd)</label>
+              <label>3. Betalingstermijn</label>
               <div class="tile-grid cols-4">
-                ${[
-                  ['p3_conform',`Conform P3 (${h.deliveryDays} wd)`,'Webshopbelofte'],
-                  ['deellevering','Deellevering','50% in 5 wd, rest 10 wd'],
-                  ['spoed_5d','Spoed 5 wd','Alles snel (+kost)'],
-                  ['flex_15d','Flexibel 15 wd','Lagere logistiekkost']
-                ].map(([val, t, s]) => `
-                  <button type="button" class="choice-tile p4 ${state.deliveryDeal === val ? 'selected' : ''}" data-del="${val}">
+                ${state.payTiles.map(([val, t, s]) => `
+                  <button type="button" class="choice-tile p4 ${state.paymentTerm === val ? 'selected' : ''}" data-pay="${val}">
                     <span class="choice-tile-title" style="font-size:0.83rem;">${t}</span>
                     <span class="choice-tile-sub">${s}</span>
                   </button>
@@ -2532,12 +2807,7 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
             <div class="field mt-12">
               <label>4. Tegenprestatie / meerwaarde in de deal</label>
               <div class="tile-grid">
-                ${[
-                  ['geen','Geen extra afspraak','Alleen basislevering'],
-                  ['onderhoud','🔧 3-jr onderhoudscontract','+€ 960 omzet · lagere TCO'],
-                  ['bijverkoop','🖥 Bijverkoop monitorarmen','+€ 1.440 omzet · extra marge'],
-                  ['proefplaatsing','🪑 Proefplaatsing 2 plekken','Zekerheid voor medewerkers']
-                ].map(([val, t, s]) => `
+                ${state.tradeTiles.map(([val, t, s]) => `
                   <button type="button" class="choice-tile p4 ${state.tradeoff === val ? 'selected' : ''}" data-trade="${val}">
                     <span class="choice-tile-title" style="font-size:0.84rem;">${t}</span>
                     <span class="choice-tile-sub">${s}</span>
@@ -2553,7 +2823,7 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
 
           ${state.phase === 4 ? `
             <h2 class="card-title mt-16">Concept-orderbevestiging controleren (spoor 1 fout op!)</h2>
-            <p class="muted" style="margin:0 0 10px 0;">Klik op elke regel om te controleren of deze klopt met jouw gesloten deal. Herstel de foutieve regel voordat je verzendt.</p>
+            <p class="muted" style="margin:0 0 10px 0;">Vergelijk elke regel met jouw live offerteblad rechts en herstel de foutieve regel voordat je verzendt.</p>
             <div class="clipboard-sheet">
               ${state.orderRows.map(row => {
                 const isSel = state.selectedOrderRow === row.id;
@@ -2578,13 +2848,14 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
               }).join('')}
             </div>
             <div class="flex-row mt-16">
+              <button type="button" class="btn" id="g4-revise-deal">← Voorstel herzien</button>
               <button type="button" class="btn btn-primary" id="g4-confirm">✓ Orderbevestiging definitief vastleggen</button>
             </div>
           ` : ''}
 
           ${state.phase === 5 ? `
             <h2 class="card-title mt-16">✓ Deal gesloten &amp; foutloos bevestigd</h2>
-            <p>Je hebt de onderhandeling met <strong>${AW.escapeHtml(v.buyer)}</strong> professioneel afgerond én de fout uit de concept-orderbevestiging gehaald. Test gerust een andere gesprekspartner of start de zelfstandige praktijkproef.</p>
+            <p>Je hebt de onderhandeling met <strong>${AW.escapeHtml(v.buyer)}</strong> professioneel afgerond én de fout uit de concept-orderbevestiging gehaald.</p>
             <div class="flex-row mt-12">
               <button type="button" class="btn" id="g4-next-variant">↻ Opnieuw (andere gesprekspartner)</button>
               ${ctx.onNavigate ? `<button type="button" class="btn btn-primary" id="g4-go-next">Start Zelfstandige Praktijkproef →</button>` : ''}
@@ -2593,12 +2864,31 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
         </div>
 
         <aside>
-          <div class="card">
+          <!-- Live Offerteblad dat direct meebeweegt met elke prijs- of levertijdwijziging! -->
+          <div class="quote-sheet" id="g4-live-quote" aria-label="Live concept-offerteblad">
+            <div class="quote-sheet-head">
+              <div>
+                <div style="font-size:0.72rem;font-weight:800;color:#0F766E;text-transform:uppercase;">Live Concept-Offerteblad</div>
+                <strong style="font-size:0.95rem;">${AW.escapeHtml(v.client)} (${v.units} plekken)</strong>
+              </div>
+              <span class="badge ${state.completed ? 'badge-ok' : 'badge-p4'}">${state.completed ? 'Definitief ✓' : 'Live concept'}</span>
+            </div>
+            <div class="quote-line"><span>Basisofferte (${v.units} stuks)</span><strong>${AW.euro(v.baseOfferExVat)}</strong></div>
+            <div class="quote-line ${evalRes.mandateBlocked ? 'risk' : ''}"><span>Korting (${evalRes.disc}%${evalRes.mandateBlocked ? ' ⛔ > mandaat' : ''})</span><strong>− ${AW.euro(evalRes.discountAmount)}</strong></div>
+            <div class="quote-line"><span>Levering</span><strong>${AW.escapeHtml(evalRes.deliveryCostNote)}</strong></div>
+            <div class="quote-line ${evalRes.creditRiskBlocked ? 'risk' : ''}"><span>Betaling</span><strong>${AW.escapeHtml(PAY_LABELS[state.paymentTerm])}</strong></div>
+            <div class="quote-line"><span>Meerwaarde</span><strong>${AW.escapeHtml(evalRes.tradeoffRevLabel)}</strong></div>
+            <div class="quote-line total"><span>Netto excl. btw</span><span>${AW.euro(evalRes.netOffer)}</span></div>
+            <div class="quote-line"><span>21% BTW / Incl. btw</span><span>${AW.euro(evalRes.vat)} / <strong>${AW.euro(evalRes.grossOffer)}</strong></span></div>
+            <div class="quote-line ${evalRes.marginBlocked ? 'risk' : ''}"><span>Brutomarge (norm ≥ ${AW.pct(v.minMargin)})</span><strong>${AW.pct(evalRes.marginPct)}</strong></div>
+          </div>
+
+          <div class="card mt-12">
             <h2 class="card-title">Gespreksvoortgang</h2>
             <ul class="step-checklist">
               <li class="${state.phase > 1 ? 'done' : 'active p4'}">${state.phase > 1 ? '✓' : '1.'} Koopmotief achterhalen</li>
               <li class="${state.phase > 2 ? 'done' : (state.phase === 2 ? 'active p4' : '')}">${state.phase > 2 ? '✓' : '2.'} Waarde &amp; P3-belofte verbinden</li>
-              <li class="${state.phase > 3 ? 'done' : (state.phase === 3 ? 'active p4' : '')}">${state.phase > 3 ? '✓' : '3.'} Tegenvoorstel binnen mandaat</li>
+              <li class="${state.phase > 3 ? 'done' : (state.phase === 3 ? 'active p4' : '')}">${state.phase > 3 ? '✓' : '3.'} Tegenvoorstel op offerteblad</li>
               <li class="${state.phase === 5 ? 'done' : (state.phase === 4 ? 'active p4' : '')}">${state.phase === 5 ? '✓' : '4.'} Orderbevestiging controleren</li>
             </ul>
           </div>
@@ -2616,26 +2906,11 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
               </div>
             </div>
           ` : ''}
-
-          <div class="card">
-            <h2 class="card-title">Klantdossier (${AW.escapeHtml(v.client)})</h2>
-            <div class="data-table-wrap">
-              <table class="data-table">
-                <tbody>
-                  <tr><th>Contactpersoon</th><td>${AW.escapeHtml(v.buyer)}</td></tr>
-                  <tr><th>Functie</th><td>${AW.escapeHtml(v.buyerRole)}</td></tr>
-                  <tr><th>Aantal plekken</th><td>${v.units} stuks</td></tr>
-                  <tr><th>P3-leverbelofte</th><td><strong>${h.deliveryDays} werkdagen</strong></td></tr>
-                  <tr><th>Mandaat P4</th><td>Max. ${v.maxMandateDiscount}% · Min. ${AW.pct(v.minMargin)} marge</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
         </aside>
       </div>
     `;
 
-    // Bindings
+    // Bindings met focusbehoud
     root.querySelectorAll('[data-help]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-help');
@@ -2645,19 +2920,31 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
     });
 
     root.querySelector('#g4-zoom').addEventListener('click', () => { state.zoomed = !state.zoomed; render(); });
-
     root.querySelectorAll('[data-r1]').forEach(btn => btn.addEventListener('click', () => handleRound1(btn.getAttribute('data-r1'))));
     root.querySelectorAll('[data-r2]').forEach(btn => btn.addEventListener('click', () => handleRound2(btn.getAttribute('data-r2'))));
 
     const discInput = root.querySelector('#g4-disc');
     if (discInput) {
-      discInput.addEventListener('input', e => { state.discountPct = Number(e.target.value); render(); });
-      root.querySelector('#g4-disc-down').addEventListener('click', () => { state.discountPct = Math.max(0, state.discountPct - 1); render(); });
-      root.querySelector('#g4-disc-up').addEventListener('click', () => { state.discountPct = Math.min(12, state.discountPct + 1); render(); });
-      root.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => { state.paymentTerm = b.getAttribute('data-pay'); render(); }));
-      root.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { state.deliveryDeal = b.getAttribute('data-del'); render(); }));
-      root.querySelectorAll('[data-trade]').forEach(b => b.addEventListener('click', () => { state.tradeoff = b.getAttribute('data-trade'); render(); }));
+      discInput.addEventListener('input', e => { state.discountPct = Number(e.target.value); updateLiveBuyerReaction('price'); render('#g4-disc'); });
+      root.querySelector('#g4-disc-down').addEventListener('click', () => { state.discountPct = Math.max(0, state.discountPct - 1); updateLiveBuyerReaction('price'); render('#g4-disc-down'); });
+      root.querySelector('#g4-disc-up').addEventListener('click', () => { state.discountPct = Math.min(12, state.discountPct + 1); updateLiveBuyerReaction('price'); render('#g4-disc-up'); });
+      root.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => { const vPay = b.getAttribute('data-pay'); state.paymentTerm = vPay; updateLiveBuyerReaction('payment'); render(`[data-pay="${vPay}"]`); }));
+      root.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { const vDel = b.getAttribute('data-del'); state.deliveryDeal = vDel; updateLiveBuyerReaction('delivery'); render(`[data-del="${vDel}"]`); }));
+      root.querySelectorAll('[data-trade]').forEach(b => b.addEventListener('click', () => { const vTr = b.getAttribute('data-trade'); state.tradeoff = vTr; updateLiveBuyerReaction('tradeoff'); render(`[data-trade="${vTr}"]`); }));
       root.querySelector('#g4-propose').addEventListener('click', submitProposal);
+    }
+
+    const reviseBtn = root.querySelector('#g4-revise-deal');
+    if (reviseBtn) {
+      reviseBtn.addEventListener('click', () => {
+        state.phase = 3;
+        state.acceptedDeal = null;
+        state.buyerMood = 'luisterend';
+        state.liveBuyerCue = `${v.buyer}: "Geen probleem, pas het voorstel aan op het offerteblad en leg je herziene deal voor."`;
+        state.feedback = { type: 'info', icon: 'ℹ', title: 'Voorstel herzien geopend', body: 'Pas prijs, levertijd, betaling of tegenprestatie aan en leg het herziene voorstel opnieuw voor.' };
+        updateHeader();
+        render('#g4-disc');
+      });
     }
 
     root.querySelectorAll('[data-order-row]').forEach(btn => {
@@ -2678,6 +2965,8 @@ window.AW_GAMES.game4 = function initGame4(root, ctx) {
 
     const goNext = root.querySelector('#g4-go-next');
     if (goNext && ctx.onNavigate) goNext.addEventListener('click', () => ctx.onNavigate('game5'));
+
+    AW.restoreFocus(root, focusSnap, explicitFocus);
   }
 
   resetState(variantIdx);

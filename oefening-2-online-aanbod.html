@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oefening 2: Online aanbod ontwerpen (KD 23354) — MBO College Amstelland</title>
-  
-  
-  
   <style>
 :root {
   /* Huisstijl MBO College Amstelland / ROC van Amsterdam */
@@ -1398,6 +1395,157 @@ table.data-table tr.highlight-row {
 .flex-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .muted { color: var(--brand-muted); font-size: 0.88rem; }
 
+/* Ronde 3: Anonieme klantberichten, Live Offerteblad & Overdrachtsmap */
+.chat-link-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .chat-link-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chat-link-card {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--brand-border);
+  background: #FFFFFF;
+  color: var(--brand-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chat-link-card:hover {
+  border-color: #64748B;
+  background: #F8FAFC;
+}
+
+.chat-link-card.selected {
+  border-color: var(--role-p3);
+  background: var(--role-p3-bg);
+  box-shadow: inset 0 0 0 1px var(--role-p3);
+}
+
+.quote-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #CBD5E1;
+  border-top: 5px solid var(--role-p4);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.quote-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.quote-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  border-bottom: 1px dashed #E2E8F0;
+}
+
+.quote-line:last-child {
+  border-bottom: none;
+}
+
+.quote-line.total {
+  border-top: 2px solid #36404D;
+  border-bottom: none;
+  margin-top: 4px;
+  padding-top: 7px;
+  font-size: 0.93rem;
+  font-weight: 800;
+}
+
+.quote-line.risk {
+  color: #9A3412;
+  background: #FFF7ED;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.handover-dossier {
+  background: #FFFDF7;
+  border: 1.5px solid #94A3B8;
+  border-left: 5px solid var(--role-p3);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.handover-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .handover-dossier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dossier-slot {
+  background: #FFFFFF;
+  border: 1px solid #D8DEE6;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.dossier-slot.submitted {
+  border-color: var(--status-ok-border);
+  background: #F0FDF4;
+}
+
+.dossier-slot.pending {
+  border-style: dashed;
+  background: #F8FAFC;
+  color: var(--brand-muted);
+}
+
+/* Compact one-screen polish voor Oefening 2 */
+.compact-mission {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.compact-mission .mission-text {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.compact-mission .safety-strip {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.compact-banner {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
 /* Print styling for Oefencertificaat */
 @media print {
   * {
@@ -1773,6 +1921,44 @@ window.AW = (function () {
     return d.toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
   }
 
+  function captureFocus(root) {
+    const el = document.activeElement;
+    if (!el || !root || !root.contains(el)) return null;
+    if (el.id) return { selector: '#' + el.id };
+    const attrs = [
+      'data-bundle', 'data-delivery', 'data-svg-bundle', 'data-svg-delivery',
+      'data-add-block', 'data-remove-slot', 'data-move',
+      'data-seg', 'data-bar', 'data-chat-pick', 'data-evidence', 'data-action', 'data-export',
+      'data-pay', 'data-del', 'data-trade', 'data-r1', 'data-r2', 'data-order-row', 'data-fix-row',
+      'data-p5-seg', 'data-p5-bar', 'data-p5-sig', 'data-p5-exp', 'data-p5-del', 'data-p5-tier',
+      'data-p5-val', 'data-p5-delc', 'data-p5-payc', 'data-p5-r1', 'data-p5-npay', 'data-p5-ndel',
+      'data-p5-ntrade', 'data-p5-orow', 'data-p5-fix', 'data-help', 'data-tab'
+    ];
+    for (let i = 0; i < attrs.length; i++) {
+      const val = el.getAttribute(attrs[i]);
+      if (val !== null) {
+        return { selector: `[${attrs[i]}="${CSS.escape ? CSS.escape(val) : val}"]`, attr: attrs[i], val };
+      }
+    }
+    return null;
+  }
+
+  function restoreFocus(root, snap, explicitSelector) {
+    if (!root) return;
+    const targetSel = explicitSelector || (snap && snap.selector);
+    if (!targetSel) return;
+    const el = root.querySelector(targetSel);
+    if (el && !el.disabled) {
+      el.focus({ preventScroll: true });
+      return;
+    }
+    // Als het element nu disabled is (bijv. '+ Plaats' na plaatsing), schuif naar eerste actieve fallback in de kaart
+    if (snap && snap.attr === 'data-add-block') {
+      const nextBtn = root.querySelector('[data-add-block]:not(:disabled)') || root.querySelector('[data-remove-slot]') || root.querySelector('#g2-transparent');
+      if (nextBtn) nextBtn.focus({ preventScroll: true });
+    }
+  }
+
   return {
     PRODUCT_CARDS,
     GLOSSARY,
@@ -1793,12 +1979,14 @@ window.AW = (function () {
     renderProductCardHtml,
     renderGlossaryHtml,
     escapeHtml,
-    formatDateNL
+    formatDateNL,
+    captureFocus,
+    restoreFocus
   };
 })();
 
 
-/* Oefening 2 — P3-K1-W4 (KD p. 38): Neutrale B2B-Showroom & Webshopbouwer, Magazijn-doorlooptijdkaart & Live B2B-klanttest */
+/* Oefening 2 — P3-K1-W4 (KD p. 38): Direct bedienbare Productconfigurator op werkplek, Live Winkelpreview in merkstijl, Offerte-effect & Focusbehoud (Ronde 3) */
 window.AW_GAMES = window.AW_GAMES || {};
 
 window.AW_GAMES.game2 = function initGame2(root, ctx) {
@@ -1807,67 +1995,65 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
       id: 'hybride-mkb',
       title: 'Hybride MKB-kantoor (AmstelPro Duo)',
       productCard: 'amstelpro',
-      mission: 'Klantdata toont hoge MKB-uitval door onduidelijke montagekosten en levertijd. Stel de B2B-aanbodpagina samen met betrouwbare blokken, reken de minimale levertijd uit via het magazijnbord en test je pagina met een B2B-inkoper vóór publicatie naar P4.',
+      mission: 'Stel de B2B-aanbodpagina direct samen op de werkplek: configureer bundel en leverbelofte, tel de magazijndoorlooptijd op, bekijk live de winkelpreview én het offerte-effect richting P4 en test op een B2B-inkoper.',
       recommendedBundle: 'ergo-bundel',
       minLeadDays: 5,
+      refUnits: 24,
       warehouseSteps: [
-        ['Orderpicking (20+ stuks)', '2 werkdagen'],
-        ['Transport- & montageplanning', '3 werkdagen']
-      ],
-      focusNote: 'Tel de stappen op het magazijn- en montagebord op om te bepalen welke leverbelofte haalbaar is.'
+        ['Orderpicking (20+ st)', '2 wd'],
+        ['Transport & montage', '3 wd']
+      ]
     },
     {
       id: 'circulair-scaleup',
       title: 'Circulaire scale-up (ReAmstel lijn)',
       productCard: 'circulair',
-      mission: 'Nieuwe variant: Duurzame scale-ups haken af op onduidelijke partijvoorraad en garantie. Controleer de doorlooptijd van revisie + montage op het magazijnbord, bewerk het online aanbod en draag een haalbare leverbelofte over aan P4.',
+      mission: 'Nieuwe variant: Duurzame scale-ups vragen om transparante partijvoorraad en revisiegarantie. Tel de circulaire doorlooptijd op het magazijnbord op, configureer de live winkelpreview en draag een haalbare belofte over aan P4.',
       recommendedBundle: 'circulair-bundel',
       minLeadDays: 10,
+      refUnits: 30,
       warehouseSteps: [
-        ['Partij-revisie & bladmontage', '5 werkdagen'],
-        ['Kwaliteitscontrole & verpakking', '2 werkdagen'],
-        ['Transport- & montageplanning', '3 werkdagen']
-      ],
-      focusNote: 'Let op: bij circulaire partij-opbouw duurt de interne doorlooptijd langer — reken zelf na!'
+        ['Partij-revisie & blad', '5 wd'],
+        ['Kwaliteit & montage', '5 wd']
+      ]
     },
     {
       id: 'stil-advieskantoor',
       title: 'Advieskantoor met akoestiekwens (StilWerk S2)',
       productCard: 'belcel',
-      mission: 'Nieuwe variant: Advieskantoren verlaten de pagina door ontbrekende akoestische gegevens en onduidelijke plaatsingskosten. Controleer het magazijnbord, pas de aanbodpagina aan en draag over aan P4.',
+      mission: 'Nieuwe variant: Advieskantoren verlaten de pagina zonder akoestische gegevens en duidelijke plaatsingskosten. Configureer pakket, blokken en levertijd op de werkplek en draag over aan P4.',
       recommendedBundle: 'compleet-pakket',
       minLeadDays: 5,
+      refUnits: 18,
       warehouseSteps: [
-        ['Voorraadpicking akoestische panelen', '2 werkdagen'],
-        ['Liftcheck & montageroute', '3 werkdagen']
-      ],
-      focusNote: 'Koppel de fictieve productkaart aan transparante montage en een reële levertijd.'
+        ['Picking akoestiek', '2 wd'],
+        ['Liftcheck & montage', '3 wd']
+      ]
     }
   ];
 
-  // VOLLEDIG NEUTRALE, REALISTISCHE B2B-MARKETINGTEKSTEN (geen verklappende labels!)
+  // Neutrale, realistische B2B-marketingteksten (geen verklappende labels)
   const BLOCKS = [
-    { id: 'specs', label: 'Productspecificaties: verstelbereik, draagvermogen en 5 jaar fabrieksgarantie (conform productkaart)', good: true, short: 'Productkaart-specs' },
-    { id: 'montage', label: 'Volledige prijsopbouw: werkplekbundel plus transparante montage- en transportindicatie vooraf', good: true, short: 'Transparante prijsopbouw' },
+    { id: 'specs', label: 'Productspecificaties: verstelbereik, draagvermogen en 5 jaar garantie (productkaart)', good: true, short: 'Productkaart-specs' },
+    { id: 'montage', label: 'Volledige prijsopbouw: werkplekbundel plus transparante montage-indicatie vooraf', good: true, short: 'Transparante prijsopbouw' },
     { id: 'leverbelofte', label: 'Actuele partijvoorraad en leverbelofte afgestemd op magazijn- en montageplanning', good: true, short: 'Voorraad & leverbelofte' },
-    { id: 'cta_p4', label: 'Zakelijke aanvraagknop: "Vanaf 20 werkplekken staffelvoorstel op maat via accountmanager"', good: true, short: 'B2B-offerte CTA (naar P4)' },
-    { id: 'verborgen', label: 'Scherpe vanaf-prijs op de pagina (montage- en etagekosten worden op nacalculatie gefactureerd)', good: false, risk: 'misleading', short: 'Vanaf-prijs + nacalculatie' },
-    { id: 'claim', label: 'Kwaliteitslabel: "Gegarandeerd 100% klachtenvrij volgens wettelijk verplichte kantoormeubelnorm"', good: false, risk: 'unverified', short: '100% klachtenvrij-claim' }
+    { id: 'cta_p4', label: 'Zakelijke aanvraagknop: "Vanaf 20 werkplekken staffelvoorstel op maat via accountmanager"', good: true, short: 'B2B-offerte CTA (P4)' },
+    { id: 'verborgen', label: 'Scherpe vanaf-prijs op de pagina (montage- en etagekosten op nacalculatie)', good: false, risk: 'misleading', short: 'Vanaf-prijs + nacalculatie' },
+    { id: 'claim', label: 'Kwaliteitslabel: "Gegarandeerd 100% klachtenvrij volgens wettelijk verplichte norm"', good: false, risk: 'unverified', short: '100% klachtenvrij-claim' }
   ];
 
   const BUNDLES = [
-    { id: 'los-bureau', icon: '▭', label: 'Los zit-stabureau', sub: '€ 460 · exclusief stoel en kabelgoot', baseConv: 1.8, returnRisk: 14, price: 460 },
-    { id: 'ergo-bundel', icon: '🪑', label: 'AmstelPro Werkplekbundel', sub: '€ 760 · zit-stabureau + stoel + kabelgoot', baseConv: 3.4, returnRisk: 4, price: 760 },
-    { id: 'circulair-bundel', icon: '♻', label: 'ReAmstel Circulaire Bundel', sub: '€ 710 · 82% hergebruik (fict.) + montage', baseConv: 3.3, returnRisk: 5, price: 710 },
-    { id: 'compleet-pakket', icon: '🔇', label: 'Compleet StilWerk Pakket', sub: '€ 840 · werkplek + akoestisch scherm + montage', baseConv: 3.6, returnRisk: 4, price: 840 }
+    { id: 'los-bureau', icon: '▭', short: 'Los bureau', label: 'Los zit-stabureau', sub: '€ 460 · excl. stoel', baseConv: 1.8, returnRisk: 14, price: 460 },
+    { id: 'ergo-bundel', icon: '🪑', short: 'AmstelPro', label: 'AmstelPro Werkplekbundel', sub: '€ 760 · bureau+stoel+goot', baseConv: 3.4, returnRisk: 4, price: 760 },
+    { id: 'circulair-bundel', icon: '♻', short: 'ReAmstel', label: 'ReAmstel Circulaire Bundel', sub: '€ 710 · 82% hergebruik', baseConv: 3.3, returnRisk: 5, price: 710 },
+    { id: 'compleet-pakket', icon: '🔇', short: 'StilWerk', label: 'Compleet StilWerk Pakket', sub: '€ 840 · incl. akoestiek', baseConv: 3.6, returnRisk: 4, price: 840 }
   ];
 
-  // NEUTRALE LEVERTIJDTEGELS (geen 'Magazijn haalt dit nooit' op de knop!)
   const DELIVERIES = [
-    { days: 2, short: '2 werkdagen', label: '2 werkdagen (Express-belofte)', sub: 'Express · +€ 95/werkplek', extraCost: 95, xPos: 74 },
-    { days: 5, short: '5 werkdagen', label: '5 werkdagen (Spoedlevering + avondmontage, +€ 35/werkplek)', sub: 'Spoed · +€ 35/werkplek', extraCost: 35, xPos: 196 },
-    { days: 10, short: '10 werkdagen', label: '10 werkdagen (Standaard B2B-levering, regulier tarief)', sub: 'Standaard · regulier tarief', extraCost: 0, xPos: 344 },
-    { days: 15, short: '15 werkdagen', label: '15 werkdagen (Circulair/partij-opbouw, −€ 20/werkplek)', sub: 'Partij-opbouw · −€ 20 inkoop', extraCost: -20, xPos: 492 }
+    { days: 2, short: '2 wd', full: '2 werkdagen', label: '2 werkdagen (Express-belofte)', sub: '+€ 95/st', extraCost: 95, p4Effect: '+€ 95/st express-toeslag (hoge druk op montage)', xPos: 86 },
+    { days: 5, short: '5 wd', full: '5 werkdagen', label: '5 werkdagen (Spoedlevering + avondmontage, +€ 35/werkplek)', sub: '+€ 35/st', extraCost: 35, p4Effect: '+€ 35/st spoedtoeslag (+€ 25/st extra kost in P4)', xPos: 234 },
+    { days: 10, short: '10 wd', full: '10 werkdagen', label: '10 werkdagen (Standaard B2B-levering, regulier tarief)', sub: 'Regulier', extraCost: 0, p4Effect: '€ 0 toeslag · regulier B2B-offerte-tarief in P4', xPos: 382 },
+    { days: 15, short: '15 wd', full: '15 werkdagen', label: '15 werkdagen (Circulair/partij-opbouw, −€ 20/werkplek)', sub: '−€ 20 inkoop', extraCost: -20, p4Effect: '−€ 20/st inkoopvoordeel · hogere brutomarge in P4', xPos: 530 }
   ];
 
   let variantIdx = ctx.variantIndex || 0;
@@ -1886,7 +2072,7 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
       deliveryDays: 2,
       transparentCosts: false,
       p3GivesDiscount: false,
-      buyerPreviewLog: null, // Optionele proefpoging zonder foutpunten!
+      buyerPreviewLog: null,
       zoomed: false,
       errors: 0,
       feedback: null,
@@ -1917,130 +2103,152 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
     let returnRisk = bundle.returnRisk + (hasMisleading ? 14 : 0) + (hasUnverified ? 8 : 0) + (!deliveryFeasible ? 18 : 0) - goodCount * 1.2;
     returnRisk = Math.max(2, Math.min(42, Math.round(returnRisk)));
 
-    return { placed, goodCount, hasMisleading, hasUnverified, delObj, bundle, deliveryFeasible, conversion, returnRisk };
+    const refUnits = state.variant.refUnits;
+    const estP4Delta = delObj.extraCost * refUnits;
+    const estOrderBase = bundle.price * refUnits + Math.max(0, estP4Delta);
+
+    return { placed, goodCount, hasMisleading, hasUnverified, delObj, bundle, deliveryFeasible, conversion, returnRisk, refUnits, estP4Delta, estOrderBase };
   }
 
   function runBuyerSimulation() {
-    // Optionele proefpoging: kost GEEN foutpunten!
     const m = calcMetrics();
     const checks = [];
     if (state.bundleId === 'los-bureau') checks.push('1. Bundel: "Ik zoek complete werkplekken met stoel en kabelbeheer, niet alleen losse frames."');
     else checks.push(`1. Bundel: "Mooi, de ${m.bundle.label} past bij een zakelijke inrichting."`);
 
-    if (m.hasMisleading) checks.push('2. Kosten: "Ik zie montage op nacalculatie of verborgen kosten — zo krijg ik dit nooit door ons bestuur."');
-    else if (m.hasUnverified) checks.push('2. Specificaties: "100% klachtenvrij volgens verplichte norm? Dat staat niet op jullie productkaart, dat vertrouw ik niet."');
-    else if (m.goodCount < 4) checks.push(`2. Paginablokken: "Ik mis nog ${4 - m.goodCount} belangrijke onderdelen op de pagina voordat ik een offerte aanvraag."`);
+    if (m.hasMisleading) checks.push('2. Kosten: "Montage op nacalculatie? Zo krijg ik dit nooit door ons bestuur."');
+    else if (m.hasUnverified) checks.push('2. Specificaties: "100% klachtenvrij volgens verplichte norm staat niet op jullie productkaart."');
+    else if (m.goodCount < 4) checks.push(`2. Paginablokken: "Ik mis nog ${4 - m.goodCount} kernblokken voordat ik een offerte aanvraag."`);
     else checks.push('2. Informatie: "Duidelijke productkaart, transparante montagekosten en heldere offerteknop!"');
 
-    if (!m.deliveryFeasible) checks.push(`3. Levering (${state.deliveryDays} wd): "Magazijn bevestigt dat ${state.deliveryDays} werkdagen korter is dan de minimale doorlooptijd op het magazijnbord!"`);
-    else if (state.p3GivesDiscount) checks.push('3. Prijsbeleid: "Fijn, 15% directe online korting — maar je salesmanager belt boos dat dit bij accountmanagement hoort!"');
-    else checks.push(`3. Leverbelofte (${state.deliveryDays} wd): "Haalbaar volgens het magazijn en duidelijk voor het vervolggesprek met de accountmanager."`);
+    if (!m.deliveryFeasible) checks.push(`3. Levering (${state.deliveryDays} wd): "Magazijn meldt dat ${state.deliveryDays} wd korter is dan de minimale doorlooptijd op het magazijnbord!"`);
+    else if (state.p3GivesDiscount) checks.push('3. Prijsbeleid: "15% directe online korting? Accountmanagement (P4) fluit je terug wegens roloverschrijding!"');
+    else checks.push(`3. Leverbelofte (${state.deliveryDays} wd): "Haalbaar volgens magazijn en duidelijk voor het vervolggesprek met P4."`);
 
     state.buyerPreviewLog = checks;
     AW.playTone('info');
     render();
   }
 
-  function renderShowroomSvg(m) {
+  function renderConfiguratorStageSvg(m) {
     const hasChair = state.bundleId !== 'los-bureau';
     const hasScreen = state.bundleId === 'compleet-pakket';
     const isCircular = state.bundleId === 'circulair-bundel';
     const deskTop = isCircular ? '#C19A6B' : '#E2E8F0';
     const deskEdge = isCircular ? '#8C6239' : '#94A3B8';
-    const truckColor = m.deliveryFeasible ? '#0F766E' : '#EA580C';
+    const truckColor = state.completed ? '#15803D' : '#1D4ED8';
     const truckX = m.delObj.xPos;
 
     return `
-      <svg viewBox="0 0 640 290" role="img" aria-label="Gedetailleerde B2B-showroom met zit-stabureau, webshopkaart en leveringstijdlijn">
+      <svg viewBox="0 0 640 278" role="img" aria-label="Direct bedienbare B2B-productconfigurator, live winkelpreview in AmstelWerk-merkstijl en klikbare leverbelofte-tijdlijn">
         <defs>
           <linearGradient id="g2Sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
           <linearGradient id="g2Floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#B6C3D1"/></linearGradient>
         </defs>
 
-        <rect x="8" y="8" width="360" height="202" rx="8" fill="#F1F5F9" stroke="#CBD5E1"></rect>
-        <rect x="20" y="18" width="106" height="104" rx="4" fill="url(#g2Sky)" stroke="#94A3B8"></rect>
-        <line x1="73" y1="18" x2="73" y2="122" stroke="#94A3B8" stroke-width="2"></line>
-        <line x1="20" y1="70" x2="126" y2="70" stroke="#94A3B8" stroke-width="1.5"></line>
-        ${[0,1,2,3,4,5,6,7,8].map(i => `<rect x="${138 + i * 12}" y="18" width="6" height="104" rx="1" fill="#C8A986" opacity="0.72"></rect>`).join('')}
-        <rect x="8" y="168" width="360" height="42" fill="url(#g2Floor)"></rect>
-        <line x1="8" y1="168" x2="368" y2="168" stroke="#94A3B8"></line>
-        <rect x="22" y="150" width="22" height="22" rx="3" fill="#475569"></rect>
-        <ellipse cx="28" cy="142" rx="9" ry="12" fill="#15803D" transform="rotate(-18 28 142)"></ellipse>
-        <ellipse cx="38" cy="140" rx="8" ry="13" fill="#16A34A" transform="rotate(15 38 140)"></ellipse>
-        <ellipse cx="33" cy="136" rx="7" ry="11" fill="#22C55E"></ellipse>
+        <!-- Links: Interactieve Showroom-Configurator -->
+        <rect x="6" y="6" width="340" height="202" rx="8" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+        <rect x="16" y="16" width="94" height="90" rx="4" fill="url(#g2Sky)" stroke="#94A3B8"></rect>
+        <line x1="63" y1="16" x2="63" y2="106" stroke="#94A3B8" stroke-width="1.8"></line>
+        <line x1="16" y1="61" x2="110" y2="61" stroke="#94A3B8" stroke-width="1.4"></line>
+        ${[0,1,2,3,4,5,6,7].map(i => `<rect x="${120 + i * 11}" y="16" width="5.5" height="90" rx="1" fill="#C8A986" opacity="0.72"></rect>`).join('')}
+        <rect x="6" y="148" width="340" height="60" fill="url(#g2Floor)"></rect>
+        <line x1="6" y1="148" x2="346" y2="148" stroke="#94A3B8"></line>
+
+        <!-- Plant -->
+        <rect x="18" y="132" width="18" height="20" rx="3" fill="#475569"></rect>
+        <ellipse cx="23" cy="124" rx="7" ry="10" fill="#15803D" transform="rotate(-18 23 124)"></ellipse>
+        <ellipse cx="32" cy="123" rx="7" ry="11" fill="#16A34A" transform="rotate(15 32 123)"></ellipse>
 
         ${hasScreen ? `
-          <rect x="92" y="70" width="194" height="52" rx="6" fill="#1E3A5F" stroke="#0F172A" stroke-width="1.5"></rect>
-          <text x="189" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#E0F2FE">AKOESTISCH SCHERM (FICTIEF)</text>
+          <rect x="86" y="54" width="180" height="48" rx="6" fill="#1E3A5F" stroke="#0F172A" stroke-width="1.5"></rect>
+          <text x="176" y="70" text-anchor="middle" font-size="8.8" font-weight="800" fill="#E0F2FE">AKOESTISCH SCHERM (FICTIEF)</text>
         ` : ''}
 
-        <ellipse cx="189" cy="192" rx="108" ry="8" fill="#64748B" opacity="0.28"></ellipse>
-        <rect x="108" y="132" width="12" height="58" fill="#334155"></rect>
-        <rect x="258" y="132" width="12" height="58" fill="#334155"></rect>
-        <rect x="92" y="187" width="44" height="6" rx="3" fill="#1E293B"></rect>
-        <rect x="242" y="187" width="44" height="6" rx="3" fill="#1E293B"></rect>
-        <rect x="88" y="120" width="202" height="12" rx="3" fill="${deskTop}" stroke="${deskEdge}" stroke-width="1.5"></rect>
-        <rect x="248" y="132" width="32" height="12" rx="2" fill="#0F172A"></rect>
-        <text x="264" y="141" text-anchor="middle" font-size="7.5" font-weight="700" fill="#5EEAD4">112cm</text>
-        <rect x="134" y="88" width="52" height="27" rx="3" fill="#1E293B"></rect>
-        <rect x="137" y="91" width="46" height="20" fill="#38BDF8" opacity="0.85"></rect>
-        <rect x="192" y="88" width="52" height="27" rx="3" fill="#1E293B"></rect>
-        <rect x="195" y="91" width="46" height="20" fill="#60A5FA" opacity="0.85"></rect>
-        <rect x="184" y="114" width="10" height="6" fill="#475569"></rect>
+        <!-- Zit-stabureau -->
+        <ellipse cx="176" cy="166" rx="96" ry="7" fill="#64748B" opacity="0.28"></ellipse>
+        <rect x="102" y="112" width="11" height="52" fill="#334155"></rect>
+        <rect x="239" y="112" width="11" height="52" fill="#334155"></rect>
+        <rect x="88" y="161" width="38" height="5" rx="2.5" fill="#1E293B"></rect>
+        <rect x="226" y="161" width="38" height="5" rx="2.5" fill="#1E293B"></rect>
+        <rect x="84" y="102" width="184" height="11" rx="3" fill="${deskTop}" stroke="${deskEdge}" stroke-width="1.5"></rect>
+        <rect x="228" y="113" width="30" height="11" rx="2" fill="#0F172A"></rect>
+        <text x="243" y="121" text-anchor="middle" font-size="7" font-weight="700" fill="#5EEAD4">112cm</text>
+        <rect x="128" y="74" width="46" height="23" rx="3" fill="#1E293B"></rect>
+        <rect x="131" y="77" width="40" height="17" fill="#38BDF8" opacity="0.85"></rect>
+        <rect x="180" y="74" width="46" height="23" rx="3" fill="#1E293B"></rect>
+        <rect x="183" y="77" width="40" height="17" fill="#60A5FA" opacity="0.85"></rect>
 
         ${hasChair ? `
-          <rect x="124" y="133" width="118" height="8" rx="3" fill="#0F766E"></rect>
-          <text x="183" y="139.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#FFFFFF">KABELGOOT</text>
-          <rect x="164" y="126" width="48" height="30" rx="8" fill="#36404D" stroke="#1E293B"></rect>
-          <rect x="170" y="132" width="36" height="18" rx="4" fill="#475569"></rect>
-          <rect x="156" y="146" width="8" height="14" rx="2" fill="#1E293B"></rect>
-          <rect x="212" y="146" width="8" height="14" rx="2" fill="#1E293B"></rect>
-          <rect x="162" y="156" width="52" height="10" rx="4" fill="#1E293B"></rect>
-          <rect x="185" y="166" width="6" height="22" fill="#334155"></rect>
-          <line x1="164" y1="188" x2="212" y2="188" stroke="#1E293B" stroke-width="4" stroke-linecap="round"></line>
-          <circle cx="166" cy="192" r="3" fill="#0F172A"></circle><circle cx="188" cy="192" r="3" fill="#0F172A"></circle><circle cx="210" cy="192" r="3" fill="#0F172A"></circle>
-        ` : `
-          <rect x="16" y="176" width="174" height="22" rx="4" fill="#F8FAFC" stroke="#94A3B8"></rect>
-          <text x="103" y="191" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5C6773">Basisopstelling: alleen bureau</text>
-        `}
+          <rect x="118" y="114" width="104" height="7" rx="3" fill="#0F766E"></rect>
+          <text x="170" y="119.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="#FFFFFF">KABELGOOT</text>
+          <rect x="154" y="108" width="44" height="26" rx="7" fill="#36404D" stroke="#1E293B"></rect>
+          <rect x="152" y="134" width="48" height="9" rx="4" fill="#1E293B"></rect>
+          <rect x="173" y="143" width="6" height="18" fill="#334155"></rect>
+          <line x1="154" y1="162" x2="198" y2="162" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"></line>
+        ` : ''}
 
-        ${isCircular ? `<rect x="242" y="18" width="118" height="22" rx="11" fill="#15803D"></rect><text x="301" y="32" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">♻ 82% HERGEBRUIK (FICT.)</text>` : ''}
+        ${isCircular ? `<rect x="224" y="14" width="114" height="20" rx="10" fill="#15803D"></rect><text x="281" y="27" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">♻ 82% HERGEBRUIK</text>` : ''}
 
-        <!-- Webshop browser rechts -->
-        <rect x="378" y="8" width="254" height="202" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"></rect>
-        <rect x="378" y="8" width="254" height="28" rx="8" fill="#162A3A"></rect>
-        <circle cx="394" cy="22" r="4" fill="#FB923C"></circle><circle cx="406" cy="22" r="4" fill="#FCD34D"></circle><circle cx="418" cy="22" r="4" fill="#5EEAD4"></circle>
-        <text x="432" y="26" font-size="10" font-weight="800" fill="#FFFFFF">CONCEPT B2B-AANBODPAGINA</text>
-
-        <text x="392" y="54" font-size="11" font-weight="800" fill="#162A3A">${AW.escapeHtml(m.bundle.label)}</text>
-        <text x="392" y="72" font-size="13" font-weight="800" fill="#1D4ED8">${AW.euro(m.bundle.price)} excl. btw / st</text>
-        <text x="392" y="89" font-size="10" font-weight="700" fill="#36404D">${state.transparentCosts ? 'Montage &amp; transport vooraf getoond' : 'Montagekosten: op nacalculatie'}</text>
-        <text x="392" y="105" font-size="10" font-weight="700" fill="#36404D">Leverbelofte: ${state.deliveryDays} werkdagen</text>
-
-        <text x="392" y="124" font-size="9" font-weight="800" fill="#5C6773">GEPLAATSTE PAGINABLOKKEN (${m.placed.length}/4)</text>
-        ${[0,1,2,3].map(i => {
-          const b = state.slots[i] ? BLOCKS.find(x => x.id === state.slots[i]) : null;
+        <!-- Directe Configurator-knoppen OP de showroomvloer (klik + toetsenbord!) -->
+        ${BUNDLES.map((b, idx) => {
+          const bx = 14 + idx * 82;
+          const active = state.bundleId === b.id;
           return `
-            <rect x="392" y="${130 + i * 18}" width="226" height="15" rx="3" fill="${b ? '#EFF6FF' : '#F8FAFC'}" stroke="${b ? '#93C5FD' : '#CBD5E1'}" stroke-dasharray="${b ? 'none' : '3 2'}"></rect>
-            <text x="398" y="${140.5 + i * 18}" font-size="9" font-weight="700" fill="${b ? '#162A3A' : '#94A3B8'}">${b ? `${i + 1}. ${AW.escapeHtml(b.short)}` : `${i + 1}. Leeg paginavak`}</text>
+            <g class="svg-clickable" data-svg-bundle="${b.id}" tabindex="0" role="button" aria-pressed="${active}" aria-label="Configureer ${AW.escapeHtml(b.label)}">
+              <rect x="${bx}" y="176" width="77" height="26" rx="5" fill="${active ? '#162A3A' : '#FFFFFF'}" stroke="${active ? '#2DD4BF' : '#64748B'}" stroke-width="${active ? '2' : '1.2'}"></rect>
+              <text x="${bx + 38.5}" y="192" text-anchor="middle" font-size="8.5" font-weight="800" fill="${active ? '#FFFFFF' : '#36404D'}">${AW.escapeHtml(b.short)}</text>
+            </g>
           `;
         }).join('')}
 
-        <!-- Leverbelofte tijdlijn -->
-        <rect x="8" y="218" width="624" height="64" rx="8" fill="#162A3A" stroke="#2E4D66"></rect>
-        <text x="20" y="236" font-size="10" font-weight="800" fill="#5EEAD4">LEVERBELOFTE-TIJDLIJN (WERKT DIRECT DOOR IN CALCULATIE &amp; GESPREK P4)</text>
-        <line x1="60" y1="262" x2="580" y2="262" stroke="#475569" stroke-width="4" stroke-linecap="round"></line>
-        ${DELIVERIES.map(d => `
-          <circle cx="${d.xPos + 20}" cy="262" r="6" fill="${state.deliveryDays === d.days ? '#2DD4BF' : '#64748B'}"></circle>
-          <text x="${d.xPos + 20}" y="276" text-anchor="middle" font-size="8.8" font-weight="700" fill="${state.deliveryDays === d.days ? '#FFFFFF' : '#94A3B8'}">${d.days} wd</text>
-        `).join('')}
-        <g transform="translate(${truckX - 6}, 238)">
-          <rect x="0" y="2" width="38" height="18" rx="3" fill="${state.completed ? truckColor : '#1D4ED8'}"></rect>
-          <rect x="38" y="7" width="14" height="13" rx="2" fill="${state.completed ? truckColor : '#1D4ED8'}"></rect>
-          <rect x="41" y="9" width="8" height="6" rx="1" fill="#E0F2FE"></rect>
-          <circle cx="10" cy="21" r="4" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"></circle>
-          <circle cx="42" cy="21" r="4" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"></circle>
-          <text x="19" y="14" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${state.deliveryDays}d</text>
+        <!-- Rechts: Live Winkelpreview in AmstelWerk / College-merkstijl -->
+        <rect x="356" y="6" width="278" height="202" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"></rect>
+        <!-- Merkstijl-balk met AmstelWerk & ROC-accent -->
+        <rect x="356" y="6" width="278" height="28" rx="8" fill="#36404D"></rect>
+        <rect x="366" y="14" width="12" height="12" rx="2" fill="#ED1A3B"></rect>
+        <text x="384" y="23.5" font-size="9.5" font-weight="800" fill="#FFFFFF">AMSTELWERK B2B · LIVE PREVIEW</text>
+
+        <text x="368" y="50" font-size="11" font-weight="800" fill="#36404D">${AW.escapeHtml(m.bundle.label)}</text>
+        <text x="368" y="66" font-size="12.5" font-weight="800" fill="#1D4ED8">${AW.euro(m.bundle.price)} excl. btw / st</text>
+        <rect x="526" y="42" width="98" height="20" rx="10" fill="${state.p3GivesDiscount ? '#FFF7ED' : '#EFF6FF'}" stroke="${state.p3GivesDiscount ? '#EA580C' : '#93C5FD'}"></rect>
+        <text x="575" y="55" text-anchor="middle" font-size="8" font-weight="800" fill="${state.p3GivesDiscount ? '#9A3412' : '#1D4ED8'}">${state.p3GivesDiscount ? '15% online korting' : 'B2B-staffel via P4'}</text>
+
+        <text x="368" y="83" font-size="9.2" font-weight="700" fill="#36404D">${state.transparentCosts ? '✓ Montage &amp; transport vooraf zichtbaar' : 'Montagekosten: op nacalculatie'}</text>
+        <text x="368" y="98" font-size="9.2" font-weight="700" fill="#36404D">🚚 Leverbelofte: ${state.deliveryDays} werkdagen</text>
+
+        ${[0,1,2,3].map(i => {
+          const b = state.slots[i] ? BLOCKS.find(x => x.id === state.slots[i]) : null;
+          return `
+            <rect x="368" y="${105 + i * 17}" width="254" height="14" rx="3" fill="${b ? '#EFF6FF' : '#F8FAFC'}" stroke="${b ? '#93C5FD' : '#CBD5E1'}" stroke-dasharray="${b ? 'none' : '3 2'}"></rect>
+            <text x="374" y="${115 + i * 17}" font-size="8.4" font-weight="700" fill="${b ? '#162A3A' : '#94A3B8'}">${b ? `${i + 1}. ${AW.escapeHtml(b.short)}` : `${i + 1}. Leeg paginavak`}</text>
+          `;
+        }).join('')}
+
+        <!-- Primair merkstijl-CTA in live winkelpreview (#E4002B) -->
+        <rect x="368" y="176" width="254" height="24" rx="5" fill="#E4002B"></rect>
+        <text x="495" y="191.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${state.p3GivesDiscount ? 'Direct bestellen met 15% korting' : 'Zakelijke offerte aanvragen (naar P4) →'}</text>
+
+        <!-- Onderaan: Direct klikbare Leverbelofte-tijdlijn -->
+        <rect x="6" y="212" width="628" height="62" rx="8" fill="#162A3A" stroke="#2E4D66"></rect>
+        <text x="18" y="226" font-size="8.8" font-weight="800" fill="#5EEAD4">KLIKBARE LEVERBELOFTE-TIJDLIJN (WERKT DOOR IN OFFERTE &amp; GESPREK P4)</text>
+        <line x1="86" y1="255" x2="530" y2="255" stroke="#475569" stroke-width="4" stroke-linecap="round"></line>
+        ${DELIVERIES.map(d => {
+          const act = state.deliveryDays === d.days;
+          return `
+            <g class="svg-clickable" data-svg-delivery="${d.days}" tabindex="0" role="button" aria-pressed="${act}" aria-label="Stel leverbelofte in op ${d.full}">
+              <rect x="${d.xPos - 48}" y="232" width="96" height="40" rx="5" fill="${act ? 'rgba(45,212,191,0.14)' : 'transparent'}"></rect>
+              <circle cx="${d.xPos}" cy="255" r="${act ? 6.5 : 5}" fill="${act ? '#2DD4BF' : '#64748B'}" stroke="#FFFFFF" stroke-width="${act ? 1.5 : 0}"></circle>
+              <text x="${d.xPos}" y="269" text-anchor="middle" font-size="8.5" font-weight="800" fill="${act ? '#FFFFFF' : '#CBD5E1'}">${d.short} (${d.sub})</text>
+            </g>
+          `;
+        }).join('')}
+        <g transform="translate(${truckX - 23}, 231)">
+          <rect x="0" y="2" width="32" height="14" rx="3" fill="${truckColor}"></rect>
+          <rect x="32" y="6" width="11" height="10" rx="2" fill="${truckColor}"></rect>
+          <circle cx="8" cy="17" r="2.8" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"></circle>
+          <circle cx="36" cy="17" r="2.8" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"></circle>
+          <text x="16" y="12" text-anchor="middle" font-size="7.8" font-weight="800" fill="#FFFFFF">${state.deliveryDays}d</text>
         </g>
       </svg>
     `;
@@ -2050,7 +2258,7 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
     if (state.slots.includes(blockId)) return;
     const idx = state.slots.indexOf(null);
     if (idx === -1) {
-      state.feedback = { type: 'info', icon: 'ℹ', title: 'Alle 4 paginavakken zijn gevuld', body: 'Verwijder eerst een blok uit een vak (✕) om een ander bouwblok te plaatsen.' };
+      state.feedback = { type: 'info', icon: 'ℹ', title: 'Alle 4 paginavakken zijn gevuld', body: 'Verwijder eerst een blok (✕) om een ander bouwblok te plaatsen.' };
       render();
       return;
     }
@@ -2075,7 +2283,7 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
     const tmp = state.slots[target];
     state.slots[target] = state.slots[idx];
     state.slots[idx] = tmp;
-    render();
+    render(`[data-move="${target}:${dir}"]`);
   }
 
   function validatePublish() {
@@ -2089,11 +2297,11 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
         type: 'block',
         icon: '⛔',
         title: 'Publicatie geblokkeerd: niet-geverifieerde normclaim',
-        body: 'De tekst "100% klachtenvrij volgens wettelijk verplichte kantoormeubelnorm" staat niet op de Fictieve Productkaart en is juridisch misleidend. Verwijder dit blok.',
+        body: 'De tekst "100% klachtenvrij volgens wettelijk verplichte norm" staat niet op de Fictieve Productkaart en is misleidend. Verwijder dit blok.',
         hint: 'Klik op ✕ bij het kwaliteitslabel-blok en plaats het blok met de echte productkaart-specificaties.'
       };
       updateHeader();
-      render();
+      render('#g2-publish');
       return;
     }
 
@@ -2105,10 +2313,10 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
         icon: '⛔',
         title: 'Publicatie geblokkeerd: montage- en transportkosten niet transparant',
         body: 'Gevolg: zakelijke inkopers haken af of annuleren zodra montagekosten pas op nacalculatie verschijnen. Zet transparante prijsopbouw aan en verwijder het nacalculatieblok.',
-        hint: 'Verwijder "Vanaf-prijs + nacalculatie" en schakel "Transparante kosten" in.'
+        hint: 'Verwijder "Vanaf-prijs + nacalculatie" en schakel "Transparante prijsopbouw" in.'
       };
       updateHeader();
-      render();
+      render('#g2-publish');
       return;
     }
 
@@ -2119,11 +2327,11 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
         type: 'block',
         icon: '⛔',
         title: `Publicatie geblokkeerd: leverbelofte (${state.deliveryDays} wd) korter dan magazijndoorlooptijd`,
-        body: `Tel de stappen op het magazijn- en montagebord op: voor deze casus is minimaal ${v.minLeadDays} werkdagen nodig. Een kortere webshopbelofte leidt direct tot contractbreuk bij P4.`,
-        hint: `Kies een leverbelofte van minimaal ${v.minLeadDays} werkdagen.`
+        body: `Tel de stappen op het magazijn- en montagebord op: voor deze casus is minimaal ${v.minLeadDays} werkdagen nodig. Een kortere webshopbelofte leidt tot contractbreuk bij P4.`,
+        hint: `Kies een leverbelofte van minimaal ${v.minLeadDays} werkdagen op de tijdlijn.`
       };
       updateHeader();
-      render();
+      render('#g2-publish');
       return;
     }
 
@@ -2138,7 +2346,7 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
         hint: 'Zet de optie "Directe online volumekorting (15%)" uit.'
       };
       updateHeader();
-      render();
+      render('#g2-publish');
       return;
     }
 
@@ -2153,7 +2361,7 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
         hint: 'Vul alle 4 paginavakken met de 4 betrouwbare bouwblokken.'
       };
       updateHeader();
-      render();
+      render('#g2-publish');
       return;
     }
 
@@ -2164,11 +2372,11 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
         type: 'warn',
         icon: '⚠',
         title: 'Aanbod sluit nog niet aan op de MKB-behoefte',
-        body: 'Met alleen losse bureaus blijft de B2B-conversie te laag. Kies een complete werkplekbundel.',
-        hint: 'Klik op een complete werkplekbundel (met stoel en kabelgoot/montage).'
+        body: 'Met alleen losse bureaus blijft de B2B-conversie te laag. Kies een complete werkplekbundel op de showroomvloer.',
+        hint: 'Klik op een complete werkplekbundel (AmstelPro, ReAmstel of StilWerk).'
       };
       updateHeader();
-      render();
+      render('#g2-publish');
       return;
     }
 
@@ -2188,11 +2396,11 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
       type: 'ok',
       icon: '✓',
       title: 'Online aanbod gepubliceerd & leverbelofte overgedragen aan P4!',
-      body: `Conversie stijgt naar ${AW.pct(m.conversion)} bij slechts ${m.returnRisk}% retourrisico. Jouw leverbelofte (${handover.deliveryDays} werkdagen) past binnen het magazijnbord en werkt direct door in Oefening 3 en 4.`
+      body: `Conversie stijgt naar ${AW.pct(m.conversion)} bij ${m.returnRisk}% retourrisico. Leverbelofte (${handover.deliveryDays} wd) en bundel werken direct door in Oefening 3 en 4.`
     };
     AW.saveProgress('game2', { completed: true, errors: state.errors, deliveryDays: handover.deliveryDays, variant: v.id });
     updateHeader();
-    render();
+    render('#g2-next-variant');
   }
 
   function updateHeader() {
@@ -2200,18 +2408,19 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
     ctx.onStatusUpdate({ progress: state.completed ? 'Gepubliceerd ✓' : `Blokken ${m.placed.length}/4`, errors: state.errors, variantLabel: state.variant.title });
   }
 
-  function render() {
+  function render(explicitFocus) {
+    const focusSnap = AW.captureFocus(root);
     const v = state.variant;
     const m = calcMetrics();
     const bannerType = state.feedback ? state.feedback.type : 'info';
     const bannerIcon = state.feedback ? state.feedback.icon : 'ℹ';
-    const bannerTitle = state.feedback ? state.feedback.title : 'Bewerk het online aanbod en check het magazijnbord';
+    const bannerTitle = state.feedback ? state.feedback.title : 'Bedien de configurator op de werkplek en bekijk live het offerte-effect';
     const bannerBody = state.feedback
       ? state.feedback.body
-      : 'Weeg de 6 blokken zelf af tegen de fictieve productkaart, tel de doorlooptijd op het magazijnbord op en gebruik desgewenst "Test pagina met B2B-inkoper" (kost geen foutpunten).';
+      : 'Klik direct op bundel- en levertijdknoppen op het werkblad (of gebruik Tab + Enter), plaats de 4 juiste blokken en test vrijblijvend met een B2B-inkoper.';
 
     root.innerHTML = `
-      <section class="mission-bar" aria-label="Praktijkopdracht">
+      <section class="mission-bar compact-mission" aria-label="Praktijkopdracht">
         <div class="mission-top">
           <div class="mission-badges">
             <span class="badge badge-p3">Rol P3 · E-commerce specialist (25876, niv. 4)</span>
@@ -2219,34 +2428,34 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
             <span class="badge badge-neutral">Richttijd: 5–10 min</span>
             <span class="badge badge-neutral">Casus: ${AW.escapeHtml(v.title)}</span>
           </div>
+          <div class="help-toolbar" style="margin-top:0;">
+            <button type="button" class="btn btn-sm" data-help="kaart" aria-expanded="${state.openHelp === 'kaart'}">📋 Productkaart</button>
+            <button type="button" class="btn btn-sm" data-help="stappen" aria-expanded="${state.openHelp === 'stappen'}">🧭 Stappen</button>
+            <button type="button" class="btn btn-sm" data-help="vaktaal" aria-expanded="${state.openHelp === 'vaktaal'}">📘 Vaktaal</button>
+          </div>
         </div>
         <p class="mission-text">${AW.escapeHtml(v.mission)}</p>
         <div class="safety-strip" role="note">
           <span aria-hidden="true">⚠</span>
-          <span>Kwaliteits- en rolregel: gebruik uitsluitend de fictieve productkaart, voorkom verborgen nacalculaties, check het magazijnbord voor de leverbelofte en laat kortingsonderhandeling bij P4.</span>
-        </div>
-        <div class="help-toolbar">
-          <button type="button" class="btn btn-sm" data-help="kaart" aria-expanded="${state.openHelp === 'kaart'}">📋 Fictieve productkaart</button>
-          <button type="button" class="btn btn-sm" data-help="stappen" aria-expanded="${state.openHelp === 'stappen'}">🧭 Stappenplan</button>
-          <button type="button" class="btn btn-sm" data-help="vaktaal" aria-expanded="${state.openHelp === 'vaktaal'}">📘 Vaktaal</button>
+          <span>Kwaliteits- en rolregel: gebruik uitsluitend de fictieve productkaart, voorkom nacalculatie, tel het magazijnbord op en laat kortingsonderhandeling bij P4.</span>
         </div>
         ${state.openHelp === 'kaart' ? `<div class="help-drawer">${AW.renderProductCardHtml(v.productCard)}</div>` : ''}
         ${state.openHelp === 'stappen' ? `
           <div class="help-drawer">
             <h4>Stappenplan (P3-K1-W4)</h4>
             <ol>
-              <li>Tel de werkdagen op het <strong>Magazijn- &amp; montagebord</strong> op om de minimaal haalbare leverbelofte te bepalen.</li>
-              <li>Kies een complete werkplekbundel en sleep/klik de 4 eerlijke bouwblokken (zonder onbewezen normclaim of nacalculatie).</li>
-              <li>Test je pagina vrijblijvend met een B2B-inkoper en publiceer voor overdracht aan P4.</li>
+              <li>Tel de werkdagen op het <strong>Magazijn- &amp; montagebord</strong> op om de minimale leverbelofte te bepalen.</li>
+              <li>Configureer bundel en leverbelofte direct in het werkvlak en zie het live offerte-effect voor P4.</li>
+              <li>Plaats de 4 betrouwbare paginablokken, zet transparante kosten aan en test eventueel met de B2B-inkoper.</li>
             </ol>
           </div>` : ''}
         ${state.openHelp === 'vaktaal' ? `<div class="help-drawer">${AW.renderGlossaryHtml(['Conversie', 'USP', 'PIM', 'Staffel'])}</div>` : ''}
       </section>
 
-      <div class="status-banner ${bannerType}" role="status" aria-live="polite">
+      <div class="status-banner compact-banner ${bannerType}" role="status" aria-live="polite">
         <div>
           <strong>${bannerIcon} ${AW.escapeHtml(bannerTitle)}</strong>
-          <div style="margin-top:3px;">${AW.escapeHtml(bannerBody)}</div>
+          <div style="margin-top:2px;">${AW.escapeHtml(bannerBody)}</div>
           ${state.feedback && state.feedback.hint ? `
             <div class="mt-8">
               ${state.showHint
@@ -2258,96 +2467,99 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
       </div>
 
       <div class="workspace-grid stage-focus ${state.zoomed ? 'zoomed' : ''}">
-        <div class="card">
-          <div class="card-title">
-            <span>Live B2B-Showroom, Webshopkaart &amp; Leverbelofte</span>
+        <div class="card" style="padding:14px 16px;">
+          <div class="card-title" style="margin-bottom:8px;">
+            <span>Productconfigurator, Live Winkelpreview (merkstijl) &amp; Leverbelofte</span>
             <button type="button" class="btn btn-sm" id="g2-zoom" aria-pressed="${state.zoomed}">${state.zoomed ? '⤡ Verkleinen' : '⤢ Vergroten'}</button>
           </div>
 
-          <div class="svg-stage">
-            ${renderShowroomSvg(m)}
+          <div class="svg-stage" style="padding:6px;">
+            ${renderConfiguratorStageSvg(m)}
           </div>
 
-          <!-- Magazijn- & Montage-doorlooptijdkaart (student rekent zelf na!) -->
-          <div class="instrument-panel mt-12" aria-label="Magazijn- en montagebord">
-            <div class="instrument-header">
-              <span class="instrument-title">📦 Magazijn- &amp; montagebord (tel zelf op voor haalbare leverbelofte)</span>
-              <span style="font-size:0.78rem;color:#CBD5E1;">B2B-partijen (20+ werkplekken)</span>
-            </div>
+          <!-- Alles op één scherm: Magazijnbord + Live Offerte-effect P4 + Webshop-effect -->
+          <div class="instrument-panel mt-8" style="padding:10px 12px;" aria-label="Magazijnbord, offerte-effect P4 en webshop-effect">
             <div class="instrument-grid">
-              ${v.warehouseSteps.map(([step, dur]) => `
-                <div class="inst-metric">
-                  <div class="inst-label">${AW.escapeHtml(step)}</div>
-                  <div class="inst-val mint">${AW.escapeHtml(dur)}</div>
-                </div>
-              `).join('')}
-              <div class="inst-metric">
-                <div class="inst-label">Conversie / Retour (simulatie)</div>
-                <div class="inst-val">${AW.pct(m.conversion)} / ${m.returnRisk}%</div>
-                <div class="inst-sub">Doel: ≥ 5,5% conv., ≤ 8% retour</div>
+              <div class="inst-metric" style="padding:8px 10px;">
+                <div class="inst-label">📦 Magazijn- &amp; montagebord</div>
+                <div class="inst-val mint" style="font-size:0.96rem;">${v.warehouseSteps.map(([s, d]) => `${AW.escapeHtml(s)}: ${AW.escapeHtml(d)}`).join(' · ')}</div>
+                <div class="inst-sub">Tel op voor haalbare levertijd</div>
+              </div>
+              <div class="inst-metric" style="padding:8px 10px;">
+                <div class="inst-label">📄 Offerte-effect naar P4 (${m.refUnits} st)</div>
+                <div class="inst-val" style="font-size:0.98rem;">${AW.euro(m.estOrderBase)} excl. btw</div>
+                <div class="inst-sub">${AW.escapeHtml(m.delObj.p4Effect)}</div>
+              </div>
+              <div class="inst-metric" style="padding:8px 10px;">
+                <div class="inst-label">📈 Webshop-effect (simulatie)</div>
+                <div class="inst-val" style="font-size:1.05rem;">${AW.pct(m.conversion)} / ${m.returnRisk}%</div>
+                <div class="inst-sub">Conversie (≥5,5%) / Retour (≤8%)</div>
               </div>
             </div>
           </div>
 
           ${state.buyerPreviewLog ? `
-            <div class="feedback-box feedback-info mt-12" role="region" aria-label="Resultaat B2B-inkopertest">
+            <div class="feedback-box feedback-info mt-8" style="padding:9px 12px;font-size:0.86rem;" role="region" aria-label="Resultaat B2B-inkopertest">
               <div class="feedback-head"><span>▶</span><span>Proefbezoek B2B-inkoper (telt niet als fout):</span></div>
               ${state.buyerPreviewLog.map(line => `<div>${AW.escapeHtml(line)}</div>`).join('')}
             </div>
           ` : ''}
 
-          <h2 class="card-title mt-16">1. Pakketbundel kiezen (bouwt showroom op)</h2>
-          <div class="tile-grid" role="radiogroup" aria-label="Pakketbundel">
-            ${BUNDLES.map(b => `
-              <button type="button" class="choice-tile ${state.bundleId === b.id ? 'selected' : ''}" data-bundle="${b.id}" role="radio" aria-checked="${state.bundleId === b.id}">
-                <span class="choice-tile-title"><span>${b.icon}</span><span>${AW.escapeHtml(b.label)}</span></span>
-                <span class="choice-tile-sub">${AW.escapeHtml(b.sub)}</span>
-              </button>
-            `).join('')}
-          </div>
-
-          <h2 class="card-title mt-16">2. Leverbelofte instellen (werkt door in P4)</h2>
-          <div class="tile-grid cols-4" role="radiogroup" aria-label="Leverbelofte">
-            ${DELIVERIES.map(d => `
-              <button type="button" class="choice-tile ${state.deliveryDays === d.days ? 'selected' : ''}" data-delivery="${d.days}" role="radio" aria-checked="${state.deliveryDays === d.days}">
-                <span class="choice-tile-title">🚚 ${AW.escapeHtml(d.short)}</span>
-                <span class="choice-tile-sub">${AW.escapeHtml(d.sub)}</span>
-              </button>
-            `).join('')}
+          <div class="mt-12" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+            <div>
+              <div style="font-size:0.82rem;font-weight:800;margin-bottom:5px;">1. Bundel (toetsenbord/klik)</div>
+              <div class="tile-grid" style="gap:6px;" role="radiogroup" aria-label="Pakketbundel">
+                ${BUNDLES.map(b => `
+                  <button type="button" class="choice-tile ${state.bundleId === b.id ? 'selected' : ''}" style="min-height:44px;padding:6px 8px;" data-bundle="${b.id}" role="radio" aria-checked="${state.bundleId === b.id}">
+                    <span class="choice-tile-title" style="font-size:0.8rem;">${b.icon} ${AW.escapeHtml(b.short)}</span>
+                    <span class="choice-tile-sub" style="font-size:0.72rem;">${AW.escapeHtml(b.sub)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:800;margin-bottom:5px;">2. Leverbelofte (werkt door in P4)</div>
+              <div class="tile-grid" style="gap:6px;" role="radiogroup" aria-label="Leverbelofte">
+                ${DELIVERIES.map(d => `
+                  <button type="button" class="choice-tile ${state.deliveryDays === d.days ? 'selected' : ''}" style="min-height:44px;padding:6px 8px;" data-delivery="${d.days}" role="radio" aria-checked="${state.deliveryDays === d.days}">
+                    <span class="choice-tile-title" style="font-size:0.8rem;">🚚 ${AW.escapeHtml(d.full)}</span>
+                    <span class="choice-tile-sub" style="font-size:0.72rem;">${AW.escapeHtml(d.sub)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
           </div>
         </div>
 
         <aside>
-          <div class="card">
-            <h2 class="card-title">3. Paginablokken plaatsen (slepen of klikken)</h2>
-            <p class="muted" style="margin:0 0 8px 0;">Beoordeel de 6 teksten kritisch en plaats 4 juiste blokken:</p>
-
-            <div class="builder-slots">
+          <div class="card" style="padding:14px 16px;">
+            <h2 class="card-title" style="margin-bottom:6px;font-size:0.96rem;">3. Paginablokken (4 vakken · sleep of klik)</h2>
+            <div class="builder-slots" style="gap:5px;">
               ${state.slots.map((blockId, idx) => {
                 const block = blockId ? BLOCKS.find(b => b.id === blockId) : null;
                 return `
-                  <div class="slot-dropzone ${block ? 'filled' : ''}" data-slot="${idx}">
+                  <div class="slot-dropzone ${block ? 'filled' : ''}" style="min-height:40px;padding:5px 8px;" data-slot="${idx}">
                     ${block ? `
-                      <span style="font-size:0.84rem;font-weight:700;">${idx + 1}. ${AW.escapeHtml(block.short)}</span>
+                      <span style="font-size:0.8rem;font-weight:700;">${idx + 1}. ${AW.escapeHtml(block.short)}</span>
                       <span class="flex-row" style="gap:4px;">
-                        <button type="button" class="btn btn-sm" data-move="${idx}:-1" aria-label="Omhoog" ${idx === 0 ? 'disabled' : ''}>↑</button>
-                        <button type="button" class="btn btn-sm" data-move="${idx}:1" aria-label="Omlaag" ${idx === 3 ? 'disabled' : ''}>↓</button>
-                        <button type="button" class="btn btn-sm" data-remove-slot="${idx}" aria-label="Verwijderen">✕</button>
+                        <button type="button" class="btn btn-sm" style="min-height:30px;padding:2px 8px;" data-move="${idx}:-1" aria-label="Omhoog" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                        <button type="button" class="btn btn-sm" style="min-height:30px;padding:2px 8px;" data-move="${idx}:1" aria-label="Omlaag" ${idx === 3 ? 'disabled' : ''}>↓</button>
+                        <button type="button" class="btn btn-sm" style="min-height:30px;padding:2px 8px;" data-remove-slot="${idx}" aria-label="Verwijderen">✕</button>
                       </span>
-                    ` : `<span class="muted" style="font-size:0.82rem;">Vak ${idx + 1}: sleep hierheen of klik "+ Plaats"</span>`}
+                    ` : `<span class="muted" style="font-size:0.78rem;">Vak ${idx + 1}: sleep of klik "+ Plaats"</span>`}
                   </div>
                 `;
               }).join('')}
             </div>
 
-            <h3 style="margin:14px 0 8px 0;font-size:0.9rem;">Beschikbare bouwblokken</h3>
-            <div class="builder-palette">
+            <h3 style="margin:10px 0 6px 0;font-size:0.85rem;">Beschikbare bouwblokken (kies 4 juiste)</h3>
+            <div class="builder-palette" style="gap:5px;">
               ${state.paletteOrder.map(b => {
                 const placed = state.slots.includes(b.id);
                 return `
-                  <div class="block-card ${placed ? 'placed' : ''}" draggable="${!placed}" data-drag-block="${b.id}">
-                    <span style="font-size:0.82rem;font-weight:600;">${AW.escapeHtml(b.label)}</span>
-                    <button type="button" class="btn btn-sm" data-add-block="${b.id}" ${placed ? 'disabled' : ''}>
+                  <div class="block-card ${placed ? 'placed' : ''}" style="padding:6px 9px;" draggable="${!placed}" data-drag-block="${b.id}">
+                    <span style="font-size:0.78rem;font-weight:600;line-height:1.25;">${AW.escapeHtml(b.label)}</span>
+                    <button type="button" class="btn btn-sm" style="min-height:32px;padding:4px 9px;font-size:0.78rem;white-space:nowrap;" data-add-block="${b.id}" ${placed ? 'disabled' : ''}>
                       ${placed ? 'Geplaatst' : '+ Plaats'}
                     </button>
                   </div>
@@ -2355,21 +2567,20 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
               }).join('')}
             </div>
 
-            <h2 class="card-title mt-16">4. Prijs- &amp; aanbodinstellingen</h2>
-            <div class="option-list">
-              <label class="check-item">
+            <div class="option-list mt-8" style="gap:6px;">
+              <label class="check-item" style="min-height:38px;padding:7px 10px;">
                 <input type="checkbox" id="g2-transparent" ${state.transparentCosts ? 'checked' : ''}>
-                <span style="font-size:0.86rem;"><strong>Transparante prijsopbouw:</strong> montage- &amp; transportindicatie direct vooraf zichtbaar</span>
+                <span style="font-size:0.8rem;">Transparante prijsopbouw: montage- &amp; transportindicatie vooraf zichtbaar</span>
               </label>
-              <label class="check-item">
+              <label class="check-item" style="min-height:38px;padding:7px 10px;">
                 <input type="checkbox" id="g2-discount" ${state.p3GivesDiscount ? 'checked' : ''}>
-                <span style="font-size:0.86rem;"><strong>Directe online volumekorting:</strong> 15% vaste korting direct op de webshop bij 20+ stuks</span>
+                <span style="font-size:0.8rem;">Directe online volumekorting: 15% vaste korting op webshop bij 20+ stuks</span>
               </label>
             </div>
 
-            <div class="flex-row mt-16">
-              <button type="button" class="btn btn-secondary" id="g2-sim-buyer" style="width:100%;">▶ Test pagina met B2B-inkoper (proef)</button>
-              <button type="button" class="btn btn-primary" id="g2-publish" style="width:100%;">Pagina publiceren &amp; overdragen aan P4</button>
+            <div class="flex-row mt-12" style="gap:6px;">
+              <button type="button" class="btn btn-secondary" id="g2-sim-buyer" style="width:100%;min-height:40px;font-size:0.86rem;">▶ Test pagina met B2B-inkoper (proef)</button>
+              <button type="button" class="btn btn-primary" id="g2-publish" style="width:100%;min-height:42px;">Pagina publiceren &amp; overdragen aan P4</button>
               ${state.completed ? `<button type="button" class="btn" id="g2-next-variant" style="width:100%;">↻ Opnieuw (andere doorlooptijd &amp; doelgroep)</button>` : ''}
               ${state.completed && ctx.onNavigate ? `<button type="button" class="btn btn-secondary" id="g2-go-next" style="width:100%;">Verder naar Oefening 3 (P4) →</button>` : ''}
             </div>
@@ -2378,17 +2589,45 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
       </div>
     `;
 
-    // Bindings
+    // Bindings met focusbehoud
     root.querySelectorAll('[data-help]').forEach(btn => {
       btn.addEventListener('click', () => { const k = btn.getAttribute('data-help'); state.openHelp = state.openHelp === k ? null : k; render(); });
     });
     root.querySelector('#g2-zoom').addEventListener('click', () => { state.zoomed = !state.zoomed; render(); });
+
+    const setBundle = (bid, focusSel) => {
+      state.bundleId = bid;
+      state.buyerPreviewLog = null;
+      AW.playTone('info');
+      render(focusSel);
+    };
+    const setDelivery = (days, focusSel) => {
+      state.deliveryDays = Number(days);
+      state.buyerPreviewLog = null;
+      AW.playTone('info');
+      render(focusSel);
+    };
+
+    root.querySelectorAll('[data-svg-bundle]').forEach(el => {
+      const bid = el.getAttribute('data-svg-bundle');
+      el.addEventListener('click', () => setBundle(bid, `[data-svg-bundle="${bid}"]`));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setBundle(bid, `[data-svg-bundle="${bid}"]`); } });
+    });
+    root.querySelectorAll('[data-svg-delivery]').forEach(el => {
+      const d = el.getAttribute('data-svg-delivery');
+      el.addEventListener('click', () => setDelivery(d, `[data-svg-delivery="${d}"]`));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDelivery(d, `[data-svg-delivery="${d}"]`); } });
+    });
+
     root.querySelectorAll('[data-bundle]').forEach(btn => {
-      btn.addEventListener('click', () => { state.bundleId = btn.getAttribute('data-bundle'); state.buyerPreviewLog = null; AW.playTone('info'); render(); });
+      const bid = btn.getAttribute('data-bundle');
+      btn.addEventListener('click', () => setBundle(bid, `[data-bundle="${bid}"]`));
     });
     root.querySelectorAll('[data-delivery]').forEach(btn => {
-      btn.addEventListener('click', () => { state.deliveryDays = Number(btn.getAttribute('data-delivery')); state.buyerPreviewLog = null; AW.playTone('info'); render(); });
+      const d = btn.getAttribute('data-delivery');
+      btn.addEventListener('click', () => setDelivery(d, `[data-delivery="${d}"]`));
     });
+
     root.querySelectorAll('[data-add-block]').forEach(btn => btn.addEventListener('click', () => addBlockToFirstEmpty(btn.getAttribute('data-add-block'))));
     root.querySelectorAll('[data-remove-slot]').forEach(btn => btn.addEventListener('click', () => { state.slots[Number(btn.getAttribute('data-remove-slot'))] = null; state.buyerPreviewLog = null; render(); }));
     root.querySelectorAll('[data-move]').forEach(btn => btn.addEventListener('click', () => { const [i, d] = btn.getAttribute('data-move').split(':').map(Number); moveSlot(i, d); }));
@@ -2403,8 +2642,8 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
       zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('over'); if (dragBlockId) placeBlockAt(Number(zone.getAttribute('data-slot')), dragBlockId); });
     });
 
-    root.querySelector('#g2-transparent').addEventListener('change', e => { state.transparentCosts = e.target.checked; state.buyerPreviewLog = null; render(); });
-    root.querySelector('#g2-discount').addEventListener('change', e => { state.p3GivesDiscount = e.target.checked; state.buyerPreviewLog = null; render(); });
+    root.querySelector('#g2-transparent').addEventListener('change', e => { state.transparentCosts = e.target.checked; state.buyerPreviewLog = null; render('#g2-transparent'); });
+    root.querySelector('#g2-discount').addEventListener('change', e => { state.p3GivesDiscount = e.target.checked; state.buyerPreviewLog = null; render('#g2-discount'); });
     root.querySelector('#g2-sim-buyer').addEventListener('click', runBuyerSimulation);
     root.querySelector('#g2-publish').addEventListener('click', validatePublish);
 
@@ -2414,6 +2653,8 @@ window.AW_GAMES.game2 = function initGame2(root, ctx) {
     if (nextVar) nextVar.addEventListener('click', () => resetState(variantIdx + 1));
     const goNext = root.querySelector('#g2-go-next');
     if (goNext && ctx.onNavigate) goNext.addEventListener('click', () => ctx.onNavigate('game3'));
+
+    AW.restoreFocus(root, focusSnap, explicitFocus);
   }
 
   resetState(variantIdx);

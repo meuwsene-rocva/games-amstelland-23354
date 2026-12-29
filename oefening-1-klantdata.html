@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oefening 1: Klantdata duiden (KD 23354) — MBO College Amstelland</title>
-  
-  
-  
   <style>
 :root {
   /* Huisstijl MBO College Amstelland / ROC van Amsterdam */
@@ -1398,6 +1395,157 @@ table.data-table tr.highlight-row {
 .flex-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .muted { color: var(--brand-muted); font-size: 0.88rem; }
 
+/* Ronde 3: Anonieme klantberichten, Live Offerteblad & Overdrachtsmap */
+.chat-link-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .chat-link-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chat-link-card {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--brand-border);
+  background: #FFFFFF;
+  color: var(--brand-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chat-link-card:hover {
+  border-color: #64748B;
+  background: #F8FAFC;
+}
+
+.chat-link-card.selected {
+  border-color: var(--role-p3);
+  background: var(--role-p3-bg);
+  box-shadow: inset 0 0 0 1px var(--role-p3);
+}
+
+.quote-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #CBD5E1;
+  border-top: 5px solid var(--role-p4);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.quote-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.quote-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  border-bottom: 1px dashed #E2E8F0;
+}
+
+.quote-line:last-child {
+  border-bottom: none;
+}
+
+.quote-line.total {
+  border-top: 2px solid #36404D;
+  border-bottom: none;
+  margin-top: 4px;
+  padding-top: 7px;
+  font-size: 0.93rem;
+  font-weight: 800;
+}
+
+.quote-line.risk {
+  color: #9A3412;
+  background: #FFF7ED;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.handover-dossier {
+  background: #FFFDF7;
+  border: 1.5px solid #94A3B8;
+  border-left: 5px solid var(--role-p3);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.handover-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .handover-dossier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dossier-slot {
+  background: #FFFFFF;
+  border: 1px solid #D8DEE6;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.dossier-slot.submitted {
+  border-color: var(--status-ok-border);
+  background: #F0FDF4;
+}
+
+.dossier-slot.pending {
+  border-style: dashed;
+  background: #F8FAFC;
+  color: var(--brand-muted);
+}
+
+/* Compact one-screen polish voor Oefening 2 */
+.compact-mission {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.compact-mission .mission-text {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.compact-mission .safety-strip {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.compact-banner {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
 /* Print styling for Oefencertificaat */
 @media print {
   * {
@@ -1773,6 +1921,44 @@ window.AW = (function () {
     return d.toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
   }
 
+  function captureFocus(root) {
+    const el = document.activeElement;
+    if (!el || !root || !root.contains(el)) return null;
+    if (el.id) return { selector: '#' + el.id };
+    const attrs = [
+      'data-bundle', 'data-delivery', 'data-svg-bundle', 'data-svg-delivery',
+      'data-add-block', 'data-remove-slot', 'data-move',
+      'data-seg', 'data-bar', 'data-chat-pick', 'data-evidence', 'data-action', 'data-export',
+      'data-pay', 'data-del', 'data-trade', 'data-r1', 'data-r2', 'data-order-row', 'data-fix-row',
+      'data-p5-seg', 'data-p5-bar', 'data-p5-sig', 'data-p5-exp', 'data-p5-del', 'data-p5-tier',
+      'data-p5-val', 'data-p5-delc', 'data-p5-payc', 'data-p5-r1', 'data-p5-npay', 'data-p5-ndel',
+      'data-p5-ntrade', 'data-p5-orow', 'data-p5-fix', 'data-help', 'data-tab'
+    ];
+    for (let i = 0; i < attrs.length; i++) {
+      const val = el.getAttribute(attrs[i]);
+      if (val !== null) {
+        return { selector: `[${attrs[i]}="${CSS.escape ? CSS.escape(val) : val}"]`, attr: attrs[i], val };
+      }
+    }
+    return null;
+  }
+
+  function restoreFocus(root, snap, explicitSelector) {
+    if (!root) return;
+    const targetSel = explicitSelector || (snap && snap.selector);
+    if (!targetSel) return;
+    const el = root.querySelector(targetSel);
+    if (el && !el.disabled) {
+      el.focus({ preventScroll: true });
+      return;
+    }
+    // Als het element nu disabled is (bijv. '+ Plaats' na plaatsing), schuif naar eerste actieve fallback in de kaart
+    if (snap && snap.attr === 'data-add-block') {
+      const nextBtn = root.querySelector('[data-add-block]:not(:disabled)') || root.querySelector('[data-remove-slot]') || root.querySelector('#g2-transparent');
+      if (nextBtn) nextBtn.focus({ preventScroll: true });
+    }
+  }
+
   return {
     PRODUCT_CARDS,
     GLOSSARY,
@@ -1793,12 +1979,14 @@ window.AW = (function () {
     renderProductCardHtml,
     renderGlossaryHtml,
     escapeHtml,
-    formatDateNL
+    formatDateNL,
+    captureFocus,
+    restoreFocus
   };
 })();
 
 
-/* Oefening 1 — P3-K1-W2 (KD p. 37): B2B Analytics-monitor (neutraal), klantchat, eigen uitvalberekening & AVG-klembord */
+/* Oefening 1 — P3-K1-W2 (KD p. 37): Segment-reactieve Winkelweergave & Analytics-monitor, Anonieme Klantbericht-koppeling, Zichtbare Gevolgen & AVG-klembord (Ronde 3) */
 window.AW_GAMES = window.AW_GAMES || {};
 
 window.AW_GAMES.game1 = function initGame1(root, ctx) {
@@ -1808,44 +1996,57 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
       title: 'Zit-stabureau AmstelPro Duo',
       productCard: 'amstelpro',
       targetSegment: 'mkb',
-      mission: 'Het aantal B2B-offerteaanvragen voor zit-stabureaus daalt. Filter de MKB-doelgroep in de monitor, onderzoek de kolommen én het klantchat-log, bereken zelf het uitvalpercentage van het echte knelpunt en scherm persoonsgegevens af op het AVG-klembord.',
+      mission: 'Het aantal B2B-offerteaanvragen voor zit-stabureaus daalt. Filter de MKB-doelgroep, bekijk hoe winkelweergave en grafiek veranderen, koppel het juiste geanonimiseerde bericht aan de uitvalstap, bereken het uitvalpercentage en lak persoonsdata zwart.',
       segments: {
         alle: {
           label: 'Alle bezoekers (incl. ruis)',
-          note: 'Bevat ook 61% particulieren/ZZP die 1 los thuiswerkbureau zoeken.',
+          note: 'Bevat 61% particulieren/ZZP die 1 los thuiswerkbureau zoeken; verbergt het echte MKB-lek.',
+          shopAudience: 'Gemengd verkeer (61% particulier + 39% B2B)',
+          shopHeadline: 'AmstelPro Duo · € 760 excl. btw',
+          shopSub: 'Particulieren schrikken van B2B-bundelprijs; MKB mist montage-info.',
+          shopTag: 'RUIS IN DATA',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 1840, stay: 810, signal: 'Veel korte bezoeken van particulieren die <€ 300 zoeken.' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 810, stay: 348, signal: 'Mix van thuiswerkers en MKB; montage staat op "op aanvraag".' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 348, stay: 205, signal: 'Vragen over levertijd en minimale zakelijke afname.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 205, stay: 180, signal: 'Formulier werkt technisch zonder storingen.' }
+            { id: 'productpagina', short: 'Product', enter: 1840, stay: 810, signal: 'Veel korte bezoeken van particulieren die <€ 300 zoeken.', shopHint: 'Prijs € 760 ligt boven particulier thuiswerkbudget.' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 810, stay: 348, signal: 'Mix van thuiswerkers en MKB; montage staat op "op aanvraag".', shopHint: 'Melding: "Montage & levertijd op aanvraag".' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 348, stay: 205, signal: 'Vragen over levertijd en minimale zakelijke afname.', shopHint: 'Minimale afname niet vooraf uitgelegd.' },
+            { id: 'formulier', short: 'Aanvraag', enter: 205, stay: 180, signal: 'Formulier werkt technisch zonder storingen.', shopHint: 'Offerteformulier wordt foutloos verzonden.' }
           ]
         },
         mkb: {
           label: 'MKB (10–50 werkplekken)',
           note: 'Kernklant van AmstelWerk Interieur (gem. orderwaarde € 18.400).',
+          shopAudience: 'MKB-inkopers (10–50 werkplekken)',
+          shopHeadline: 'AmstelPro Duo Bundel · 24 stuks (MKB)',
+          shopSub: 'Productkaart scoort sterk; inkopers lopen vast bij kosten & levertijd.',
+          shopTag: 'B2B KERNSEGMENT',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 540, stay: 460, signal: 'Fictieve productkaart wordt goed bekeken (gem. 2m 10s).' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 460, stay: 148, signal: 'Bezoekers stoppen bij "montage & levertijd op aanvraag" voor 15+ stuks.' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 148, stay: 115, signal: 'Inkopers vragen naar staffel vanaf 20 werkplekken.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 115, stay: 106, signal: 'Hoge slagingskans zodra offerte-aanvraag binnen is.' }
+            { id: 'productpagina', short: 'Product', enter: 540, stay: 460, signal: 'Fictieve productkaart wordt goed bekeken (gem. 2m 10s).', shopHint: 'Specificaties & 5 jr garantie worden goed gelezen.' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 460, stay: 148, signal: 'MKB-bezoekers stoppen bij "montage & levertijd op aanvraag" voor 15+ stuks.', shopHint: 'BLOKKADE IN SHOP: "Montagekosten & levertijd: op aanvraag".' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 148, stay: 115, signal: 'Inkopers vragen naar staffel vanaf 20 werkplekken.', shopHint: 'Staffelindicatie voor 20+ stuks pas later zichtbaar.' },
+            { id: 'formulier', short: 'Aanvraag', enter: 115, stay: 106, signal: 'Hoge slagingskans zodra offerte-aanvraag binnen is.', shopHint: 'Formulier werkt stabiel voor zakelijke aanvragen.' }
           ]
         },
         zzp: {
           label: 'ZZP / Thuiswerk (1–2 stuks)',
           note: 'Laag volume, hoge prijsgevoeligheid; geen primaire B2B-doelgroep.',
+          shopAudience: 'ZZP / Thuiswerk (1–2 stuks)',
+          shopHeadline: 'AmstelPro Duo · 1 stuk (thuiswerk)',
+          shopSub: 'Prijs € 760 excl. btw ligt ver boven particulier budget (€ 250).',
+          shopTag: 'GEEN KERNDOELGROEP',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 1120, stay: 268, signal: 'Bundelprijs € 760 ligt boven thuiswerkbudget.' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 268, stay: 94, signal: 'Wil zelf monteren zonder zakelijke factuur.' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 94, stay: 20, signal: 'Haakt af op minimale zakelijke ordergrootte.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 20, stay: 18, signal: 'Kleine orders met hoge afhandelingskosten.' }
+            { id: 'productpagina', short: 'Product', enter: 1120, stay: 268, signal: 'Bundelprijs € 760 ligt boven thuiswerkbudget.', shopHint: 'Bezoeker zoekt budgetbureau < € 250.' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 268, stay: 94, signal: 'Wil zelf monteren zonder zakelijke factuur.', shopHint: 'Zakelijke montage-optie overbodig voor 1 stuk.' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 94, stay: 20, signal: 'Haakt af op minimale zakelijke ordergrootte.', shopHint: 'Melding: "Zakelijke staffel vanaf 10 stuks".' },
+            { id: 'formulier', short: 'Aanvraag', enter: 20, stay: 18, signal: 'Kleine orders met hoge afhandelingskosten.', shopHint: 'Weinig rendement op losse bestellingen.' }
           ]
         }
       },
       chatLogs: [
-        { who: 'Particuliere bezoeker (1 st)', msg: '"Mooi bureau, maar ik zoek iets onder € 250 om zelf in mijn auto op te halen."' },
-        { who: 'Inkoper MKB-advieskantoor (24 st)', msg: '"De productkaart is helder, maar ik zie geen montagekosten of levertijd voor 24 stuks. Zo kan ik geen budget voorleggen."' },
-        { who: 'Facility manager MKB (30 st)', msg: '"Moet ik echt eerst mailen om te weten wat montage kost en wanneer jullie kunnen leveren?"' }
+        { id: 'chat_zzp', tag: 'Anoniem bericht A · Particulier (1 st)', msg: '"Mooi bureau, maar ik zoek iets onder € 250 om zelf op te halen."' },
+        { id: 'chat_mkb_leak', tag: 'Anoniem bericht B · MKB-inkoper (24 st)', msg: '"De productkaart is helder, maar bij Config/Kosten zie ik geen montagekosten of levertijd voor 24 stuks. Zo kan ik geen budget voorleggen."' },
+        { id: 'chat_mkb_other', tag: 'Anoniem bericht C · MKB-administratie (15 st)', msg: '"Kan ik op het aanvraagformulier straks een apart factuuradres voor onze vestiging invullen?"' }
       ],
+      correctChatId: 'chat_mkb_leak',
       correctPhase: 'configurator',
       correctDropPct: 67.8,
       correctEvidence: 'montage_levertijd',
@@ -1863,52 +2064,66 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
         { id: 'kortere_kaart', label: 'Verkort de productkaart tot één samenvattende alinea zodat bezoekers sneller doorstromen naar het formulier.' }
       ],
       hintPhase: 'Filter op MKB (10–50 werkplekken) en bereken bij welke kolom het grootste percentage bezoekers afhaakt: ((in − door) / in) × 100%.',
+      hintChat: 'Kies het geanonimiseerde MKB-bericht dat precies over het ontbreken van montagekosten en levertijd bij Config/Kosten gaat.',
       hintDrop: 'Reken met de aantallen uit de aangeklikte MKB-kolom: ((460 − 148) / 460) × 100% ≈ 67,8%.',
-      hintAction: 'Combineer de MKB-uitval met de twee MKB-berichten in het Klantchat-logboek.'
+      hintAction: 'Koppel het MKB-uitvalcijfer aan het geanonimiseerde bericht over montagekosten en levertijd.'
     },
     {
       id: 'belcel',
       title: 'Akoestische Belcel StilWerk S2',
       productCard: 'belcel',
       targetSegment: 'mkb',
-      mission: 'Nieuwe variant: MKB-kantoren bekijken de akoestische belcel StilWerk S2 maar klikken zelden door. Filter op MKB, inspecteer de kolommen én de klantchat, bereken het uitvalpercentage van het knelpunt en scherm persoonsdata af.',
+      mission: 'Nieuwe variant: MKB-kantoren bekijken de akoestische belcel StilWerk S2 maar klikken zelden door. Filter op MKB, bekijk de winkelweergave, koppel het juiste geanonimiseerde bericht aan de uitvalstap, bereken het uitvalpercentage en lak persoonsdata zwart.',
       segments: {
         alle: {
           label: 'Alle bezoekers (incl. ruis)',
           note: 'Bevat veel oriënterende interieurbloggers zonder kantoorpand.',
+          shopAudience: 'Gemengd verkeer (bloggers + MKB)',
+          shopHeadline: 'StilWerk S2 Belcel · Sfeerpagina',
+          shopSub: 'Mooie foto’s trekken bloggers, maar zakelijke specs ontbreken.',
+          shopTag: 'RUIS IN DATA',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 980, stay: 310, signal: 'Veel korte blogbezoeken én MKB-vragen over afmetingen.' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 310, stay: 204, signal: 'Standaard opties worden rustig bekeken.' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 204, stay: 148, signal: 'Enkele vragen over transport naar verdieping.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 148, stay: 136, signal: 'Formulier werkt stabiel.' }
+            { id: 'productpagina', short: 'Product', enter: 980, stay: 310, signal: 'Veel korte blogbezoeken én MKB-vragen over afmetingen.', shopHint: 'Sfeerfoto zichtbaar, maar dB-waarde & liftmaat ontbreken.' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 310, stay: 204, signal: 'Standaard opties worden rustig bekeken.', shopHint: 'Kleur- en ventilatiekeuze is overzichtelijk.' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 204, stay: 148, signal: 'Enkele vragen over transport naar verdieping.', shopHint: 'Montageduur op etage kort benoemd.' },
+            { id: 'formulier', short: 'Aanvraag', enter: 148, stay: 136, signal: 'Formulier werkt stabiel.', shopHint: 'Aanvraagproces loopt zonder fouten.' }
           ]
         },
         mkb: {
           label: 'MKB (10–50 werkplekken)',
           note: 'Zakelijke kantoren met geluidsoverlast in open kantoortuinen.',
+          shopAudience: 'MKB-kantoren (open kantoortuin)',
+          shopHeadline: 'StilWerk S2 · Zakelijke Belcel',
+          shopSub: 'Inkopers verlaten direct de productpagina door ontbrekende specs.',
+          shopTag: 'B2B KERNSEGMENT',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 430, stay: 120, signal: 'Geluidsdemping (−28 dB fictief) en liftmaat uit de productkaart ontbreken op de webpagina.' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 120, stay: 96, signal: 'Wie doorklikt, vindt de pakketopties overzichtelijk.' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 96, stay: 80, signal: 'Vragen over montageduur op 2e verdieping.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 80, stay: 74, signal: 'Sterke conversie na persoonlijk adviesgesprek.' }
+            { id: 'productpagina', short: 'Product', enter: 430, stay: 120, signal: 'Geluidsdemping (−28 dB fictief) en liftmaat uit de productkaart ontbreken op de webpagina.', shopHint: 'BLOKKADE IN SHOP: Geen dB-demping & geen liftmaat vermeld!' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 120, stay: 96, signal: 'Wie doorklikt, vindt de pakketopties overzichtelijk.', shopHint: 'Opties zijn helder voor wie door de 1e stap komt.' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 96, stay: 80, signal: 'Vragen over montageduur op 2e verdieping.', shopHint: 'Plaatsingstijd (2 uur) netjes toegelicht.' },
+            { id: 'formulier', short: 'Aanvraag', enter: 80, stay: 74, signal: 'Sterke conversie na persoonlijk adviesgesprek.', shopHint: 'Hoge afmaakratio op aanvraagformulier.' }
           ]
         },
         zzp: {
           label: 'ZZP / Inspiratiebezoekers',
           note: 'Oriënterend publiek zonder zakelijk kantoorbudget.',
+          shopAudience: 'ZZP / Interieurinspiratie',
+          shopHeadline: 'StilWerk S2 · Sfeerimpressie',
+          shopSub: 'Geen vloerruimte of budget voor een zakelijke belcel thuis.',
+          shopTag: 'GEEN KERNDOELGROEP',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 550, stay: 110, signal: 'Geen ruimte voor belcel in thuiskantoor.' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 110, stay: 30, signal: 'Bekijkt alleen sfeerbeeld.' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 30, stay: 6, signal: 'Haakt af op zakelijk tarief.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 6, stay: 5, signal: 'Incidentele aanvraag.' }
+            { id: 'productpagina', short: 'Product', enter: 550, stay: 110, signal: 'Geen ruimte voor belcel in thuiskantoor.', shopHint: 'Bezoeker kijkt alleen naar sfeerfoto’s.' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 110, stay: 30, signal: 'Bekijkt alleen sfeerbeeld.', shopHint: 'Haakt af op zakelijk formaat.' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 30, stay: 6, signal: 'Haakt af op zakelijk tarief.', shopHint: 'Zakelijke prijs past niet bij thuiswerk.' },
+            { id: 'formulier', short: 'Aanvraag', enter: 6, stay: 5, signal: 'Incidentele aanvraag.', shopHint: 'Nauwelijks zakelijke leads.' }
           ]
         }
       },
       chatLogs: [
-        { who: 'Interieurblogger', msg: '"Leuke sfeerfoto’s voor mijn artikel over stilteplekken!"' },
-        { who: 'Office manager MKB (6 belcellen)', msg: '"Op de productpagina staat niet hoeveel dB de StilWerk S2 dempt en of hij in onze personenlift past."' },
-        { who: 'Facilitair coördinator MKB', msg: '"Ik klik weg van de productpagina als ik niet direct de geluidsdemping en plaatsingsmaat kan vinden."' }
+        { id: 'chat_zzp', tag: 'Anoniem bericht A · Inspiratiebezoeker', msg: '"Leuke sfeerfoto’s voor mijn blog over stilteplekken, maar ik heb thuis geen ruimte!"' },
+        { id: 'chat_mkb_leak', tag: 'Anoniem bericht B · MKB Office Manager (6 st)', msg: '"Op de productpagina staat niet hoeveel dB de StilWerk S2 dempt en of hij in onze personenlift past, dus ik klik weg."' },
+        { id: 'chat_mkb_other', tag: 'Anoniem bericht C · MKB Inkoper (4 st)', msg: '"Zijn er bij de configurator ook donkergroene vilten panelen te kiezen?"' }
       ],
+      correctChatId: 'chat_mkb_leak',
       correctPhase: 'productpagina',
       correctDropPct: 72.1,
       correctEvidence: 'montage_levertijd',
@@ -1920,86 +2135,101 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
       ],
       correctAction: 'transparant_aanbod',
       actionOptions: [
-        { id: 'transparant_aanbod', label: 'Toon de fictieve productkaart (demping, liftmaat, montageduur) en heldere leverbelofte direct op de productpagina.' },
-        { id: 'zzp_actie', label: 'Ontwikkel een mini-belcel voor thuiswerkers en adverteer via woonblogs.' },
-        { id: 'direct_korting', label: 'Geef direct 15% webshopkorting op de belcel bij bestelling zonder adviesgesprek.' },
-        { id: 'kortere_kaart', label: 'Vervang tekst op de productpagina door grotere sfeerfoto’s om de laadtijd te versnellen.' }
+        { id: 'transparant_aanbod', label: 'Zet de fictieve productkaart (−28 dB spraakdemping, past in personenlift, 2 uur montage) direct zichtbaar op de productpagina.' },
+        { id: 'zzp_actie', label: 'Maak een minibelcel voor thuiskantoren om inspiratiebezoekers te converteren.' },
+        { id: 'direct_korting', label: 'Geef 15% directe online korting in de webshop zonder contact met de accountmanager.' },
+        { id: 'kortere_kaart', label: 'Verwijder technische gegevens zodat de pagina meer op een interieurblog lijkt.' }
       ],
-      hintPhase: 'Let op: in deze variant ligt het grootste MKB-lek op een andere kolom! Bereken per MKB-kolom ((in − door) / in) × 100%.',
-      hintDrop: 'Kijk bij MKB-kolom Product: ((430 − 120) / 430) × 100% ≈ 72,1%.',
-      hintAction: 'Lees de twee MKB-berichten in het Klantchat-logboek: welke gegevens uit de productkaart missen zij op de productpagina?'
+      hintPhase: 'Filter op MKB en bekijk waar het grootste percentage direct afhaakt (430 → 120).',
+      hintChat: 'Kies het geanonimiseerde MKB-bericht dat precies verklaart waarom inkopers op de Productpagina afhaken.',
+      hintDrop: 'Reken met ((430 − 120) / 430) × 100% ≈ 72,1%.',
+      hintAction: 'Voeg de ontbrekende dB-waarde en liftmaat uit de Fictieve Productkaart direct op de productpagina toe.'
     },
     {
       id: 'circulair',
-      title: 'Circulaire Bureauset ReAmstel',
+      title: 'Circulaire Werkplek ReAmstel',
       productCard: 'circulair',
       targetSegment: 'mkb',
-      mission: 'Nieuwe variant: MKB-bedrijven klikken enthousiast door de circulaire lijn ReAmstel, maar haken laat in de klantreis af. Filter op MKB, controleer elke kolom én de klantchat, bereken de uitval en lak persoonsdata af.',
+      mission: 'Nieuwe variant: Duurzame MKB-bedrijven bekijken de ReAmstel-lijn maar vragen zelden een offerte aan. Filter op MKB, bekijk de winkelweergave, koppel het juiste geanonimiseerde bericht aan de uitvalstap, bereken de uitval en lak persoonsdata zwart.',
       segments: {
         alle: {
           label: 'Alle bezoekers (incl. ruis)',
-          note: 'Inclusief particulieren die goedkope tweedehands bureaus zoeken.',
+          note: 'Gemengd publiek van studenten, thuiswerkers en zakelijke inkopers.',
+          shopAudience: 'Gemengd verkeer (thuiswerk + MKB)',
+          shopHeadline: 'ReAmstel Circulaire Werkplek · € 710',
+          shopSub: 'Duurzaam verhaal trekt publiek, maar zakelijke partij-info mist.',
+          shopTag: 'RUIS IN DATA',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 1200, stay: 540, signal: 'Particulieren zoeken tweedehands kringloopprijs.' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 540, stay: 410, signal: 'Zakelijke bezoekers stellen hun set goed samen.' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 410, stay: 128, signal: 'Onduidelijke partijvoorraad en garantievoorwaarden.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 128, stay: 118, signal: 'Formulier werkt stabiel.' }
+            { id: 'productpagina', short: 'Product', enter: 1200, stay: 540, signal: 'Sterke belangstelling voor duurzaamheid.', shopHint: '82% hergebruik (fictief) wordt goed gelezen.' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 540, stay: 410, signal: 'Bladkleuren en frame-opties worden bekeken.', shopHint: 'Keuze voor gerecycled blad werkt vlot.' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 410, stay: 140, signal: 'Onduidelijke partijvoorraad en levertijd bij 20+ stuks.', shopHint: 'Geen partijvoorraad of levertijd getoond.' },
+            { id: 'formulier', short: 'Aanvraag', enter: 140, stay: 122, signal: 'Formulier werkt probleemloos.', shopHint: 'Aanvraag wordt goed verwerkt.' }
           ]
         },
         mkb: {
           label: 'MKB (10–50 werkplekken)',
-          note: 'MKB-klanten met duurzaamheidsbeleid en behoefte aan leverzekerheid.',
+          note: 'MKB-kantoren met duurzaamheidsdoelen (20–40 werkplekken).',
+          shopAudience: 'Duurzaam MKB (20–40 werkplekken)',
+          shopHeadline: 'ReAmstel Circulair · Partij 30 stuks',
+          shopSub: 'Productkaart en configuratie scoren goed; offerte-stap stokt.',
+          shopTag: 'B2B KERNSEGMENT',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 480, stay: 432, signal: 'Sterke interesse in 82% hergebruik (fictief).' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 432, stay: 390, signal: 'Bundelsamenstelling en bladkeuze werken soepel.' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 390, stay: 117, signal: 'Op de offerte-stap ontbreken actuele partijvoorraad (15 wd) en 5 jaar fictieve garantie op de gereviseerde motor.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 117, stay: 109, signal: 'Hoog akkoordpercentage na offerte.' }
+            { id: 'productpagina', short: 'Product', enter: 480, stay: 420, signal: 'Hergebruikpercentage (82% fictief) en 5 jr garantie spreken aan.', shopHint: 'Productkaart met 5 jr revisiegarantie wekt vertrouwen.' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 420, stay: 390, signal: 'Configuratie van circulaire werkbladen verloopt vlot.', shopHint: 'Afwerking en maten zijn duidelijk gekozen.' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 390, stay: 117, signal: 'Inkopers haken af omdat actuele partijvoorraad en doorlooptijd (15 wd) bij 20+ stuks ontbreken.', shopHint: 'BLOKKADE IN SHOP: "Partijvoorraad & levertijd onbekend"!' },
+            { id: 'formulier', short: 'Aanvraag', enter: 117, stay: 109, signal: 'Zeer hoge conversie na duidelijke offerte-stap.', shopHint: 'Inkopers vragen direct offerte aan als doorlooptijd klopt.' }
           ]
         },
         zzp: {
-          label: 'Particulier / losse verkoop',
-          note: 'Zoekt 1 goedkoop gebruikt bureau om zelf op te halen.',
+          label: 'ZZP / Thuiswerk (1–2 stuks)',
+          note: 'Losse particuliere kopers.',
+          shopAudience: 'ZZP / Thuiswerk (1 stuk)',
+          shopHeadline: 'ReAmstel · Los bureaublad?',
+          shopSub: 'Zoekt 1 los tweedehands bureaublad zonder zakelijke levering.',
+          shopTag: 'GEEN KERNDOELGROEP',
           bars: [
-            { id: 'productpagina', short: 'Product', enter: 720, stay: 108, signal: 'Verwacht kringloopprijs onder € 150.' },
-            { id: 'configurator', short: 'Config/Kosten', enter: 108, stay: 20, signal: 'Haakt af op B2B-minimale afname.' },
-            { id: 'overzicht', short: 'Offerte-stap', enter: 20, stay: 11, signal: 'Geen KvK-nummer.' },
-            { id: 'formulier', short: 'Aanvraag', enter: 11, stay: 9, signal: 'Niet rendabel.' }
+            { id: 'productpagina', short: 'Product', enter: 720, stay: 200, signal: 'Zoekt tweedehands koopje onder € 200.', shopHint: 'Prijs € 710 boven particulier budget.' },
+            { id: 'configurator', short: 'Config/Kosten', enter: 200, stay: 70, signal: 'Wil geen volledige zakelijke bundel.', shopHint: 'Minimale afname sluit niet aan.' },
+            { id: 'overzicht', short: 'Offerte-stap', enter: 70, stay: 18, signal: 'Minimale zakelijke afname.', shopHint: 'Geen losse verkoop zonder offerte.' },
+            { id: 'formulier', short: 'Aanvraag', enter: 18, stay: 14, signal: 'Kleine incidentele orders.', shopHint: 'Lage orderwaarde.' }
           ]
         }
       },
       chatLogs: [
-        { who: 'Particulier', msg: '"Kan ik zaterdag 1 gebruikt bureau voor € 120 komen ophalen?"' },
-        { who: 'Duurzaamheidsinkoper MKB (30 st)', msg: '"Samenstellen ging prima, maar bij de offerte-stap staat niet of 30 gelijke sets leverbaar zijn binnen 15 werkdagen."' },
-        { who: 'Directeur MKB (20 st)', msg: '"Refurbished klinkt goed, maar zonder vermelding van garantie op de gereviseerde motor durf ik op de offerte-stap niet door te klikken."' }
+        { id: 'chat_zzp', tag: 'Anoniem bericht A · Particulier (1 st)', msg: '"Kan ik ook één los tweedehands bureaublad afhalen onder € 150?"' },
+        { id: 'chat_mkb_leak', tag: 'Anoniem bericht B · MKB Duurzaamheid (30 st)', msg: '"Bij de Offerte-stap staat geen partijvoorraad of levertijd voor 30 circulaire werkplekken; zo durf ik geen aanvraag te sturen."' },
+        { id: 'chat_mkb_other', tag: 'Anoniem bericht C · MKB Facility (20 st)', msg: '"Zit de kabelgoot standaard onder het gerecyclede werkblad op de productpagina?"' }
       ],
+      correctChatId: 'chat_mkb_leak',
       correctPhase: 'overzicht',
       correctDropPct: 70.0,
       correctEvidence: 'montage_levertijd',
       evidenceOptions: [
-        { id: 'montage_levertijd', label: 'In MKB valt 70,0% uit op de Offerte-stap (390 → 117) door ontbrekende partijvoorraad (15 wd) en 5 jr garantie.' },
-        { id: 'zzp_budget', label: 'Bij particulieren valt 85,0% uit op de Productpagina (720 → 108) omdat € 710 te hoog is.' },
-        { id: 'offerte_staffel', label: 'In MKB valt 10,0% uit op de Productpagina (480 → 432) door twijfel over hergebruik.' },
-        { id: 'alle_config', label: 'In MKB valt 9,7% uit bij Config/Kosten (432 → 390) door te weinig bladkleuren.' }
+        { id: 'montage_levertijd', label: 'In MKB valt 70,0% uit bij Offerte-stap (390 → 117) door ontbrekende partijvoorraad en doorlooptijd.' },
+        { id: 'zzp_budget', label: 'In ZZP valt 72,2% uit op de Productpagina (720 → 200); de circulaire lijn is te duur.' },
+        { id: 'offerte_staffel', label: 'In MKB valt 12,5% uit op de Productpagina (480 → 420) door twijfel over garantie.' },
+        { id: 'alle_config', label: 'In MKB valt 7,1% uit bij Config/Kosten (420 → 390) door te weinig bladkleuren.' }
       ],
       correctAction: 'transparant_aanbod',
       actionOptions: [
-        { id: 'transparant_aanbod', label: 'Toon actuele partijvoorraad, 15-werkdagen leverbelofte en 5 jaar fictieve motorgarantie direct op de offerte-stap.' },
-        { id: 'zzp_actie', label: 'Start een zaterdag-afhaalbalie voor particulieren onder € 150.' },
-        { id: 'direct_korting', label: 'Bied direct 15% webshopkorting als klanten afzien van garantie.' },
-        { id: 'kortere_kaart', label: 'Verwijder de configuratiestap zodat bezoekers direct bij het contactformulier landen.' }
+        { id: 'transparant_aanbod', label: 'Toon actuele partijvoorraad, realistische doorlooptijd (15 wd) en 5 jaar fictieve revisiegarantie bij de Offerte-stap.' },
+        { id: 'zzp_actie', label: 'Verkoop losse bladen voor € 149 aan particulieren om de ZZP-uitval te verlagen.' },
+        { id: 'direct_korting', label: 'Zet een directe 15% kortingsknop op de webshop zonder overleg met P4.' },
+        { id: 'kortere_kaart', label: 'Haal het hergebruikpercentage weg zodat het op een nieuw bureau lijkt.' }
       ],
-      hintPhase: 'In deze variant blijft MKB lang op de site, maar zakt pas laat scherp in! Vergelijk (in → door) bij kolom 3 (Offerte-stap).',
-      hintDrop: 'Reken met MKB-kolom Offerte-stap: ((390 − 117) / 390) × 100% = 70,0%.',
-      hintAction: 'Bekijk de MKB-berichten in het Klantchat-logboek voor het juiste verbetervoorstel.'
+      hintPhase: 'Filter op MKB en vergelijk alle 4 kolommen: bij Offerte-stap daalt het aantal het sterkst (390 → 117).',
+      hintChat: 'Kies het geanonimiseerde MKB-bericht dat precies over partijvoorraad en levertijd bij de Offerte-stap gaat.',
+      hintDrop: 'Reken met ((390 − 117) / 390) × 100% = 70,0%.',
+      hintAction: 'Toon partijvoorraad, 15 wd doorlooptijd en garantie uit de productkaart bij de Offerte-stap.'
     }
   ];
 
   const EXPORT_FIELDS = [
-    { id: 'segment', label: 'Bedrijfssegment & branche (geanonimiseerd)', sample: 'MKB zakelijke dienstverlening', pii: false, required: true },
-    { id: 'funnel', label: 'Afhaakfase & uitvalpercentage', sample: 'Knelpuntfase · gemeten %', pii: false, required: true },
-    { id: 'volume', label: 'Gemiddeld gevraagd aantal werkplekken', sample: '24 werkplekken / aanvraag', pii: false, required: true },
-    { id: 'email', label: 'Naam + direct zakelijk e-mailadres inkoper', sample: 'N. Vermeer · n.vermeer@kade44.example', pii: true, required: false },
-    { id: 'ip', label: 'IP-adres & individuele klikgeschiedenis', sample: '198.51.100.42 (sessie #881)', pii: true, required: false }
+    { id: 'segment', label: 'Geanonimiseerd klantsegment', sample: 'MKB (10–50 werkplekken)', pii: false, required: true },
+    { id: 'fase', label: 'Afhaakfase & eigen uitvalpercentage', sample: 'Hoogste MKB-uitvalstap + %', pii: false, required: true },
+    { id: 'volume', label: 'Gem. aanvraaggrootte (geanonimiseerd)', sample: '24 werkplekken / aanvraag', pii: false, required: true },
+    { id: 'email', label: 'Naam + direct zakelijk e-mailadres inkoper', sample: 'Fictieve inkoper · testinkoper@kade44.example', pii: true, required: false },
+    { id: 'ip', label: 'IP-adres & browser-ID bezoeker', sample: '198.51.100.42 · sessie #8841', pii: true, required: false }
   ];
 
   let variantIdx = ctx.variantIndex || 0;
@@ -2008,21 +2238,22 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
   function resetState(nextIdx) {
     if (typeof nextIdx === 'number') variantIdx = nextIdx % VARIANTS.length;
     const v = VARIANTS[variantIdx];
-    const seed = (variantIdx + 1) * 17 + 3;
+    const seed = (variantIdx + 1) * 19 + 5;
     state = {
       variant: v,
       segment: 'alle',
       visitedMkb: false,
-      viewedChat: false,
-      activeTab: 'monitor', // monitor | chat
       inspectedBarId: null,
+      linkedChatId: '',
       inDropPct: '',
       evidenceChoice: '',
       actionChoice: '',
-      exportSelected: { segment: true, funnel: true, volume: false, email: true, ip: false },
-      shuffledEvidence: AW.shuffle(v.evidenceOptions, seed + 5),
+      exportSelected: { segment: true, fase: true, volume: false, email: true, ip: false },
+      shuffledChats: AW.shuffle(v.chatLogs, seed + 2),
+      shuffledEvidence: AW.shuffle(v.evidenceOptions, seed),
       shuffledAction: AW.shuffle(v.actionOptions, seed + 11),
-      shuffledExports: AW.shuffle(EXPORT_FIELDS, seed + 19),
+      shuffledExports: AW.shuffle(EXPORT_FIELDS, seed + 23),
+      shopConsequence: null, // Zichtbaar gevolg op winkelweergave na een onterechte selectie!
       zoomed: false,
       errors: 0,
       feedback: null,
@@ -2038,86 +2269,115 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
     return EXPORT_FIELDS.some(f => f.pii && state.exportSelected[f.id]);
   }
 
-  function renderAnalyticsMonitorSvg(segData, isMkb) {
-    const bars = segData.bars;
-    const inspected = bars.find(b => b.id === state.inspectedBarId) || null;
+  function renderMonitorAndShopSvg(segData, isMkb) {
+    const v = state.variant;
     const avgSafe = !hasActivePii();
-    const maxEnter = Math.max(...bars.map(b => b.enter), 1);
+    const maxEnter = Math.max(...segData.bars.map(b => b.enter));
+    const inspected = segData.bars.find(b => b.id === state.inspectedBarId) || null;
+    const linkedChat = v.chatLogs.find(c => c.id === state.linkedChatId) || null;
+    const cons = state.shopConsequence;
 
-    // NEUTRALE kolomkleuren (geen verklappende voor-kleuring!): alle balken #2DD4BF, alleen aangeklikte kolom #F59E0B
-    const colsSvg = bars.map((b, i) => {
+    const colsSvg = segData.bars.map((b, i) => {
       const x = 32 + i * 74;
-      const maxH = 122;
-      const hEnter = Math.max(24, Math.round((b.enter / maxEnter) * maxH));
+      const maxH = 114;
+      const hEnter = Math.max(22, Math.round((b.enter / maxEnter) * maxH));
       const hStay = Math.max(10, Math.round((b.stay / maxEnter) * maxH));
-      const yEnter = 184 - hEnter;
-      const yStay = 184 - hStay;
+      const yEnter = 178 - hEnter;
+      const yStay = 178 - hStay;
       const isSelected = state.inspectedBarId === b.id;
       const barFill = isSelected ? '#F59E0B' : '#2DD4BF';
       return `
         <g class="svg-clickable" data-bar="${b.id}" tabindex="0" role="button" aria-label="Kolom ${AW.escapeHtml(b.short)}: ${b.enter} in, ${b.stay} door" aria-pressed="${isSelected}">
-          <rect x="${x - 6}" y="48" width="60" height="162" rx="6" fill="${isSelected ? 'rgba(245,158,11,0.16)' : 'transparent'}" stroke="${isSelected ? '#F59E0B' : 'transparent'}" stroke-width="1.5"></rect>
-          <!-- Totale instroom (licht transparant) -->
-          <rect x="${x}" y="${yEnter}" width="48" height="${hEnter}" rx="4" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.4)"></rect>
-          <!-- Doorstromers (volle kleur) -->
-          <rect x="${x}" y="${yStay}" width="48" height="${hStay}" rx="4" fill="${barFill}"></rect>
-          <text x="${x + 24}" y="${yEnter - 6}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${b.enter}→${b.stay}</text>
-          <text x="${x + 24}" y="200" text-anchor="middle" font-size="9.5" font-weight="700" fill="#E2E8F0">${AW.escapeHtml(b.short)}</text>
-          <text x="${x + 24}" y="212" text-anchor="middle" font-size="8.2" fill="#94A3B8">in → door</text>
+          <rect x="${x - 6}" y="46" width="58" height="160" rx="6" fill="${isSelected ? 'rgba(245,158,11,0.16)' : 'transparent'}" stroke="${isSelected ? '#F59E0B' : 'transparent'}" stroke-width="1.5"></rect>
+          <rect x="${x}" y="${yEnter}" width="46" height="${hEnter}" rx="4" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.4)"></rect>
+          <rect x="${x}" y="${yStay}" width="46" height="${hStay}" rx="4" fill="${barFill}"></rect>
+          <text x="${x + 23}" y="${yEnter - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">${b.enter}→${b.stay}</text>
+          <text x="${x + 23}" y="194" text-anchor="middle" font-size="9" font-weight="700" fill="#E2E8F0">${AW.escapeHtml(b.short)}</text>
+          <text x="${x + 23}" y="205" text-anchor="middle" font-size="7.8" fill="#94A3B8">in → door</text>
         </g>
       `;
     }).join('');
 
+    const shopHeaderBg = cons ? (cons.type === 'block' ? '#9A3412' : '#B45309') : (state.completed ? '#15803D' : (isMkb ? '#1D4ED8' : '#475569'));
+    const shopStatusLabel = cons
+      ? cons.badge
+      : (state.completed ? '✓ VERBETERD' : segData.shopTag);
+
+    const shopBodyTitle = cons
+      ? cons.headline
+      : (state.completed
+        ? `✓ Aanbod verbeterd (${inspected ? inspected.short : 'MKB'})`
+        : (inspected ? `${inspected.short}: ${inspected.enter} in → ${inspected.stay} door` : segData.shopHeadline));
+
+    const shopBodyText = cons
+      ? cons.detail
+      : (state.completed
+        ? 'Transparante info uit productkaart en realistische levertijd staan nu direct live voor MKB-inkopers.'
+        : (inspected ? inspected.shopHint : segData.shopSub));
+
     return `
-      <svg viewBox="0 0 640 278" role="img" aria-label="E-commerce werkplek met interactieve B2B analytics-monitor">
+      <svg viewBox="0 0 640 282" role="img" aria-label="Analytics-monitor en live winkelweergave voor segment ${AW.escapeHtml(segData.label)}">
         <defs>
           <linearGradient id="g1Desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D6B58B"/><stop offset="100%" stop-color="#B99162"/></linearGradient>
           <linearGradient id="g1Wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8EEF5"/><stop offset="100%" stop-color="#DCE4EE"/></linearGradient>
         </defs>
-        <rect x="0" y="0" width="640" height="244" rx="8" fill="url(#g1Wall)"></rect>
-        <rect x="0" y="242" width="640" height="36" rx="4" fill="url(#g1Desk)"></rect>
-        <rect x="0" y="242" width="640" height="4" fill="#9C7549"></rect>
-        <rect x="284" y="232" width="72" height="16" fill="#475569"></rect>
-        <rect x="242" y="246" width="156" height="8" rx="4" fill="#334155"></rect>
+        <rect x="0" y="0" width="640" height="248" rx="8" fill="url(#g1Wall)"></rect>
+        <rect x="0" y="246" width="640" height="36" rx="4" fill="url(#g1Desk)"></rect>
+        <rect x="0" y="246" width="640" height="4" fill="#9C7549"></rect>
 
-        <rect x="14" y="10" width="612" height="226" rx="12" fill="#0F1D29" stroke="#334155" stroke-width="2"></rect>
-        <rect x="22" y="18" width="596" height="210" rx="8" fill="#162A3A"></rect>
-
-        <text x="34" y="37" font-size="11" font-weight="800" fill="#5EEAD4">AMSTELWERK ANALYTICS · INSTROOM VS. DOORSTROOM</text>
-        <rect x="444" y="24" width="164" height="20" rx="10" fill="${isMkb ? '#1D4ED8' : '#334155'}"></rect>
-        <text x="526" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">${AW.escapeHtml(segData.label.slice(0, 26))}</text>
-
-        <line x1="28" y1="86" x2="326" y2="86" stroke="rgba(255,255,255,0.08)"></line>
-        <line x1="28" y1="122" x2="326" y2="122" stroke="rgba(255,255,255,0.08)"></line>
-        <line x1="28" y1="158" x2="326" y2="158" stroke="rgba(255,255,255,0.08)"></line>
-        <line x1="28" y1="184" x2="326" y2="184" stroke="rgba(255,255,255,0.22)"></line>
-
+        <!-- Links: Analytics-monitor -->
+        <rect x="12" y="10" width="322" height="226" rx="10" fill="#0F1D29" stroke="#334155" stroke-width="2"></rect>
+        <rect x="18" y="16" width="310" height="214" rx="7" fill="#162A3A"></rect>
+        <text x="28" y="34" font-size="9.5" font-weight="800" fill="#5EEAD4">ANALYTICS · INSTROOM VS. DOORSTROOM</text>
+        <line x1="24" y1="84" x2="322" y2="84" stroke="rgba(255,255,255,0.08)"></line>
+        <line x1="24" y1="120" x2="322" y2="120" stroke="rgba(255,255,255,0.08)"></line>
+        <line x1="24" y1="152" x2="322" y2="152" stroke="rgba(255,255,255,0.08)"></line>
+        <line x1="24" y1="178" x2="322" y2="178" stroke="rgba(255,255,255,0.22)"></line>
         ${colsSvg}
+        <text x="28" y="222" font-size="8.2" fill="#CBD5E1">Segment: ${AW.escapeHtml(segData.label)} · Klik een kolom</text>
 
-        <!-- Rechter Loep / Inspectiepaneel -->
-        <rect x="340" y="54" width="268" height="162" rx="8" fill="#FFFDF7" stroke="#CBD5E1"></rect>
-        <text x="354" y="74" font-size="10.5" font-weight="800" fill="#162A3A">🔍 INSPECTIE-LOEP (KLIK EEN KOLOM)</text>
-        ${inspected ? `
-          <rect x="354" y="84" width="240" height="32" rx="6" fill="#EFF6FF" stroke="#1D4ED8"></rect>
-          <text x="364" y="104" font-size="12.5" font-weight="800" fill="#1E3A8A">${AW.escapeHtml(inspected.short)}: ${inspected.enter} in → ${inspected.stay} door</text>
-          <foreignObject x="354" y="122" width="240" height="60">
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Figtree,Arial,sans-serif;font-size:11.5px;line-height:1.35;color:#36404D;font-weight:600;">
-              ${AW.escapeHtml(inspected.signal)}
-            </div>
-          </foreignObject>
-          <text x="354" y="202" font-size="10" font-weight="700" fill="#1D4ED8">✓ Geselecteerd · reken zelf uitval % uit</text>
-        ` : `
-          <rect x="354" y="88" width="240" height="34" rx="6" fill="#F1F5F9" stroke="#CBD5E1"></rect>
-          <text x="474" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#5C6773">Nog geen kolom aangeklikt</text>
-          <foreignObject x="354" y="130" width="240" height="60">
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Figtree,Arial,sans-serif;font-size:11.5px;line-height:1.38;color:#5C6773;">
-              Klik links op elke kolom om instroom en doorstroom te vergelijken. Bereken daarna zelf het hoogste uitvalpercentage.
-            </div>
-          </foreignObject>
-        `}
+        <!-- Rechts: Live Winkelweergave (reageert op segment, stap, chatkoppeling én foutgevolg!) -->
+        <rect x="344" y="10" width="284" height="226" rx="10" fill="#FFFFFF" stroke="${cons ? '#EA580C' : (state.completed ? '#15803D' : '#94A3B8')}" stroke-width="2"></rect>
+        <rect x="344" y="10" width="284" height="30" rx="8" fill="${shopHeaderBg}"></rect>
+        <text x="356" y="29" font-size="9.5" font-weight="800" fill="#FFFFFF">WINKELWEERGAVE</text>
+        <rect x="498" y="16" width="122" height="18" rx="9" fill="rgba(255,255,255,0.2)"></rect>
+        <text x="559" y="28" text-anchor="middle" font-size="7.8" font-weight="800" fill="#FFFFFF">${AW.escapeHtml(shopStatusLabel)}</text>
 
-        <rect x="466" y="248" width="160" height="22" rx="11" fill="${avgSafe ? '#15803D' : '#EA580C'}"></rect>
-        <text x="546" y="263" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">${avgSafe ? '🔒 AVG-EXPORT VEILIG' : '🔓 AVG-RISICO IN EXPORT'}</text>
+        <!-- Bezoekersbalk in winkelweergave -->
+        <rect x="356" y="48" width="260" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+        <text x="364" y="62.5" font-size="8.6" font-weight="700" fill="#36404D">Bezoeker: ${AW.escapeHtml(segData.shopAudience)}</text>
+
+        <!-- Mini product + statuskaart in winkelweergave -->
+        <rect x="356" y="78" width="260" height="84" rx="6" fill="${cons ? '#FFF7ED' : (state.completed ? '#F0FDF4' : '#F8FAFC')}" stroke="${cons ? '#EA580C' : (state.completed ? '#15803D' : '#CBD5E1')}"></rect>
+        <!-- Mini kantoorbureau-illustratie -->
+        <g transform="translate(364, 92)">
+          <rect x="0" y="14" width="50" height="6" rx="2" fill="${v.id === 'circulair' ? '#C19A6B' : '#94A3B8'}"></rect>
+          <rect x="6" y="20" width="5" height="22" fill="#334155"></rect>
+          <rect x="39" y="20" width="5" height="22" fill="#334155"></rect>
+          <rect x="14" y="2" width="22" height="11" rx="2" fill="#1E293B"></rect>
+          <rect x="16" y="4" width="18" height="7" fill="#38BDF8"></rect>
+        </g>
+        <foreignObject x="424" y="83" width="186" height="74">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Figtree,Arial,sans-serif;font-size:10.5px;line-height:1.32;color:#36404D;">
+            <strong style="display:block;color:${cons ? '#9A3412' : '#162A3A'};margin-bottom:3px;">${AW.escapeHtml(shopBodyTitle)}</strong>
+            <span>${AW.escapeHtml(shopBodyText)}</span>
+          </div>
+        </foreignObject>
+
+        <!-- Koppeling geanonimiseerd bericht <-> uitvalstap -->
+        <rect x="356" y="170" width="260" height="56" rx="6" fill="${linkedChat ? '#EFF6FF' : '#F8FAFC'}" stroke="${linkedChat ? '#1D4ED8' : '#CBD5E1'}" stroke-dasharray="${linkedChat ? 'none' : '4 3'}"></rect>
+        <foreignObject x="364" y="174" width="244" height="48">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Figtree,Arial,sans-serif;font-size:9.8px;line-height:1.32;color:#1E3A8A;">
+            ${linkedChat
+              ? `<strong>💬 Gekoppeld aan ${inspected ? AW.escapeHtml(inspected.short) : 'nog geen stap'}:</strong> ${AW.escapeHtml(linkedChat.msg.slice(0, 96))}${linkedChat.msg.length > 96 ? '…' : ''}`
+              : `<span style="color:#5C6773;"><strong>💬 Nog geen geanonimiseerd bericht gekoppeld</strong> — kies hieronder het bericht dat bij deze uitvalstap hoort.</span>`}
+          </div>
+        </foreignObject>
+
+        <!-- AVG-statusbalk op bureau -->
+        <rect x="444" y="252" width="184" height="22" rx="11" fill="${avgSafe ? '#15803D' : '#EA580C'}"></rect>
+        <text x="536" y="267" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${avgSafe ? '🔒 AVG-EXPORT VEILIG' : '🔓 AVG-RISICO IN EXPORT'}</text>
+        <text x="16" y="267" font-size="9.5" font-weight="800" fill="#36404D">${cons ? '⚠ Zichtbaar gevolg actief — herstel en dien opnieuw in' : 'Tip: wissel van segment en bekijk het effect op grafiek & winkel'}</text>
       </svg>
     `;
   }
@@ -2127,49 +2387,69 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
 
     if (hasActivePii()) {
       state.errors += 1;
+      state.shopConsequence = {
+        type: 'block',
+        badge: '⛔ AVG-DATALEK',
+        headline: 'Gevolg: persoonsgegevens gelekt in verkooprapport!',
+        detail: 'Direct e-mailadres of IP-adres staat onafgeschermd op de export. Verzending geblokkeerd tot zwartlakken.'
+      };
       AW.playTone('block');
       state.feedback = {
         type: 'block',
         icon: '⛔',
         title: 'AVG-veiligheidsblokkade: persoonsgegevens niet afgeschermd!',
-        body: 'Directe persoonsgegevens (e-mailadres inkoper en/of IP-adres) staan nog op "In rapport". Dat is een AVG-datalek. Klik rechts op deze regels om ze zwart te lakken.',
-        hint: 'Lak alle persoonsgegevens zwart zodat het AVG-slot op groen springt en houd alleen de 3 geanonimiseerde B2B-kerngegevens aan.'
+        body: 'Gevolg: directe persoonsgegevens (e-mailadres inkoper en/of IP-adres) lekken naar het verkooprapport. Lak deze regels rechts op het klembord zwart.',
+        hint: 'Lak alle persoonsgegevens zwart zodat het AVG-slot groen wordt en laat alleen de 3 geanonimiseerde B2B-kerngegevens aan.'
       };
       updateHeader();
-      render();
+      render('#g1-submit');
       return;
     }
 
-    if (!state.visitedMkb) {
+    if (!state.visitedMkb || state.segment !== 'mkb') {
       state.errors += 1;
+      state.shopConsequence = {
+        type: 'warn',
+        badge: '⚠ VERKEERD SEGMENT',
+        headline: 'Gevolg: gestuurd op verkeerd bezoekerssegment!',
+        detail: state.segment === 'zzp'
+          ? 'Webshop toont ZZP-focus; MKB-inkopers haken nog steeds massaal af en omzet blijft weg.'
+          : 'Ruis van 61% particulieren vertekent de analyse — filter eerst op MKB (10–50 werkplekken).'
+      };
       AW.playTone('warn');
       state.feedback = {
         type: 'warn',
         icon: '⚠',
-        title: 'Doelgroep nog niet gefilterd op MKB',
-        body: 'Je analyseert nog alle bezoekers inclusief particuliere ruis. Filter eerst op MKB (10–50 werkplekken).',
-        hint: 'Klik op "MKB (10–50 werkplekken)" en vergelijk de 4 kolommen.'
+        title: 'Doelgroep staat niet op MKB (10–50 werkplekken)',
+        body: 'Gevolg: op basis van particuliere ruis of ZZP-data trek je een verkeerde conclusie voor de zakelijke kantoorinrichter. Filter op MKB en bekijk de winkelweergave.',
+        hint: 'Klik op "MKB (10–50 werkplekken)" en vergelijk de 4 kolommen met de winkelweergave.'
       };
       updateHeader();
-      render();
+      render('#g1-submit');
       return;
     }
 
-    if (!state.inspectedBarId || !state.inDropPct.trim() || !state.evidenceChoice || !state.actionChoice) {
+    if (!state.inspectedBarId || !state.linkedChatId || !state.inDropPct.trim() || !state.evidenceChoice || !state.actionChoice) {
       AW.playTone('warn');
       state.feedback = {
         type: 'warn',
         icon: '⚠',
         title: 'Onderbouwing nog niet volledig',
-        body: 'Klik een knelpuntkolom aan in de monitor, vul je eigen berekende uitvalpercentage (%) in, en kies bewijs + aanbodvoorstel.'
+        body: 'Klik een uitvalkolom aan, koppel één geanonimiseerd bericht, vul je eigen uitvalpercentage (%) in en kies bewijs + aanbodvoorstel.'
       };
-      render();
+      render('#g1-submit');
       return;
     }
 
     const missingRequired = EXPORT_FIELDS.filter(f => f.required && !state.exportSelected[f.id]);
     if (missingRequired.length > 0) {
       state.errors += 1;
+      state.shopConsequence = {
+        type: 'warn',
+        badge: '⚠ ONVOLLEDIG RAPPORT',
+        headline: 'Gevolg: accountteam mist zakelijke kerncijfers!',
+        detail: 'Zonder geanonimiseerde ordergrootte kan P4 geen passend staffelvoorstel voorbereiden.'
+      };
       AW.playTone('warn');
       state.feedback = {
         type: 'warn',
@@ -2179,70 +2459,86 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
         hint: 'Zet alle 3 geanonimiseerde zakelijke regels op "In rapport" en alleen persoonsdata op "Uitgesloten".'
       };
       updateHeader();
-      render();
+      render('#g1-submit');
       return;
     }
 
     const uDrop = AW.parseNum(state.inDropPct);
     const wrongParts = [];
-    if (state.inspectedBarId !== v.correctPhase) wrongParts.push('aangeklikte knelpuntkolom');
+    if (state.inspectedBarId !== v.correctPhase) wrongParts.push('aangeklikte uitvalstap');
+    if (state.linkedChatId !== v.correctChatId) wrongParts.push('gekoppeld geanonimiseerd bericht');
     if (isNaN(uDrop) || Math.abs(uDrop - v.correctDropPct) > 1.2) wrongParts.push('eigen uitvalberekening (%)');
     if (state.evidenceChoice !== v.correctEvidence) wrongParts.push('cijferbewijs');
     if (state.actionChoice !== v.correctAction) wrongParts.push('aanbodvoorstel');
 
     if (wrongParts.length > 0) {
       state.errors += 1;
+      let consHead = 'Gevolg: verkeerde pagina-stap aangepast in de webshop!';
+      let consDetail = `Het echte MKB-lek (${AW.pct(v.correctDropPct)} uitval) blijft open staan — zakelijke offerteaanvragen stijgen niet.`;
+      if (state.actionChoice === 'zzp_actie' || state.linkedChatId === 'chat_zzp') {
+        consHead = 'Gevolg: webshop aangepast voor particulieren i.p.v. MKB!';
+        consDetail = 'Budgetactie voor 1 stuk trekt geen zakelijke projecten aan; MKB-inkopers blijven afhaken.';
+      } else if (state.actionChoice === 'direct_korting') {
+        consHead = 'Gevolg: 15% directe online korting tast P4-marge aan!';
+        consDetail = 'Als E-commerce specialist geef je geen ongedekte maatwerkkorting weg buiten accountmanagement.';
+      }
+      state.shopConsequence = { type: 'warn', badge: '⚠ GEVOLG IN SHOP', headline: consHead, detail: consDetail };
       AW.playTone('warn');
       state.feedback = {
         type: 'warn',
         icon: '⚠',
         title: 'Verkoopsignaal niet juist onderbouwd (' + wrongParts.join(', ') + ')',
-        body: 'Gevolg: als je op een verkeerd segment of een onjuiste uitvalberekening stuurt, pakt het team het verkeerde onderdeel aan en blijft het MKB-omzetlek bestaan.',
-        hint: state.inspectedBarId !== v.correctPhase ? v.hintPhase : (Math.abs((uDrop || 0) - v.correctDropPct) > 1.2 ? v.hintDrop : v.hintAction)
+        body: `${consHead} ${consDetail}`,
+        hint: state.inspectedBarId !== v.correctPhase ? v.hintPhase
+          : (state.linkedChatId !== v.correctChatId ? v.hintChat
+          : (Math.abs((uDrop || 0) - v.correctDropPct) > 1.2 ? v.hintDrop : v.hintAction))
       };
       updateHeader();
-      render();
+      render('#g1-submit');
       return;
     }
 
     state.completed = true;
+    state.shopConsequence = null;
     AW.playTone('ok');
     state.feedback = {
       type: 'ok',
       icon: '✓',
-      title: 'Verkoopsignaal zelf berekend, onderbouwd en AVG-veilig verzonden!',
-      body: `Sterke data-analyse als E-commerce specialist (P3). Je hebt in "${v.title}" zelf het grootste MKB-knelpunt (${AW.pct(v.correctDropPct)} uitval) berekend, gekoppeld aan het klantchat-log en AVG-veilig overgedragen.`
+      title: 'Verkoopsignaal zelf berekend, gekoppeld aan geanonimiseerd bericht en AVG-veilig verzonden!',
+      body: `Sterke data-analyse als E-commerce specialist (P3). In "${v.title}" is het echte MKB-knelpunt (${AW.pct(v.correctDropPct)} uitval) gekoppeld aan het anonieme klantbericht en AVG-veilig overgedragen.`
     };
     AW.saveProgress('game1', { completed: true, errors: state.errors, variant: v.id });
     updateHeader();
-    render();
+    render('#g1-next-variant');
   }
 
   function updateHeader() {
-    const step1 = state.visitedMkb && !!state.inspectedBarId;
+    const step1 = state.visitedMkb && !!state.inspectedBarId && !!state.linkedChatId;
     const step2 = !!state.inDropPct.trim() && !!state.evidenceChoice && !!state.actionChoice;
     const doneSteps = (step1 ? 1 : 0) + (step2 ? 1 : 0) + (state.completed ? 1 : 0);
     ctx.onStatusUpdate({ progress: state.completed ? 'Afgerond ✓' : `Stap ${Math.min(doneSteps + 1, 3)}/3`, errors: state.errors, variantLabel: state.variant.title });
   }
 
-  function render() {
+  function render(explicitFocus) {
+    const focusSnap = AW.captureFocus(root);
     const v = state.variant;
     const segData = v.segments[state.segment];
     const isMkb = state.segment === 'mkb';
     const avgSafe = !hasActivePii();
     const step1Done = state.visitedMkb && !!state.inspectedBarId;
+    const stepChatDone = !!state.linkedChatId && !!state.inspectedBarId;
     const step2Done = !!state.inDropPct.trim() && !!state.evidenceChoice && !!state.actionChoice;
     const step3Done = avgSafe && EXPORT_FIELDS.filter(f => f.required).every(f => state.exportSelected[f.id]);
 
     const bannerType = state.feedback ? state.feedback.type : 'info';
     const bannerIcon = state.feedback ? state.feedback.icon : 'ℹ';
-    const bannerTitle = state.feedback ? state.feedback.title : 'Onderzoek monitor & klantchat en bereken zelf het grootste uitvalpercentage';
+    const bannerTitle = state.feedback ? state.feedback.title : 'Filter op segment, bekijk grafiek + winkelweergave en koppel het anonieme bericht';
     const bannerBody = state.feedback
       ? state.feedback.body
-      : 'Alle kolommen hebben dezelfde neutrale kleur — bekijk instroom vs. doorstroom per MKB-kolom én de klantchat (proefklikken telt niet als fout).';
+      : 'Alle kolommen hebben dezelfde neutrale kleur. Wissel van segment, klik een uitvalkolom aan en koppel het geanonimiseerde bericht dat bij die stap hoort.';
 
     root.innerHTML = `
-      <section class="mission-bar" aria-label="Praktijkopdracht">
+      <section class="mission-bar compact-mission" aria-label="Praktijkopdracht">
         <div class="mission-top">
           <div class="mission-badges">
             <span class="badge badge-p3">Rol P3 · E-commerce specialist (25876, niv. 4)</span>
@@ -2258,7 +2554,7 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
         </div>
         <div class="help-toolbar">
           <button type="button" class="btn btn-sm" data-help="kaart" aria-expanded="${state.openHelp === 'kaart'}">📋 Fictieve productkaart</button>
-          <button type="button" class="btn btn-sm" data-help="stappen" aria-expanded="${state.openHelp === 'stappen'}">🧭 Stappenplan & formule</button>
+          <button type="button" class="btn btn-sm" data-help="stappen" aria-expanded="${state.openHelp === 'stappen'}">🧭 Stappenplan &amp; formule</button>
           <button type="button" class="btn btn-sm" data-help="vaktaal" aria-expanded="${state.openHelp === 'vaktaal'}">📘 Vaktaal</button>
         </div>
         ${state.openHelp === 'kaart' ? `<div class="help-drawer">${AW.renderProductCardHtml(v.productCard)}</div>` : ''}
@@ -2266,16 +2562,16 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
           <div class="help-drawer">
             <h4>Stappenplan (P3-K1-W2)</h4>
             <ol>
-              <li>Filter op <strong>MKB (10–50 werkplekken)</strong> om ruis weg te halen.</li>
-              <li>Klik kolommen aan en bereken de uitval: <strong>((instroom − doorstroom) / instroom) × 100%</strong>.</li>
-              <li>Open het <strong>Klantchat-logboek</strong> om het cijfermatige knelpunt te koppelen aan echte B2B-klantvragen.</li>
+              <li>Filter op <strong>MKB (10–50 werkplekken)</strong> en zie hoe grafiek en winkelweergave direct veranderen.</li>
+              <li>Klik de grootste MKB-uitvalkolom aan en koppel het juiste <strong>geanonimiseerde klantbericht</strong> aan deze stap.</li>
+              <li>Bereken zelf de uitval: <strong>((instroom − doorstroom) / instroom) × 100%</strong> en kies onderbouwing + aanbodvoorstel.</li>
               <li>Lak persoonsgegevens zwart op het AVG-klembord en dien in.</li>
             </ol>
           </div>` : ''}
         ${state.openHelp === 'vaktaal' ? `<div class="help-drawer">${AW.renderGlossaryHtml(['Customer journey', 'Conversie', 'PIM', 'AVG'])}</div>` : ''}
       </section>
 
-      <div class="status-banner ${bannerType}" role="status" aria-live="polite">
+      <div class="status-banner compact-banner ${bannerType}" role="status" aria-live="polite">
         <div>
           <strong>${bannerIcon} ${AW.escapeHtml(bannerTitle)}</strong>
           <div style="margin-top:3px;">${AW.escapeHtml(bannerBody)}</div>
@@ -2292,40 +2588,40 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
       <div class="workspace-grid stage-focus ${state.zoomed ? 'zoomed' : ''}">
         <div class="card">
           <div class="card-title">
-            <span>1. Bronnen onderzoeken (Analytics-monitor &amp; Klantchat-log)</span>
-            <span class="flex-row" style="gap:6px;">
-              <button type="button" class="btn-chip ${state.activeTab === 'monitor' ? 'active' : ''}" style="min-height:36px;padding:6px 12px;font-size:0.84rem;" data-tab="monitor" aria-pressed="${state.activeTab === 'monitor'}">📊 Analytics-monitor</button>
-              <button type="button" class="btn-chip ${state.activeTab === 'chat' ? 'active' : ''}" style="min-height:36px;padding:6px 12px;font-size:0.84rem;" data-tab="chat" aria-pressed="${state.activeTab === 'chat'}">💬 Klantchat-log (3)</button>
-              <button type="button" class="btn btn-sm" id="g1-zoom" aria-pressed="${state.zoomed}">${state.zoomed ? '⤡ Verkleinen' : '⤢ Vergroten'}</button>
-            </span>
+            <span>1. Analytics-monitor &amp; Live Winkelweergave</span>
+            <button type="button" class="btn btn-sm" id="g1-zoom" aria-pressed="${state.zoomed}">${state.zoomed ? '⤡ Verkleinen' : '⤢ Vergroten'}</button>
           </div>
 
-          ${state.activeTab === 'monitor' ? `
-            <div class="flex-row" role="group" aria-label="Segmentfilter">
-              ${Object.entries(v.segments).map(([key, seg]) => `
-                <button type="button" class="btn-chip ${state.segment === key ? 'active' : ''}" data-seg="${key}" aria-pressed="${state.segment === key}">
-                  ${AW.escapeHtml(seg.label)}
-                </button>
-              `).join('')}
-            </div>
-            <p class="muted mt-8" style="margin-bottom:8px;"><strong>Segmentnotitie:</strong> ${AW.escapeHtml(segData.note)}</p>
-            <div class="svg-stage">
-              ${renderAnalyticsMonitorSvg(segData, isMkb)}
-            </div>
-          ` : `
-            <div class="clipboard-sheet">
-              <p style="margin:0 0 10px 0;font-weight:800;font-size:0.9rem;">💬 Recente bezoekersberichten (webshopchat — fictief)</p>
-              ${v.chatLogs.map(c => `
-                <div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:6px;padding:10px 12px;margin-bottom:8px;">
-                  <div style="font-size:0.78rem;font-weight:800;color:#1D4ED8;margin-bottom:3px;">${AW.escapeHtml(c.who)}</div>
-                  <div style="font-size:0.9rem;">${AW.escapeHtml(c.msg)}</div>
-                </div>
-              `).join('')}
-              <p class="muted" style="margin:6px 0 0 0;">Combineer deze signalen met de MKB-cijfers in de Analytics-monitor.</p>
-            </div>
-          `}
+          <div class="flex-row" role="group" aria-label="Segmentfilter">
+            ${Object.entries(v.segments).map(([key, seg]) => `
+              <button type="button" class="btn-chip ${state.segment === key ? 'active' : ''}" data-seg="${key}" aria-pressed="${state.segment === key}">
+                ${AW.escapeHtml(seg.label)}
+              </button>
+            `).join('')}
+          </div>
+          <p class="muted mt-8" style="margin-bottom:8px;"><strong>Segmentnotitie:</strong> ${AW.escapeHtml(segData.note)}</p>
 
-          <h2 class="card-title mt-16">2. Verkoopsignaal zelf berekenen &amp; onderbouwen</h2>
+          <div class="svg-stage">
+            ${renderMonitorAndShopSvg(segData, isMkb)}
+          </div>
+
+          <h2 class="card-title mt-12">2. Koppel een geanonimiseerd bericht aan jouw uitvalstap</h2>
+          <div class="chat-link-grid" role="radiogroup" aria-label="Geanonimiseerde klantberichten">
+            ${state.shuffledChats.map(c => {
+              const sel = state.linkedChatId === c.id;
+              return `
+                <button type="button" class="chat-link-card ${sel ? 'selected' : ''}" data-chat-pick="${c.id}" role="radio" aria-checked="${sel}">
+                  <div>
+                    <div style="font-size:0.75rem;font-weight:800;color:#1D4ED8;margin-bottom:4px;">${AW.escapeHtml(c.tag)}</div>
+                    <div style="font-size:0.82rem;line-height:1.35;">${AW.escapeHtml(c.msg)}</div>
+                  </div>
+                  <span class="badge ${sel ? 'badge-p3' : 'badge-neutral'}">${sel ? '✓ Gekoppeld aan stap' : 'Koppel aan uitvalstap'}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <h2 class="card-title mt-16">3. Verkoopsignaal zelf berekenen &amp; onderbouwen</h2>
           <div class="field" style="max-width:340px;">
             <label for="g1-drop">a. Bereken het uitvalpercentage van jouw aangeklikte MKB-knelpuntkolom (%)</label>
             <input id="g1-drop" type="text" inputmode="decimal" placeholder="0,0" value="${AW.escapeHtml(state.inDropPct)}">
@@ -2360,16 +2656,16 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
           <div class="card">
             <h2 class="card-title">Voortgang</h2>
             <ul class="step-checklist">
-              <li class="${step1Done ? 'done' : 'active'}">${step1Done ? '✓' : '1.'} Filter MKB &amp; kies knelpuntkolom</li>
-              <li class="${state.viewedChat ? 'done' : ''}">${state.viewedChat ? '✓' : '○'} Klantchat-logboek gecheckt (aanrader)</li>
-              <li class="${step2Done ? 'done' : (step1Done ? 'active' : '')}">${step2Done ? '✓' : '2.'} Uitval % berekenen &amp; onderbouwen</li>
-              <li class="${step3Done ? 'done' : (step2Done ? 'active' : '')}">${step3Done ? '✓' : '3.'} Persoonsdata zwartlakken (AVG)</li>
+              <li class="${step1Done ? 'done' : 'active'}">${step1Done ? '✓' : '1.'} Filter MKB &amp; klik uitvalstap</li>
+              <li class="${stepChatDone ? 'done' : (step1Done ? 'active' : '')}">${stepChatDone ? '✓' : '2.'} Koppel geanonimiseerd bericht</li>
+              <li class="${step2Done ? 'done' : (stepChatDone ? 'active' : '')}">${step2Done ? '✓' : '3.'} Uitval % berekenen &amp; onderbouwen</li>
+              <li class="${step3Done ? 'done' : (step2Done ? 'active' : '')}">${step3Done ? '✓' : '4.'} Persoonsdata zwartlakken (AVG)</li>
             </ul>
           </div>
 
           <div class="card">
             <div class="card-title">
-              <span>3. AVG-Exportklembord</span>
+              <span>4. AVG-Exportklembord</span>
               <span class="badge ${avgSafe ? 'badge-ok' : 'badge-block'}">${avgSafe ? '🔒 AVG-veilig' : '🔓 AVG-risico'}</span>
             </div>
             <p class="muted" style="margin:0 0 10px 0;">Klik op een regel om hem mee te sturen (<strong>In rapport</strong>) of zwart te lakken (<strong>Afgeschermd</strong>):</p>
@@ -2409,19 +2705,12 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
       });
     });
 
-    root.querySelectorAll('[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.activeTab = btn.getAttribute('data-tab');
-        if (state.activeTab === 'chat') state.viewedChat = true;
-        render();
-      });
-    });
-
     root.querySelector('#g1-zoom').addEventListener('click', () => { state.zoomed = !state.zoomed; render(); });
 
     root.querySelectorAll('[data-seg]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.segment = btn.getAttribute('data-seg');
+        state.shopConsequence = null;
         if (state.segment === 'mkb') state.visitedMkb = true;
         AW.playTone('info');
         updateHeader();
@@ -2432,6 +2721,7 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
     root.querySelectorAll('[data-bar]').forEach(el => {
       const pick = () => {
         state.inspectedBarId = el.getAttribute('data-bar');
+        state.shopConsequence = null;
         AW.playTone('info');
         updateHeader();
         render();
@@ -2440,21 +2730,32 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
 
+    root.querySelectorAll('[data-chat-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.linkedChatId = btn.getAttribute('data-chat-pick');
+        state.shopConsequence = null;
+        AW.playTone('info');
+        updateHeader();
+        render();
+      });
+    });
+
     const dropIn = root.querySelector('#g1-drop');
     if (dropIn) dropIn.addEventListener('input', e => { state.inDropPct = e.target.value; updateHeader(); });
 
     root.querySelectorAll('[data-evidence]').forEach(btn => {
-      btn.addEventListener('click', () => { state.evidenceChoice = btn.getAttribute('data-evidence'); state.showHint = false; updateHeader(); render(); });
+      btn.addEventListener('click', () => { state.evidenceChoice = btn.getAttribute('data-evidence'); state.showHint = false; state.shopConsequence = null; updateHeader(); render(); });
     });
 
     root.querySelectorAll('[data-action]').forEach(btn => {
-      btn.addEventListener('click', () => { state.actionChoice = btn.getAttribute('data-action'); state.showHint = false; updateHeader(); render(); });
+      btn.addEventListener('click', () => { state.actionChoice = btn.getAttribute('data-action'); state.showHint = false; state.shopConsequence = null; updateHeader(); render(); });
     });
 
     root.querySelectorAll('[data-export]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-export');
         state.exportSelected[id] = !state.exportSelected[id];
+        state.shopConsequence = null;
         AW.playTone('info');
         render();
       });
@@ -2467,6 +2768,8 @@ window.AW_GAMES.game1 = function initGame1(root, ctx) {
     if (nextVar) nextVar.addEventListener('click', () => resetState(variantIdx + 1));
     const goNext = root.querySelector('#g1-go-next');
     if (goNext && ctx.onNavigate) goNext.addEventListener('click', () => ctx.onNavigate('game2'));
+
+    AW.restoreFocus(root, focusSnap, explicitFocus);
   }
 
   resetState(variantIdx);

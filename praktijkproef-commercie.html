@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Praktijkproef: B2B-traject (P3 → P4) (KD 23354) — MBO College Amstelland</title>
-  
-  
-  
   <style>
 :root {
   /* Huisstijl MBO College Amstelland / ROC van Amsterdam */
@@ -1398,6 +1395,157 @@ table.data-table tr.highlight-row {
 .flex-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .muted { color: var(--brand-muted); font-size: 0.88rem; }
 
+/* Ronde 3: Anonieme klantberichten, Live Offerteblad & Overdrachtsmap */
+.chat-link-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .chat-link-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chat-link-card {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--brand-border);
+  background: #FFFFFF;
+  color: var(--brand-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chat-link-card:hover {
+  border-color: #64748B;
+  background: #F8FAFC;
+}
+
+.chat-link-card.selected {
+  border-color: var(--role-p3);
+  background: var(--role-p3-bg);
+  box-shadow: inset 0 0 0 1px var(--role-p3);
+}
+
+.quote-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #CBD5E1;
+  border-top: 5px solid var(--role-p4);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.quote-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.quote-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  border-bottom: 1px dashed #E2E8F0;
+}
+
+.quote-line:last-child {
+  border-bottom: none;
+}
+
+.quote-line.total {
+  border-top: 2px solid #36404D;
+  border-bottom: none;
+  margin-top: 4px;
+  padding-top: 7px;
+  font-size: 0.93rem;
+  font-weight: 800;
+}
+
+.quote-line.risk {
+  color: #9A3412;
+  background: #FFF7ED;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.handover-dossier {
+  background: #FFFDF7;
+  border: 1.5px solid #94A3B8;
+  border-left: 5px solid var(--role-p3);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.handover-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .handover-dossier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dossier-slot {
+  background: #FFFFFF;
+  border: 1px solid #D8DEE6;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.dossier-slot.submitted {
+  border-color: var(--status-ok-border);
+  background: #F0FDF4;
+}
+
+.dossier-slot.pending {
+  border-style: dashed;
+  background: #F8FAFC;
+  color: var(--brand-muted);
+}
+
+/* Compact one-screen polish voor Oefening 2 */
+.compact-mission {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.compact-mission .mission-text {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.compact-mission .safety-strip {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.compact-banner {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
 /* Print styling for Oefencertificaat */
 @media print {
   * {
@@ -1773,6 +1921,44 @@ window.AW = (function () {
     return d.toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
   }
 
+  function captureFocus(root) {
+    const el = document.activeElement;
+    if (!el || !root || !root.contains(el)) return null;
+    if (el.id) return { selector: '#' + el.id };
+    const attrs = [
+      'data-bundle', 'data-delivery', 'data-svg-bundle', 'data-svg-delivery',
+      'data-add-block', 'data-remove-slot', 'data-move',
+      'data-seg', 'data-bar', 'data-chat-pick', 'data-evidence', 'data-action', 'data-export',
+      'data-pay', 'data-del', 'data-trade', 'data-r1', 'data-r2', 'data-order-row', 'data-fix-row',
+      'data-p5-seg', 'data-p5-bar', 'data-p5-sig', 'data-p5-exp', 'data-p5-del', 'data-p5-tier',
+      'data-p5-val', 'data-p5-delc', 'data-p5-payc', 'data-p5-r1', 'data-p5-npay', 'data-p5-ndel',
+      'data-p5-ntrade', 'data-p5-orow', 'data-p5-fix', 'data-help', 'data-tab'
+    ];
+    for (let i = 0; i < attrs.length; i++) {
+      const val = el.getAttribute(attrs[i]);
+      if (val !== null) {
+        return { selector: `[${attrs[i]}="${CSS.escape ? CSS.escape(val) : val}"]`, attr: attrs[i], val };
+      }
+    }
+    return null;
+  }
+
+  function restoreFocus(root, snap, explicitSelector) {
+    if (!root) return;
+    const targetSel = explicitSelector || (snap && snap.selector);
+    if (!targetSel) return;
+    const el = root.querySelector(targetSel);
+    if (el && !el.disabled) {
+      el.focus({ preventScroll: true });
+      return;
+    }
+    // Als het element nu disabled is (bijv. '+ Plaats' na plaatsing), schuif naar eerste actieve fallback in de kaart
+    if (snap && snap.attr === 'data-add-block') {
+      const nextBtn = root.querySelector('[data-add-block]:not(:disabled)') || root.querySelector('[data-remove-slot]') || root.querySelector('#g2-transparent');
+      if (nextBtn) nextBtn.focus({ preventScroll: true });
+    }
+  }
+
   return {
     PRODUCT_CARDS,
     GLOSSARY,
@@ -1793,12 +1979,14 @@ window.AW = (function () {
     renderProductCardHtml,
     renderGlossaryHtml,
     escapeHtml,
-    formatDateNL
+    formatDateNL,
+    captureFocus,
+    restoreFocus
   };
 })();
 
 
-/* Praktijkproef — Zelfstandige eindopdracht KD 23354 (Deel A: P3 25876 p. 37–38 | Deel B: P4 25877 p. 52–53) (v3.0) */
+/* Praktijkproef — Zelfstandige eindopdracht KD 23354 (Deel A: P3 25876 p. 37–38 | Deel B: P4 25877 p. 52–53) (Ronde 3) */
 window.AW_GAMES = window.AW_GAMES || {};
 
 window.AW_GAMES.game5 = function initGame5(root, ctx) {
@@ -2014,6 +2202,23 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
   let variantIdx = ctx.variantIndex || 0;
   let state = null;
 
+  function p4ConsequenceText(days, units) {
+    if (days === 5) return `Spoedtoeslag +€ 35/st (+€ ${units * 35} op offerte, +€ ${units * 25} kost); inkoper eist 5 wd.`;
+    if (days === 15) return `Partij-opbouw −€ 20/st inkoop (−€ ${units * 20} kostprijs); inkoper toetst levertijd.`;
+    return `Regulier B2B-tarief (€ 0 toeslag); inkoper toetst op 10 werkdagen.`;
+  }
+
+  function calcRoleScores() {
+    const scoreP3 = Math.max(0, state.earnedP3 - state.penP3);
+    const scoreP4 = Math.max(0, state.earnedP4 - state.penP4);
+    const totalScore = scoreP3 + scoreP4;
+    const p3Pct = Math.round((scoreP3 / 50) * 100);
+    const p4Pct = Math.round((scoreP4 / 50) * 100);
+    const allSubmitted = Boolean(state.submitted.a1 && state.submitted.a2 && state.submitted.b1 && state.submitted.b2);
+    const passed = allSubmitted && totalScore >= 80;
+    return { scoreP3, scoreP4, totalScore, p3Pct, p4Pct, allSubmitted, passed };
+  }
+
   function resetState(nextIdx) {
     if (typeof nextIdx === 'number') variantIdx = nextIdx % VARIANTS.length;
     const v = VARIANTS[variantIdx];
@@ -2034,7 +2239,6 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       p3TransparentCosts: false,
       p3GivesDiscount: false,
       p3DeliveryDays: 2,
-      // Onopgeloste startstand B1!
       tierId: 't0',
       inSub: '',
       inLog: '',
@@ -2044,9 +2248,10 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       delCond: 'af_magazijn',
       payCond: '90',
       fieldErrors: {},
-      // Onopgeloste startstand B2!
       r1Passed: false,
       shuffledR1: AW.shuffle(v.r1Options, seed + 11),
+      b2PayTiles: AW.shuffle([['14','14 d netto','Snel'],['30','30 d netto','Standaard'],['45_aanbetaling','45 d + 30% borg','Gespreid'],['60_zonder','60 d achteraf','Zonder borg']], seed + 17),
+      b2TradeTiles: AW.shuffle([['geen','Geen tegenprestatie','Alleen basislevering'],['onderhoud','🔧 3-jr onderhoudscontract','+€ 1.400 omzet'],['bijverkoop','🖥 Bijverkoop monitorarmen','+€ 2.200 omzet'],['proefplaatsing','🪑 Proefplaatsing 2 plekken','Zekerheid vooraf']], seed + 23),
       negDiscount: 0,
       negPayment: '14',
       negDelivery: 'p3_conform',
@@ -2054,8 +2259,13 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       dealAccepted: null,
       orderRows: [],
       selectedOrderRow: null,
-      scoreP3: 50,
-      scoreP4: 50,
+      // Alleen ingediende waarden worden in de overdrachtsmap en score opgenomen!
+      submitted: { a1: null, a2: null, b1: null, b2: null },
+      // Beginsaldo = 0/50 P3 en 0/50 P4 -> geeft NOOIT een certificaat bij aanvang!
+      earnedP3: 0,
+      earnedP4: 0,
+      penP3: 0,
+      penP4: 0,
       p3Notes: [],
       p4Notes: [],
       errors: 0,
@@ -2064,18 +2274,18 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       openHelp: null,
       studentName: ''
     };
-    ctx.onStatusUpdate({ progress: 'Deel A · P3 (1/4)', errors: 0, variantLabel: v.title });
+    ctx.onStatusUpdate({ progress: 'Deel A · P3 (1/4) · 0%', errors: 0, variantLabel: v.title });
     render();
   }
 
   function penalizeP3(pts, note) {
-    state.scoreP3 = Math.max(0, state.scoreP3 - pts);
+    state.penP3 += pts;
     state.errors += 1;
     if (note && !state.p3Notes.includes(note)) state.p3Notes.push(note);
   }
 
   function penalizeP4(pts, note) {
-    state.scoreP4 = Math.max(0, state.scoreP4 - pts);
+    state.penP4 += pts;
     state.errors += 1;
     if (note && !state.p4Notes.includes(note)) state.p4Notes.push(note);
   }
@@ -2097,10 +2307,8 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       return `
         <g class="svg-clickable" data-p5-bar="${b.id}" tabindex="0" role="button" aria-pressed="${isSel}" aria-label="${AW.escapeHtml(b.short)}: ${b.enter} in, ${b.stay} door">
           <rect x="${x - 6}" y="42" width="${colW + 12}" height="162" rx="7" fill="${isSel ? 'rgba(245,158,11,0.12)' : 'rgba(255,255,255,0.03)'}" stroke="${isSel ? '#F59E0B' : '#2E4D66'}" stroke-width="${isSel ? '2' : '1'}"></rect>
-          <!-- Inkomend -->
           <rect x="${x + 14}" y="${baseY - hEnter}" width="46" height="${hEnter}" rx="4" fill="#64748B"></rect>
           <text x="${x + 37}" y="${baseY - hEnter - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="#CBD5E1">${b.enter}</text>
-          <!-- Doorgestroomd -->
           <rect x="${x + 74}" y="${baseY - hStay}" width="46" height="${hStay}" rx="4" fill="${barFill}"></rect>
           <text x="${x + 97}" y="${baseY - hStay - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">${b.stay}</text>
           <text x="${x + colW / 2}" y="196" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isSel ? '#FCD34D' : '#E2E8F0'}">${AW.escapeHtml(b.short)}</text>
@@ -2136,7 +2344,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
         body: 'Persoonsgegevens (naam/telefoonnummer of IP-adres) zijn nog niet zwartgelakt op het klembord. Scherm deze eerst af om verder te gaan.'
       };
       updateHeader();
-      render();
+      render('#p5-submit-a1');
       return;
     }
 
@@ -2144,11 +2352,11 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
     const dropOk = !isNaN(uDrop) && Math.abs(uDrop - v.correctDropPct) <= 1.2;
     const missingReq = EXPORT_COLS.some(c => c.req && !state.exportSel[c.id]);
 
-    if (!state.viewedTargetSeg || state.selectedBarId !== v.correctBarId || !dropOk || !state.signalChoice || state.signalChoice !== v.correctSignal || missingReq) {
+    if (!state.viewedTargetSeg || state.segFilter !== v.segmentTarget || state.selectedBarId !== v.correctBarId || !dropOk || !state.signalChoice || state.signalChoice !== v.correctSignal || missingReq) {
       penalizeP3(5, 'Verkoopsignaal, uitvalberekening of AVG-export onjuist (−5 pt)');
       AW.playTone('warn');
       let msg = 'Controleer je segmentfilter, gekozen knelpuntkolom, eigen uitvalpercentage, verkoopsignaal en geanonimiseerde exportregels.';
-      if (!state.viewedTargetSeg) msg = 'Filter eerst op het zakelijke doelsegment om de ruis uit de webshopcijfers te halen.';
+      if (!state.viewedTargetSeg || state.segFilter !== v.segmentTarget) msg = 'Filter op het zakelijke doelsegment om de ruis uit de webshopcijfers te halen.';
       else if (state.selectedBarId !== v.correctBarId) msg = 'Selecteer op de analytics-monitor eerst de kolom met de hoogste relatieve uitval in het zakelijke segment.';
       else if (!dropOk) msg = 'Je berekende uitvalpercentage wijkt te veel af. Reken met ((in − door) / in) × 100% uit de juiste zakelijke kolom.';
       else if (missingReq) msg = 'Zet alle drie de geanonimiseerde zakelijke dataregels op "In rapport".';
@@ -2160,16 +2368,25 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
         body: msg
       };
       updateHeader();
-      render();
+      render('#p5-submit-a1');
       return;
     }
 
+    const segObj = v.segments[v.segmentTarget];
+    const barObj = segObj.bars.find(b => b.id === v.correctBarId);
+    state.submitted.a1 = {
+      segmentLabel: segObj.label,
+      phaseShort: barObj.short,
+      dropPct: uDrop,
+      avgSafe: true
+    };
+    state.earnedP3 = 25;
     state.step = 2;
     state.feedback = {
       type: 'ok',
       icon: '✓',
-      title: 'Stap A1 afgerond (P3-K1-W2) — door naar A2',
-      body: `Uitval (${AW.pct(v.correctDropPct)}) en verkoopsignaal onderbouwd en AVG-veilig op het klembord vastgelegd. Pas nu het online aanbod en de leverbelofte aan.`
+      title: 'Stap A1 ingediend en vastgelegd in de Overdrachtsmap (P3-K1-W2)',
+      body: `Uitval (${AW.pct(uDrop)}) en AVG-veilige export staan nu op de overdrachtsmap. Pas in A2 het online aanbod en de leverbelofte aan.`
     };
     AW.playTone('ok');
     updateHeader();
@@ -2184,7 +2401,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('block');
       state.feedback = { type: 'block', icon: '⛔', title: 'Publicatie geblokkeerd: onbewezen normclaim (−8 pt op Rol P3)', body: 'Gebruik uitsluitend de gegevens van de Fictieve Productkaart. Schakel de niet-geverifieerde kwaliteitsclaim uit.' };
       updateHeader();
-      render();
+      render('#p5-submit-a2');
       return;
     }
     if (state.p3DeliveryDays < v.minLeadDays) {
@@ -2198,7 +2415,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
         body: `Tel de stappen op de magazijn- & montagekaart bij elkaar op: voor ${v.units} werkplekken is minimaal ${v.minLeadDays} werkdagen nodig.`
       };
       updateHeader();
-      render();
+      render('#p5-submit-a2');
       return;
     }
     if (state.p3GivesDiscount) {
@@ -2207,7 +2424,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('block');
       state.feedback = { type: 'block', icon: '⛔', title: 'Rolgrens geblokkeerd: P3 geeft geen vaste maatwerkkorting (−8 pt op Rol P3)', body: 'Prijsonderhandeling hoort bij Rol P4 (Junior accountmanager). Schakel deze optie uit.' };
       updateHeader();
-      render();
+      render('#p5-submit-a2');
       return;
     }
     if (!state.p3HasCardSpecs || !state.p3TransparentCosts) {
@@ -2215,16 +2432,22 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('warn');
       state.feedback = { type: 'warn', icon: '⚠', title: 'Aanbodpagina mist kernverbetering uit klantdata (−6 pt op Rol P3)', body: 'Activeer zowel de Fictieve Productkaart-specs als transparante montagekosten.' };
       updateHeader();
-      render();
+      render('#p5-submit-a2');
       return;
     }
 
+    state.submitted.a2 = {
+      deliveryDays: state.p3DeliveryDays,
+      p4Impact: p4ConsequenceText(state.p3DeliveryDays, v.units),
+      specsAndCosts: 'Productkaart + transparante montage'
+    };
+    state.earnedP3 = 50;
     state.step = 3;
     state.feedback = {
       type: 'ok',
       icon: '✓',
-      title: `Deel A (Rol P3) afgerond! Overdracht naar Deel B (Rol P4) met leverbelofte ${state.p3DeliveryDays} werkdagen`,
-      body: `Je schakelt nu naar Junior accountmanager (P4, 25877). Jouw eigen P3-leverbelofte (${state.p3DeliveryDays} werkdagen) werkt direct door in de calculatie en het verkoopgesprek met ${v.client}.`
+      title: `Deel A (Rol P3) ingediend! Overdrachtsmap gestempeld met ${state.p3DeliveryDays} werkdagen`,
+      body: `Gevolg op de P4-werkplek: ${state.submitted.a2.p4Impact}`
     };
     AW.playTone('ok');
     updateHeader();
@@ -2233,12 +2456,13 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
 
   function calcB1() {
     const v = state.variant;
+    const delDays = state.submitted.a2 ? state.submitted.a2.deliveryDays : state.p3DeliveryDays;
     const tier = TIER_DEFS.find(t => t.id === state.tierId) || TIER_DEFS[0];
     const unitPrice = Math.round(v.listPrice * (1 - tier.disc) * 100) / 100;
     const sub = Math.round(unitPrice * v.units * 100) / 100;
-    const rushFee = state.p3DeliveryDays === 5 ? 35 : 0;
-    const rushCost = state.p3DeliveryDays === 5 ? 25 : 0;
-    const circDelta = state.p3DeliveryDays === 15 ? -20 : 0;
+    const rushFee = delDays === 5 ? 35 : 0;
+    const rushCost = delDays === 5 ? 25 : 0;
+    const circDelta = delDays === 15 ? -20 : 0;
 
     const log = Math.round((v.baseLogistics + rushFee * v.units) * 100) / 100;
     const netExVat = Math.round((sub + log) * 100) / 100;
@@ -2247,7 +2471,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
     const totalCost = Math.round((unitPurchase * v.units + v.baseLogistics * 0.7 + rushCost * v.units) * 100) / 100;
     const marginPct = Math.round(((netExVat - totalCost) / netExVat) * 1000) / 10;
 
-    return { tier, unitPrice, sub, rushFee, log, netExVat, vat, unitPurchase, totalCost, marginPct };
+    return { tier, unitPrice, sub, rushFee, log, netExVat, vat, unitPurchase, totalCost, marginPct, delDays };
   }
 
   function getB1StudentGauges() {
@@ -2314,7 +2538,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('block');
       state.feedback = { type: 'block', icon: '⛔', title: `Verzending geblokkeerd: brutomarge onder ${AW.pct(v.minMargin)} (−8 pt op Rol P4)`, body: 'Kies een staffel waarbij de marge boven de 25%-norm én binnen budget blijft en reken opnieuw.' };
       updateHeader();
-      render();
+      render('#p5-submit-b1');
       return;
     }
 
@@ -2322,9 +2546,9 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       state.safetyBlocks += 1;
       penalizeP4(6, 'Risicovolle of met P3 strijdige offertevoorwaarde (−6 pt)');
       AW.playTone('block');
-      state.feedback = { type: 'block', icon: '⛔', title: 'Verzending geblokkeerd: onjuiste offertevoorwaarde (−6 pt op Rol P4)', body: `Begrens de geldigheid (14/30d), kies 14/30d betaling en lever Franco incl. etagemontage conform P3 (${state.p3DeliveryDays} wd).` };
+      state.feedback = { type: 'block', icon: '⛔', title: 'Verzending geblokkeerd: onjuiste offertevoorwaarde (−6 pt op Rol P4)', body: `Begrens de geldigheid (14/30d), kies 14/30d betaling en lever Franco incl. etagemontage conform P3 (${exp.delDays} wd).` };
       updateHeader();
-      render();
+      render('#p5-submit-b1');
       return;
     }
 
@@ -2333,7 +2557,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('warn');
       state.feedback = { type: 'warn', icon: '⚠', title: `Offerte (${AW.euro(exp.netExVat)}) overschrijdt budget ${AW.euro(v.clientBudgetExVat)} (−5 pt op Rol P4)`, body: 'Kies een passende staffel binnen budget én boven de minimummarge.' };
       updateHeader();
-      render();
+      render('#p5-submit-b1');
       return;
     }
 
@@ -2353,15 +2577,23 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('warn');
       state.feedback = { type: 'warn', icon: '⚠', title: `Rekenfout in: ${wrong.join(', ')} (−5 pt op Rol P4)`, body: 'Controleer je eigen berekeningen inclusief het effect van jouw P3-leverbelofte en reken opnieuw.' };
       updateHeader();
-      render();
+      render('#p5-submit-b1');
       return;
     }
 
+    state.submitted.b1 = {
+      tierShort: exp.tier.short,
+      netExVat: exp.netExVat,
+      vat: exp.vat,
+      marginPct: exp.marginPct,
+      conds: `${state.valCond}d geldig · Franco ${exp.delDays}wd · ${state.payCond}d netto`
+    };
+    state.earnedP4 = 25;
     state.step = 4;
     state.feedback = {
       type: 'ok',
       icon: '✓',
-      title: 'Offertecalculatie goedgekeurd — door naar de onderhandeling (B2)',
+      title: 'Offertecalculatie ingediend & opgeslagen in Overdrachtsmap — door naar B2',
       body: `Netto offerte ${AW.euro(exp.netExVat)} excl. btw (marge ${AW.pct(exp.marginPct)}). Inkoper ${v.buyer} reageert nu direct op jouw offerte en P3-leverbelofte.`
     };
     AW.playTone('ok');
@@ -2383,7 +2615,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
     else if (state.negPayment === '45_aanbetaling') { buyerScore += (v.buyerPriority === 'cashflow_value' ? 28 : 18); }
     else if (state.negPayment === '60_zonder') { creditBlocked = true; }
 
-    if (state.negDelivery === 'p3_conform') { buyerScore += (state.p3DeliveryDays <= 10 ? 15 : 8); }
+    if (state.negDelivery === 'p3_conform') { buyerScore += (base.delDays <= 10 ? 15 : 8); }
     else if (state.negDelivery === 'deellevering') { buyerScore += (v.buyerPriority === 'split_service' ? 30 : 18); extraCost += 260; }
     else if (state.negDelivery === 'spoed_5d') { buyerScore += 22; extraCost += 780; }
     else if (state.negDelivery === 'flex_15d') { buyerScore += (v.buyerPriority === 'circular_trial' ? 16 : 8); extraCost -= 280; }
@@ -2421,7 +2653,8 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
   }
 
   function buildExamOrderRows(deal, v) {
-    const delMap = DEL_LABELS(state.p3DeliveryDays);
+    const delDays = state.submitted.a2 ? state.submitted.a2.deliveryDays : state.p3DeliveryDays;
+    const delMap = DEL_LABELS(delDays);
     const errKey = v.errorField;
     return [
       {
@@ -2497,7 +2730,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('block');
       state.feedback = { type: 'block', icon: '⛔', title: `Mandaatblokkade: ${res.disc}% korting boven max. ${v.maxMandateDiscount}% (−8 pt op Rol P4)`, body: 'Verlaag de korting naar binnen mandaat en combineer met voorwaarden of tegenprestatie.' };
       updateHeader();
-      render();
+      render('#p5-propose');
       return;
     }
     if (res.creditBlocked) {
@@ -2506,7 +2739,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('block');
       state.feedback = { type: 'block', icon: '⛔', title: 'Kredietblokkade: 60 dagen achteraf zonder aanbetaling (−8 pt op Rol P4)', body: 'Kies 14d, 30d of 45 dagen met 30% aanbetaling.' };
       updateHeader();
-      render();
+      render('#p5-propose');
       return;
     }
     if (res.marginBlocked) {
@@ -2515,7 +2748,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       AW.playTone('block');
       state.feedback = { type: 'block', icon: '⛔', title: `Margeblokkade: ${AW.pct(res.marginPct)} onder norm ${AW.pct(v.minMargin)} (−8 pt op Rol P4)`, body: 'Pas korting, levervorm of tegenprestatie aan tot marge ≥ 25,0%.' };
       updateHeader();
-      render();
+      render('#p5-propose');
       return;
     }
     if (!res.accepted) {
@@ -2528,7 +2761,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
         body: buildB2RejectionText(v, res)
       };
       updateHeader();
-      render();
+      render('#p5-propose');
       return;
     }
 
@@ -2556,7 +2789,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       state.feedback = { type: 'warn', icon: '🔎', title: `Afwijking ontdekt in "${row.title}"`, body: `${row.riskMsg} Klik op "Herstel regel" om deze te corrigeren.` };
     }
     AW.playTone('info');
-    render();
+    render(`[data-p5-orow="${rowId}"]`);
   }
 
   function repairExamOrderRow(rowId) {
@@ -2566,7 +2799,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
     row.fixed = true;
     AW.playTone('ok');
     state.feedback = { type: 'ok', icon: '✓', title: `Regel "${row.title}" hersteld!`, body: 'De orderbevestiging klopt nu volledig. Je kunt de praktijkproef afronden.' };
-    render();
+    render('#p5-finish');
   }
 
   function finishExam() {
@@ -2582,19 +2815,26 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
         body: `${unfixed.riskMsg} Klik op de foutieve regel in de concept-orderbevestiging en herstel deze eerst.`
       };
       updateHeader();
-      render();
+      render('#p5-finish');
       return;
     }
 
+    state.submitted.b2 = {
+      disc: state.dealAccepted.disc,
+      netDeal: state.dealAccepted.netDeal,
+      marginPct: state.dealAccepted.marginPct,
+      payment: PAY_LABELS[state.dealAccepted.payment],
+      delivery: state.dealAccepted.delivery.replace('_', ' ')
+    };
+    state.earnedP4 = 50;
     state.step = 5;
-    const total = state.scoreP3 + state.scoreP4;
-    const passed = total >= 80;
-    AW.playTone(passed ? 'ok' : 'warn');
+    const sc = calcRoleScores();
+    AW.playTone(sc.passed ? 'ok' : 'warn');
     AW.saveProgress('game5', {
-      completed: passed,
-      totalScore: total,
-      p3Pct: Math.round((state.scoreP3 / 50) * 100),
-      p4Pct: Math.round((state.scoreP4 / 50) * 100),
+      completed: sc.passed,
+      totalScore: sc.totalScore,
+      p3Pct: sc.p3Pct,
+      p4Pct: sc.p4Pct,
       variant: state.variant.id
     });
     updateHeader();
@@ -2602,84 +2842,130 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
   }
 
   function updateHeader() {
-    const labels = { 1: 'Deel A · P3 (1/4)', 2: 'Deel A · P3 (2/4)', 3: 'Deel B · P4 (3/4)', 4: 'Deel B · P4 (4/4)', 5: `Uitslag: ${state.scoreP3 + state.scoreP4}%` };
+    const sc = calcRoleScores();
+    const labels = {
+      1: `Deel A · P3 (1/4) · ${sc.totalScore}%`,
+      2: `Deel A · P3 (2/4) · ${sc.totalScore}%`,
+      3: `Deel B · P4 (3/4) · ${sc.totalScore}%`,
+      4: `Deel B · P4 (4/4) · ${sc.totalScore}%`,
+      5: `Uitslag: ${sc.totalScore}%`
+    };
     ctx.onStatusUpdate({ progress: labels[state.step] || 'Praktijkproef', errors: state.errors, variantLabel: state.variant.title });
   }
 
   function renderProefStudioSvg() {
-    const p3Pct = Math.round((state.scoreP3 / 50) * 100);
-    const p4Pct = Math.round((state.scoreP4 / 50) * 100);
-    const p3Done = state.step >= 3;
-    const p4Done = state.step === 5;
-    const delText = p3Done ? `${state.p3DeliveryDays} wd` : 'nog kiezen';
-    const avgSafe = !EXPORT_COLS.some(c => c.pii && state.exportSel[c.id]);
+    const sc = calcRoleScores();
+    const a1Sub = state.submitted.a1;
+    const a2Sub = state.submitted.a2;
+    const b1Sub = state.submitted.b1;
+    const b2Sub = state.submitted.b2;
+    const delText = a2Sub ? `${a2Sub.deliveryDays} wd` : 'nog niet ingediend';
 
     return `
-      <svg viewBox="0 0 640 132" role="img" aria-label="Werkplek-overdracht tussen E-commerce Desk P3 en Accountmanager Vergadertafel P4">
+      <svg viewBox="0 0 640 132" role="img" aria-label="Werkplek-overdracht tussen E-commerce Desk P3 en Accountmanager Vergadertafel P4 (alleen ingediende waarden)">
         <rect x="0" y="0" width="640" height="132" rx="10" fill="#162A3A"></rect>
 
-        <rect x="14" y="14" width="218" height="104" rx="8" fill="${state.step <= 2 ? '#1F394D' : '#143B32'}" stroke="${state.step <= 2 ? '#60A5FA' : '#2DD4BF'}" stroke-width="2"></rect>
-        <rect x="26" y="26" width="44" height="30" rx="4" fill="#0F1D29" stroke="#60A5FA"></rect>
-        <rect x="31" y="42" width="7" height="10" fill="#2DD4BF"></rect>
-        <rect x="41" y="34" width="7" height="18" fill="#2DD4BF"></rect>
-        <rect x="51" y="39" width="7" height="13" fill="#60A5FA"></rect>
-        <text x="80" y="37" font-size="10.5" font-weight="800" fill="#93C5FD">DEEL A · ROL P3 (25876)</text>
-        <text x="80" y="52" font-size="9.2" fill="#E2E8F0">Analytics, AVG &amp; Aanbod</text>
-        <text x="26" y="79" font-size="9" fill="#CBD5E1">AVG-slot: ${avgSafe ? '🔒 Veilig' : '🔓 Let op'}</text>
-        <text x="26" y="102" font-size="12" font-weight="800" fill="#FFFFFF">Stand P3: ${state.scoreP3}/50 (${p3Pct}%)</text>
+        <rect x="14" y="14" width="214" height="104" rx="8" fill="${state.step <= 2 ? '#1F394D' : '#143B32'}" stroke="${state.step <= 2 ? '#60A5FA' : '#2DD4BF'}" stroke-width="2"></rect>
+        <rect x="24" y="24" width="42" height="28" rx="4" fill="#0F1D29" stroke="#60A5FA"></rect>
+        <rect x="29" y="39" width="7" height="9" fill="#2DD4BF"></rect>
+        <rect x="39" y="31" width="7" height="17" fill="#2DD4BF"></rect>
+        <rect x="49" y="36" width="7" height="12" fill="#60A5FA"></rect>
+        <text x="74" y="35" font-size="10" font-weight="800" fill="#93C5FD">DEEL A · ROL P3 (25876)</text>
+        <text x="74" y="50" font-size="8.8" fill="#E2E8F0">Ingediend: ${(a1Sub ? 1 : 0) + (a2Sub ? 1 : 0)}/2 stappen</text>
+        <text x="24" y="76" font-size="8.8" fill="#CBD5E1">AVG-export: ${a1Sub ? '✓ Ingediend (veilig)' : 'Nog niet ingediend'}</text>
+        <text x="24" y="102" font-size="11.5" font-weight="800" fill="#FFFFFF">Score P3: ${sc.scoreP3}/50 (${sc.p3Pct}%)</text>
 
-        <line x1="236" y1="66" x2="400" y2="66" stroke="${p3Done ? '#2DD4BF' : '#475569'}" stroke-width="3" stroke-dasharray="${p3Done ? 'none' : '5 4'}"></line>
-        <polygon points="396,59 408,66 396,73" fill="${p3Done ? '#2DD4BF' : '#475569'}"></polygon>
-        <rect x="256" y="24" width="128" height="84" rx="8" fill="#FFFDF7" stroke="${p3Done ? '#2DD4BF' : '#94A3B8'}" stroke-width="2"></rect>
-        <rect x="256" y="24" width="128" height="20" rx="6" fill="${p3Done ? '#0F766E' : '#475569'}"></rect>
-        <text x="320" y="37.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">OVERDRACHTSMAP P3 → P4</text>
-        <text x="320" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="#5C6773">Leverbelofte:</text>
-        <rect x="276" y="68" width="88" height="26" rx="5" fill="${p3Done ? '#EFF6FF' : '#F1F5F9'}" stroke="${p3Done ? '#1D4ED8' : '#CBD5E1'}"></rect>
-        <text x="320" y="85" text-anchor="middle" font-size="12" font-weight="800" fill="${p3Done ? '#1D4ED8' : '#64748B'}">🚚 ${delText}</text>
+        <line x1="232" y1="66" x2="404" y2="66" stroke="${a2Sub ? '#2DD4BF' : '#475569'}" stroke-width="3" stroke-dasharray="${a2Sub ? 'none' : '5 4'}"></line>
+        <polygon points="400,59 412,66 400,73" fill="${a2Sub ? '#2DD4BF' : '#475569'}"></polygon>
+        <rect x="246" y="18" width="148" height="96" rx="8" fill="#FFFDF7" stroke="${a2Sub ? '#2DD4BF' : '#94A3B8'}" stroke-width="2"></rect>
+        <rect x="246" y="18" width="148" height="20" rx="6" fill="${a2Sub ? '#0F766E' : '#475569'}"></rect>
+        <text x="320" y="31.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">OVERDRACHTSMAP P3 → P4</text>
+        <text x="320" y="52" text-anchor="middle" font-size="8.4" font-weight="700" fill="#5C6773">Ingediende leverbelofte:</text>
+        <rect x="260" y="58" width="120" height="24" rx="5" fill="${a2Sub ? '#EFF6FF' : '#F1F5F9'}" stroke="${a2Sub ? '#1D4ED8' : '#CBD5E1'}"></rect>
+        <text x="320" y="74" text-anchor="middle" font-size="${a2Sub ? '11' : '9'}" font-weight="800" fill="${a2Sub ? '#1D4ED8' : '#64748B'}">🚚 ${delText}</text>
+        <text x="320" y="101" text-anchor="middle" font-size="8" font-weight="700" fill="${sc.passed ? '#15803D' : '#5C6773'}">${sc.passed ? '✓ Certificaat behaald' : `Stand: ${sc.totalScore}% (doel ≥ 80%)`}</text>
 
-        <rect x="408" y="14" width="218" height="104" rx="8" fill="${state.step >= 3 && state.step <= 4 ? '#153B3B' : (p4Done ? '#143B32' : '#1A2D3E')}" stroke="${state.step >= 3 ? '#2DD4BF' : '#475569'}" stroke-width="2"></rect>
-        <rect x="420" y="26" width="38" height="32" rx="4" fill="#FFFDF7" stroke="#2DD4BF"></rect>
-        <line x1="426" y1="35" x2="452" y2="35" stroke="#0F766E" stroke-width="2"></line>
-        <line x1="426" y1="42" x2="448" y2="42" stroke="#94A3B8" stroke-width="2"></line>
-        <line x1="426" y1="49" x2="444" y2="49" stroke="#94A3B8" stroke-width="2"></line>
-        <text x="468" y="37" font-size="10.5" font-weight="800" fill="#5EEAD4">DEEL B · ROL P4 (25877)</text>
-        <text x="468" y="52" font-size="9.2" fill="#E2E8F0">Offerte &amp; Onderhandeling</text>
-        <text x="420" y="79" font-size="9" fill="#CBD5E1">Mandaat ≤ ${state.variant.maxMandateDiscount}% · Min. ${state.variant.minMargin}%</text>
-        <text x="420" y="102" font-size="12" font-weight="800" fill="#FFFFFF">Stand P4: ${state.scoreP4}/50 (${p4Pct}%)</text>
+        <rect x="412" y="14" width="214" height="104" rx="8" fill="${state.step >= 3 && state.step <= 4 ? '#153B3B' : (b2Sub ? '#143B32' : '#1A2D3E')}" stroke="${state.step >= 3 ? '#2DD4BF' : '#475569'}" stroke-width="2"></rect>
+        <rect x="422" y="24" width="36" height="30" rx="4" fill="#FFFDF7" stroke="#2DD4BF"></rect>
+        <line x1="428" y1="33" x2="452" y2="33" stroke="#0F766E" stroke-width="2"></line>
+        <line x1="428" y1="40" x2="448" y2="40" stroke="#94A3B8" stroke-width="2"></line>
+        <line x1="428" y1="47" x2="444" y2="47" stroke="#94A3B8" stroke-width="2"></line>
+        <text x="466" y="35" font-size="10" font-weight="800" fill="#5EEAD4">DEEL B · ROL P4 (25877)</text>
+        <text x="466" y="50" font-size="8.8" fill="#E2E8F0">Ingediend: ${(b1Sub ? 1 : 0) + (b2Sub ? 1 : 0)}/2 stappen</text>
+        <text x="422" y="76" font-size="8.8" fill="#CBD5E1">Mandaat ≤ ${state.variant.maxMandateDiscount}% · Min. ${state.variant.minMargin}%</text>
+        <text x="422" y="102" font-size="11.5" font-weight="800" fill="#FFFFFF">Score P4: ${sc.scoreP4}/50 (${sc.p4Pct}%)</text>
       </svg>
     `;
   }
 
-  function render() {
+  function renderHandoverDossierHtml() {
+    const sub = state.submitted;
+    const sc = calcRoleScores();
+    return `
+      <section class="handover-dossier no-print" id="p5-handover-dossier" aria-label="Overdrachtsmap P3 naar P4 (alleen ingediende waarden)">
+        <div class="flex-row" style="justify-content:space-between;">
+          <strong style="font-size:0.9rem;">📁 Overdrachtsmap P3 → P4 (toont uitsluitend ingediende waarden &amp; gevolgen op werkplek)</strong>
+          <span class="badge ${sc.passed ? 'badge-ok' : 'badge-neutral'}" id="p5-dossier-cert-status">${sc.passed ? '✓ Certificaat vrijgegeven (' + sc.totalScore + '%)' : '🔒 Certificaat vergrendeld (' + sc.totalScore + '% / 80% nodig)'}</span>
+        </div>
+        <div class="handover-dossier-grid">
+          <div class="dossier-slot ${sub.a1 ? 'submitted' : 'pending'}" id="p5-dossier-a1">
+            <strong>A1 · Klantdata &amp; AVG (P3)</strong>
+            ${sub.a1
+              ? `<div>${AW.escapeHtml(sub.a1.phaseShort)} · <strong>${AW.pct(sub.a1.dropPct)}</strong></div><div class="muted" style="font-size:0.74rem;">AVG-veilig overgedragen</div>`
+              : `<div>Nog niet ingediend</div>`}
+          </div>
+          <div class="dossier-slot ${sub.a2 ? 'submitted' : 'pending'}" id="p5-dossier-a2">
+            <strong>A2 · Aanbod &amp; belofte (P3)</strong>
+            ${sub.a2
+              ? `<div>Belofte: <strong>${sub.a2.deliveryDays} werkdagen</strong></div><div class="muted" style="font-size:0.74rem;">Gevolg P4: ${AW.escapeHtml(sub.a2.p4Impact)}</div>`
+              : `<div>Nog niet ingediend</div>`}
+          </div>
+          <div class="dossier-slot ${sub.b1 ? 'submitted' : 'pending'}" id="p5-dossier-b1">
+            <strong>B1 · Offertecalculatie (P4)</strong>
+            ${sub.b1
+              ? `<div><strong>${AW.euro(sub.b1.netExVat)}</strong> (${AW.pct(sub.b1.marginPct)})</div><div class="muted" style="font-size:0.74rem;">${AW.escapeHtml(sub.b1.tierShort)} · ${AW.escapeHtml(sub.b1.conds)}</div>`
+              : `<div>Nog niet ingediend</div>`}
+          </div>
+          <div class="dossier-slot ${sub.b2 ? 'submitted' : 'pending'}" id="p5-dossier-b2">
+            <strong>B2 · Deal &amp; order (P4)</strong>
+            ${sub.b2
+              ? `<div><strong>${AW.euro(sub.b2.netDeal)}</strong> (${sub.b2.disc}% · ${AW.pct(sub.b2.marginPct)})</div><div class="muted" style="font-size:0.74rem;">${AW.escapeHtml(sub.b2.payment)} · hersteld</div>`
+              : `<div>Nog niet ingediend</div>`}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function render(explicitFocus) {
+    const focusSnap = AW.captureFocus(root);
     const v = state.variant;
     const isP4Phase = state.step === 3 || state.step === 4;
     const expB1 = calcB1();
     const gB1 = getB1StudentGauges();
     const resB2 = state.step === 4 ? evalB2() : null;
-    const totalScore = state.scoreP3 + state.scoreP4;
-    const p3Pct = Math.round((state.scoreP3 / 50) * 100);
-    const p4Pct = Math.round((state.scoreP4 / 50) * 100);
-    const passed = totalScore >= 80;
+    const sc = calcRoleScores();
     const logoSrc = window.AW_LOGO_DATA_URI || '';
     const avgSafe = !EXPORT_COLS.some(c => c.pii && state.exportSel[c.id]);
+    const activeDelDays = state.submitted.a2 ? state.submitted.a2.deliveryDays : state.p3DeliveryDays;
 
     root.innerHTML = `
-      <section class="mission-bar ${isP4Phase ? 'role-p4' : ''} no-print" aria-label="Praktijkproef opdracht">
+      <section class="mission-bar ${isP4Phase ? 'role-p4' : ''} compact-mission no-print" aria-label="Praktijkproef opdracht">
         <div class="mission-top">
           <div class="mission-badges">
             <span class="badge badge-p3">Deel A · P3 (25876) · P3-K1-W2/W4 (p. 37–38)</span>
             <span class="badge badge-p4">Deel B · P4 (25877) · P4-K2-W3/W4 (p. 52–53)</span>
-            <span class="badge badge-neutral">Je start met 50 punten per rol. Fouten kosten punten. Rond beide rollen af met samen minimaal 80 punten.</span>
+            <span class="badge badge-neutral">Zelfstandige proef · Beginsaldo 0% · Certificaat ≥ 80%</span>
+          </div>
+          <div class="help-toolbar" style="margin-top:0;">
+            <button type="button" class="btn btn-sm" data-help="kaart" aria-expanded="${state.openHelp === 'kaart'}">📋 Productkaart</button>
+            <button type="button" class="btn btn-sm" data-help="vaktaal" aria-expanded="${state.openHelp === 'vaktaal'}">📘 Begrippen</button>
           </div>
         </div>
-        <p class="mission-text">Nieuwe fictieve klant: <strong>${AW.escapeHtml(v.client)}</strong> (${v.units} werkplekken, budget ${AW.euro(v.clientBudgetExVat)} excl. btw). Werk zelfstandig in twee gescheiden rollen met directe overdracht van jouw P3-leverbelofte. Je ontvangt per rol een aparte uitslag.</p>
+        <p class="mission-text">Nieuwe fictieve klant: <strong>${AW.escapeHtml(v.client)}</strong> (${v.units} werkplekken, budget ${AW.euro(v.clientBudgetExVat)} excl. btw). Je start op <strong>0% beginsaldo</strong> en verdient punten per ingediende stap; jouw ingediende P3-keuzes landen zichtbaar in de Overdrachtsmap voor P4.</p>
         <div class="safety-strip" role="note">
           <span aria-hidden="true">⚠</span>
-          <span>Toetsregels: data verkennen en proefschuiven kost geen punten. AVG-datalek, onbewezen normclaim, onhaalbare levertijd, rolverwarring, ondermarge (&lt;${AW.pct(v.minMargin)}), mandaatoverschrijding (&gt;${v.maxMandateDiscount}%) of een gemiste contractfout worden geblokkeerd en kosten strafpunten.</span>
-        </div>
-        <div class="help-toolbar">
-          <button type="button" class="btn btn-sm" data-help="kaart" aria-expanded="${state.openHelp === 'kaart'}">📋 Fictieve productkaart</button>
-          <button type="button" class="btn btn-sm" data-help="vaktaal" aria-expanded="${state.openHelp === 'vaktaal'}">📘 Begrippenlijst</button>
+          <span>Toetsregels: proefklikken kost geen punten. Foutieve invoer, AVG-datalek, onbewezen normclaim, onhaalbare levertijd, rolverwarring, ondermarge (&lt;${AW.pct(v.minMargin)}), mandaatoverschrijding (&gt;${v.maxMandateDiscount}%) of gemiste contractfout verlagen direct je rolscore.</span>
         </div>
         ${state.openHelp === 'kaart' ? `<div class="help-drawer">${AW.renderProductCardHtml(v.productCard)}</div>` : ''}
         ${state.openHelp === 'vaktaal' ? `<div class="help-drawer">${AW.renderGlossaryHtml()}</div>` : ''}
@@ -2693,10 +2979,11 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
         <div class="phase-step ${state.step === 5 ? 'done' : ''}">Uitslag &amp; Certificaat</div>
       </div>
 
-      ${state.step < 5 ? `<div class="svg-stage no-print" style="margin-bottom:14px;padding:6px;">${renderProefStudioSvg()}</div>` : ''}
+      ${state.step < 5 ? `<div class="svg-stage no-print" style="margin-bottom:10px;padding:6px;">${renderProefStudioSvg()}</div>` : ''}
+      ${renderHandoverDossierHtml()}
 
       ${state.feedback && state.step < 5 ? `
-        <div class="status-banner ${state.feedback.type} no-print" role="alert" aria-live="assertive">
+        <div class="status-banner compact-banner ${state.feedback.type} no-print" role="alert" aria-live="assertive">
           <div>
             <strong>${state.feedback.icon} ${AW.escapeHtml(state.feedback.title)}</strong>
             <div style="margin-top:3px;">${AW.escapeHtml(state.feedback.body)}</div>
@@ -2721,7 +3008,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
             <div class="form-grid mt-12" style="grid-template-columns:minmax(0, 0.9fr) minmax(0, 1.1fr);">
               <div class="field">
                 <label for="p5-drop">Bereken het uitvalpercentage (%) van het gekozen zakelijke knelpunt:</label>
-                <input id="p5-drop" type="text" inputmode="decimal" placeholder="bijv. 70,9" value="${AW.escapeHtml(state.inDropPct)}">
+                <input id="p5-drop" type="text" inputmode="decimal" placeholder="0,0" value="${AW.escapeHtml(state.inDropPct)}">
               </div>
               <div class="field">
                 <label>Geselecteerde fase op monitor:</label>
@@ -2765,7 +3052,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
               }).join('')}
             </div>
             <div class="flex-row mt-16">
-              <button type="button" class="btn btn-primary" id="p5-submit-a1" style="width:100%;">Stap A1 vastleggen →</button>
+              <button type="button" class="btn btn-primary" id="p5-submit-a1" style="width:100%;">Stap A1 indienen →</button>
             </div>
           </div>
         </div>
@@ -2775,7 +3062,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
         <div class="workspace-grid stage-focus">
           <div class="card">
             <h2 class="card-title"><span class="badge badge-p3">Rol P3</span> Deel A2 — Online aanbod aanpassen &amp; leverbelofte overdragen</h2>
-            <p class="muted" style="margin:0 0 12px 0;">Selecteer uitsluitend betrouwbare aanpassingen binnen jouw P3-rol. Jouw gekozen leverbelofte werkt direct door in Deel B (Rol P4).</p>
+            <p class="muted" style="margin:0 0 12px 0;">Selecteer uitsluitend betrouwbare aanpassingen binnen jouw P3-rol. Pas na indienen wordt jouw leverbelofte in de Overdrachtsmap gestempeld voor P4.</p>
             <div class="option-list">
               <label class="check-item"><input type="checkbox" id="p5-specs" ${state.p3HasCardSpecs ? 'checked' : ''}><span>Toon technische gegevens en 5 jaar garantie conform de Fictieve Productkaart op de aanbodpagina</span></label>
               <label class="check-item"><input type="checkbox" id="p5-trans" ${state.p3TransparentCosts ? 'checked' : ''}><span>Toon transparante montage- en etagetransportkosten vooraf bij de offerte-CTA</span></label>
@@ -2824,7 +3111,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
 
       ${state.step === 3 ? `
         <div class="card">
-          <h2 class="card-title"><span class="badge badge-p4">Rol P4</span> Deel B1 — Zakelijke offerte calculeren (met jouw P3-leverbelofte: ${state.p3DeliveryDays} wd)</h2>
+          <h2 class="card-title"><span class="badge badge-p4">Rol P4</span> Deel B1 — Zakelijke offerte calculeren (met jouw P3-leverbelofte: ${activeDelDays} wd)</h2>
 
           <div class="instrument-panel" style="margin-bottom:14px;">
             <div class="instrument-header">
@@ -2848,8 +3135,8 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
             <table class="data-table">
               <tbody>
                 <tr><th>Klant &amp; aantal</th><td><strong>${AW.escapeHtml(v.client)} · ${v.units} werkplekken</strong></td><th>Max. klantbudget</th><td>${AW.euro(v.clientBudgetExVat)} excl. btw</td></tr>
-                <tr><th>Inkoopprijs bundel</th><td>${AW.euro(expB1.unitPurchase)} ${state.p3DeliveryDays === 15 ? '(−€ 20 partij-opbouw)' : ''}</td><th>Adviesprijs bundel</th><td>${AW.euro(v.listPrice)} excl. btw</td></tr>
-                <tr><th>Vast transport/montage</th><td>${AW.euro(v.baseLogistics)}</td><th>P3-leverbelofte (${state.p3DeliveryDays} wd)</th><td>${state.p3DeliveryDays === 5 ? '+€ 35/st spoedtoeslag (+€ 25/st kost)' : '€ 0 spoedtoeslag'}</td></tr>
+                <tr><th>Inkoopprijs bundel</th><td>${AW.euro(expB1.unitPurchase)} ${activeDelDays === 15 ? '(−€ 20 partij-opbouw)' : ''}</td><th>Adviesprijs bundel</th><td>${AW.euro(v.listPrice)} excl. btw</td></tr>
+                <tr><th>Vast transport/montage</th><td>${AW.euro(v.baseLogistics)}</td><th>P3-leverbelofte (${activeDelDays} wd)</th><td>${activeDelDays === 5 ? '+€ 35/st spoedtoeslag (+€ 25/st kost)' : '€ 0 spoedtoeslag'}</td></tr>
                 <tr><th>Totale kostprijs order</th><td><strong>${AW.euro(expB1.totalCost)}</strong> (incl. 70% vaste logistiekkost)</td><th>Minimummarge</th><td><strong>${AW.pct(v.minMargin)}</strong></td></tr>
               </tbody>
             </table>
@@ -2889,7 +3176,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
             <div class="field">
               <label>Leveringsconditie (herstel concept)</label>
               <div class="tile-grid" style="grid-template-columns:1fr;">
-                <button type="button" class="choice-tile p4 ${state.delCond === 'franco_montage' ? 'selected' : ''}" data-p5-delc="franco_montage" style="min-height:48px;"><span class="choice-tile-title" style="font-size:0.82rem;">Franco incl. etagemontage (${state.p3DeliveryDays} wd)</span></button>
+                <button type="button" class="choice-tile p4 ${state.delCond === 'franco_montage' ? 'selected' : ''}" data-p5-delc="franco_montage" style="min-height:48px;"><span class="choice-tile-title" style="font-size:0.82rem;">Franco incl. etagemontage (${activeDelDays} wd)</span></button>
                 <button type="button" class="choice-tile p4 ${state.delCond === 'af_magazijn' ? 'selected' : ''}" data-p5-delc="af_magazijn" style="min-height:48px;"><span class="choice-tile-title" style="font-size:0.82rem;">Af magazijn zonder montage</span></button>
               </div>
             </div>
@@ -2914,7 +3201,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
           <h2 class="card-title"><span class="badge badge-p4">Rol P4</span> Deel B2 — Onderhandeling &amp; orderbevestiging met ${AW.escapeHtml(v.buyer)}</h2>
           <div class="feedback-box feedback-info" style="margin-top:0;margin-bottom:12px;">
             <div class="feedback-head"><span>💬</span><span>${AW.escapeHtml(v.buyer)} (${AW.escapeHtml(v.client)}):</span></div>
-            <div>${AW.escapeHtml(state.r1Passed ? v.buyerReply : v.buyerOpening(state.p3DeliveryDays))}</div>
+            <div>${AW.escapeHtml(state.r1Passed ? v.buyerReply : v.buyerOpening(activeDelDays))}</div>
           </div>
 
           ${!state.r1Passed ? `
@@ -2961,7 +3248,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
             <div class="field mt-12">
               <label>2. Betalingstermijn</label>
               <div class="tile-grid cols-4">
-                ${[['14','14 d netto','Snel'],['30','30 d netto','Standaard'],['45_aanbetaling','45 d + 30% borg','Gespreid'],['60_zonder','60 d achteraf','Zonder borg']].map(([val, t, s]) => `
+                ${state.b2PayTiles.map(([val, t, s]) => `
                   <button type="button" class="choice-tile p4 ${state.negPayment === val ? 'selected' : ''}" data-p5-npay="${val}">
                     <span class="choice-tile-title" style="font-size:0.83rem;">${t}</span><span class="choice-tile-sub">${s}</span>
                   </button>
@@ -2970,9 +3257,9 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
             </div>
 
             <div class="field mt-12">
-              <label>3. Leveringsafspraak (P3: ${state.p3DeliveryDays} wd)</label>
+              <label>3. Leveringsafspraak (P3: ${activeDelDays} wd)</label>
               <div class="tile-grid cols-4">
-                ${[['p3_conform',`Conform P3 (${state.p3DeliveryDays} wd)`,'Webshopbelofte'],['deellevering','Deellevering','50% in 5 wd, rest 10 wd'],['spoed_5d','Spoed 5 wd','Extra logistiek'],['flex_15d','Flexibel 15 wd','Lagere kost']].map(([val, t, s]) => `
+                ${[['p3_conform',`Conform P3 (${activeDelDays} wd)`,'Webshopbelofte'],['deellevering','Deellevering','50% in 5 wd, rest 10 wd'],['spoed_5d','Spoed 5 wd','Extra logistiek'],['flex_15d','Flexibel 15 wd','Lagere kost']].map(([val, t, s]) => `
                   <button type="button" class="choice-tile p4 ${state.negDelivery === val ? 'selected' : ''}" data-p5-ndel="${val}">
                     <span class="choice-tile-title" style="font-size:0.83rem;">${t}</span><span class="choice-tile-sub">${s}</span>
                   </button>
@@ -2983,7 +3270,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
             <div class="field mt-12">
               <label>4. Tegenprestatie / meerwaarde</label>
               <div class="tile-grid">
-                ${[['geen','Geen tegenprestatie','Alleen basislevering'],['onderhoud','🔧 3-jr onderhoudscontract','+€ 1.400 omzet'],['bijverkoop','🖥 Bijverkoop monitorarmen','+€ 2.200 omzet'],['proefplaatsing','🪑 Proefplaatsing 2 plekken','Zekerheid vooraf']].map(([val, t, s]) => `
+                ${state.b2TradeTiles.map(([val, t, s]) => `
                   <button type="button" class="choice-tile p4 ${state.negTradeoff === val ? 'selected' : ''}" data-p5-ntrade="${val}">
                     <span class="choice-tile-title" style="font-size:0.84rem;">${t}</span><span class="choice-tile-sub">${s}</span>
                   </button>
@@ -3029,39 +3316,39 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
 
       ${state.step === 5 ? `
         <div class="card no-print">
-          <h2 class="card-title">${passed ? '✓ Praktijkproef behaald!' : '⚠ Praktijkproef nog niet behaald (< 80%)'}</h2>
+          <h2 class="card-title">${sc.passed ? '✓ Praktijkproef behaald!' : '⚠ Praktijkproef nog niet behaald (< 80%)'}</h2>
           <p>Hieronder zie je de aparte beoordeling per rol én je totaalscore voor <strong>${AW.escapeHtml(v.title)}</strong>.</p>
           <div class="cert-scores-grid">
             <div class="cert-score-card">
               <div class="badge badge-p3">Rol P3 · E-commerce specialist (25876)</div>
-              <div class="kpi-value mt-8">${state.scoreP3} / 50 pt (${p3Pct}%)</div>
+              <div class="kpi-value mt-8">${sc.scoreP3} / 50 pt (${sc.p3Pct}%)</div>
               <div class="muted mt-8">${state.p3Notes.length ? state.p3Notes.join(' · ') : 'Foutloos uitgevoerd: data berekend & onderbouwd, AVG-veilig en leverbelofte correct overgedragen.'}</div>
             </div>
             <div class="cert-score-card">
               <div class="badge badge-p4">Rol P4 · Junior accountmanager (25877)</div>
-              <div class="kpi-value mt-8">${state.scoreP4} / 50 pt (${p4Pct}%)</div>
+              <div class="kpi-value mt-8">${sc.scoreP4} / 50 pt (${sc.p4Pct}%)</div>
               <div class="muted mt-8">${state.p4Notes.length ? state.p4Notes.join(' · ') : 'Foutloos uitgevoerd: calculatie incl. P3-belofte klopt, win-windeal binnen mandaat en contractfout hersteld.'}</div>
             </div>
             <div class="cert-score-card">
-              <div class="badge ${passed ? 'badge-ok' : 'badge-block'}">Totaalscore (grens: 80%)</div>
-              <div class="kpi-value mt-8" style="color:${passed ? '#15803D' : '#9A3412'}">${totalScore} / 100 pt (${totalScore}%)</div>
-              <div class="muted mt-8">Fouten: ${state.errors} · Veiligheidsblokkades: ${state.safetyBlocks} · Gebruikte P3-leverbelofte: ${state.p3DeliveryDays} wd</div>
+              <div class="badge ${sc.passed ? 'badge-ok' : 'badge-block'}">Totaalscore (grens: 80%)</div>
+              <div class="kpi-value mt-8" style="color:${sc.passed ? '#15803D' : '#9A3412'}">${sc.totalScore} / 100 pt (${sc.totalScore}%)</div>
+              <div class="muted mt-8">Fouten: ${state.errors} · Veiligheidsblokkades: ${state.safetyBlocks} · Ingediende P3-belofte: ${activeDelDays} wd</div>
             </div>
           </div>
 
           <div class="flex-row mt-16">
             <button type="button" class="btn" id="p5-retry">↻ Opnieuw proberen (nieuwe casusvariant)</button>
-            ${passed ? `<button type="button" class="btn btn-primary" id="p5-print-top">🖨 Printen / Opslaan als PDF</button>` : ''}
+            ${sc.passed ? `<button type="button" class="btn btn-primary" id="p5-print-top">🖨 Printen / Opslaan als PDF</button>` : ''}
           </div>
-          ${!passed ? `
+          ${!sc.passed ? `
             <div class="feedback-box feedback-warn mt-12">
               <div class="feedback-head"><span>⚠</span><span>Oefencertificaat nog vergrendeld</span></div>
-              <div>Voor het oefencertificaat is minimaal 80% vereist (je scoorde ${totalScore}%). Bekijk per rol waar je punten verloor en start een nieuwe poging.</div>
+              <div>Voor het oefencertificaat is minimaal 80% vereist (je scoorde ${sc.totalScore}%). Bekijk per rol waar je punten verloor en start een nieuwe poging.</div>
             </div>
           ` : ''}
         </div>
 
-        ${passed ? `
+        ${sc.passed ? `
           <section class="certificate-box" aria-label="Oefencertificaat MBO College Amstelland">
             <div class="cert-header">
               <img class="cert-logo" src="${logoSrc}" alt="MBO College Amstelland">
@@ -3082,21 +3369,21 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
               met goed gevolg afgerond.
             </p>
             <p class="muted" style="margin:0 0 12px 0;">
-              <strong>Opdracht:</strong> ${AW.escapeHtml(v.title)} (fictieve kantoorinrichter AmstelWerk Interieur B.V.) · Werkprocessen P3-K1-W2/W4 (KD p. 37–38) &amp; P4-K2-W3/W4 (KD p. 52–53) · Doorwerking leverbelofte: ${state.p3DeliveryDays} werkdagen.
+              <strong>Opdracht:</strong> ${AW.escapeHtml(v.title)} (fictieve kantoorinrichter AmstelWerk Interieur B.V.) · Werkprocessen P3-K1-W2/W4 (KD p. 37–38) &amp; P4-K2-W3/W4 (KD p. 52–53) · Doorwerking leverbelofte: ${activeDelDays} werkdagen.
             </p>
 
             <div class="cert-scores-grid">
               <div class="cert-score-card">
                 <div class="kpi-label">Rol P3 · 25876 (niv. 4)</div>
-                <div class="kpi-value" style="color:#1D4ED8">${p3Pct}% (${state.scoreP3}/50)</div>
+                <div class="kpi-value" style="color:#1D4ED8">${sc.p3Pct}% (${sc.scoreP3}/50)</div>
               </div>
               <div class="cert-score-card">
                 <div class="kpi-label">Rol P4 · 25877 (niv. 4)</div>
-                <div class="kpi-value" style="color:#0F766E">${p4Pct}% (${state.scoreP4}/50)</div>
+                <div class="kpi-value" style="color:#0F766E">${sc.p4Pct}% (${sc.scoreP4}/50)</div>
               </div>
               <div class="cert-score-card">
                 <div class="kpi-label">Eindscore totaal</div>
-                <div class="kpi-value" style="color:#15803D">${totalScore}% (Behaald ✓)</div>
+                <div class="kpi-value" style="color:#15803D">${sc.totalScore}% (Behaald ✓)</div>
               </div>
             </div>
 
@@ -3109,7 +3396,7 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
       ` : ''}
     `;
 
-    // Bindings
+    // Bindings met focusbehoud
     root.querySelectorAll('[data-help]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-help');
@@ -3192,9 +3479,9 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
     root.querySelectorAll('[data-p5-r1]').forEach(btn => btn.addEventListener('click', () => handleB2Round1(btn.getAttribute('data-p5-r1'))));
     const discSlider = root.querySelector('#p5-disc');
     if (discSlider) {
-      discSlider.addEventListener('input', e => { state.negDiscount = Number(e.target.value); render(); });
-      root.querySelector('#p5-disc-down').addEventListener('click', () => { state.negDiscount = Math.max(0, state.negDiscount - 1); render(); });
-      root.querySelector('#p5-disc-up').addEventListener('click', () => { state.negDiscount = Math.min(11, state.negDiscount + 1); render(); });
+      discSlider.addEventListener('input', e => { state.negDiscount = Number(e.target.value); render('#p5-disc'); });
+      root.querySelector('#p5-disc-down').addEventListener('click', () => { state.negDiscount = Math.max(0, state.negDiscount - 1); render('#p5-disc-down'); });
+      root.querySelector('#p5-disc-up').addEventListener('click', () => { state.negDiscount = Math.min(11, state.negDiscount + 1); render('#p5-disc-up'); });
       root.querySelectorAll('[data-p5-npay]').forEach(b => b.addEventListener('click', () => { state.negPayment = b.getAttribute('data-p5-npay'); render(); }));
       root.querySelectorAll('[data-p5-ndel]').forEach(b => b.addEventListener('click', () => { state.negDelivery = b.getAttribute('data-p5-ndel'); render(); }));
       root.querySelectorAll('[data-p5-ntrade]').forEach(b => b.addEventListener('click', () => { state.negTradeoff = b.getAttribute('data-p5-ntrade'); render(); }));
@@ -3218,6 +3505,8 @@ window.AW_GAMES.game5 = function initGame5(root, ctx) {
     if (pBtn1) pBtn1.addEventListener('click', () => window.print());
     const pBtn2 = root.querySelector('#p5-print-top');
     if (pBtn2) pBtn2.addEventListener('click', () => window.print());
+
+    AW.restoreFocus(root, focusSnap, explicitFocus);
   }
 
   resetState(variantIdx);
